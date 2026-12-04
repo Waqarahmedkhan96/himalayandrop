@@ -101,3 +101,10 @@
   .pr-step.flip .pr-photo { order: 2; }
   .pr-steps { gap: 84px; }
 }
+
+/* ── Quality page: commitment ── */
+.qc { margin-top: -8px; background: linear-gradient(180deg, #e3d4c2 0%, var(--cream-2) 55%, var(--ivory) 100%); border-radius: 0 0 var(--r-xl) var(--r-xl); overflow: hidden; }
+.qc-img { display: block; width: 100%; max-width: 1500px; height: auto; margin: -16% auto 0; -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-composite: intersect; }
+.qc-copy { max-width: 640px; margin: -3% auto 0; padding: 0 var(--gutter) 56px; text-align: center; }
+.qc-copy h2 { font-size: clamp(32px, 7vw, 52px); line-height: 1.05; color: var(--burgundy-ink); }
+.qc-copy p { margin: 18px auto 0; font-size: clamp(16px, 2.2vw, 18px); line-height: 1.6; color: var(--ink); max-width: 52ch; }
