@@ -1,9 +1,8 @@
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
-import { SectionHead, FeatureGrid, CtaCards } from '@/components/Blocks';
+import { SectionHead, CtaCards } from '@/components/Blocks';
 import { Icon } from '@/components/Icons';
-import Sources from '@/components/Sources';
-import { refs } from '@/lib/sources';
+import LLink from '@/components/LLink';
 import { pageMeta } from '@/lib/seo';
 import { POST_SLUGS } from '@/lib/postSlugs';
 import { tr } from '@/lib/i18n';
@@ -12,34 +11,174 @@ export const meta = (lang) => pageMeta('our-shilajit', lang, '/our-shilajit/');
 
 const T = {
   en: {
-    hero: { eyebrow: 'Our shilajit', title: 'Pure, patient,', accent: 'proven.', lead: 'What sets Himalayan Drop apart is not one secret. It is many slow, careful steps, and proof at the end.' },
-    s1: { eyebrow: 'What makes it ours', title: 'Six things we', accent: 'never rush.' },
-    features: [
-      { icon: 'mountain', title: 'Above 5,000 metres', text: 'Collected from high rock faces near Skardu, Pakistan, far from roads, towns and industry.' },
-      { icon: 'hand', title: 'Collected by hand', text: 'Harvesters gather the shilajit-bearing stones by hand, a few at a time.' },
-      { icon: 'filter', title: 'Filtered several times', text: 'Dissolved in pure water and filtered again and again until only the resin remains.' },
-      { icon: 'sun', title: 'Sun-dried, up to 60 days', text: 'Dried slowly in UV-protected glass jars set in steel bowls. No ovens, no shortcuts.' },
-      { icon: 'flask', title: 'Tested every batch', text: 'Heavy metals, overall quality and fulvic acid percentage, checked by a lab.' },
-      { icon: 'jar', title: 'Sealed in UV-protected glass', text: 'Packed in light-protective glass, from our hands to yours.' },
-    ],
-    inside: {
-      eyebrow: 'What’s inside', title: 'What shilajit', accent: 'contains.',
-      lead: 'Shilajit is a natural complex of humic substances, minerals and organic compounds. Here is what research describes, and what we measure in our own.',
-      stats: [['85+', 'Minerals & trace elements*'], ['83.1%', 'Fulvic acid, Himalayan Gold*'], ['5,000 m+', 'Harvest altitude'], ['60', 'Days of sun-drying, up to'], ['4', 'Lab checks per batch']],
-      note: '*Specification of our shilajit raw material, confirmed on each batch report. Values vary naturally between batches.',
-      parts: [
-        { icon: 'flask', title: 'Humic substances', text: 'Fulvic and humic acids make up the largest share of shilajit. Fulvic acid is the most common quality marker, which is why we state it as a number.' },
-        { icon: 'mountain', title: 'Minerals', text: 'Calcium, potassium and magnesium are among the main elements, alongside trace elements such as selenium, chromium and cobalt.' },
-        { icon: 'leaf', title: 'Organic compounds', text: 'Amino acids (mainly glycine), fatty acids, phenolic compounds such as caffeic and gallic acid, and dibenzo-α-pyrones.' },
-        { icon: 'shield', title: 'Why we test for metals', text: 'Because shilajit forms in rock, it can naturally contain lead, cadmium, mercury or arsenic. Every batch is tested against EU limits.' },
-      ],
-      sourcesTitle: 'Sources',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "Authentic Shilajit",
+      "title": "Pure resin,",
+      "accent": "proven every batch.",
+      "lead": "Hand-harvested high in the mountains, purified with water only, sun-dried and tested by independent labs. Nothing added, nothing hidden."
     },
-    s2: { eyebrow: 'Choose with confidence', title: 'What to look for', accent: 'in any shilajit.', lead: 'Six questions worth asking before you buy shilajit, and how we answer them.' },
+    "chips": [
+      "Pure resin only",
+      "Lab-tested every batch",
+      "GMP · ISO 22000 · ISO 9001",
+      "No additives"
+    ],
+    "hctas": [
+      "See lab results",
+      "Shop shilajit"
+    ],
+    "where": {
+      "eyebrow": "Where it comes from",
+      "title": "Two mountains,",
+      "accent": "two shilajits.",
+      "lead": "Our two resins come from different heights. Altitude, rock and weather shape each one, so we show you exactly where each is gathered."
+    },
+    "places": [
+      {
+        "name": "Himalayan Shilajit",
+        "edition": "Himalayan Gold Edition",
+        "region": "The Himalayas",
+        "alt": "3,500 m",
+        "fa": "70.1%",
+        "text": "Gathered from high mountain rock in the Himalayas, at 3,500 metres and above.",
+        "imgAlt": "Himalayan ridges at sunset, the harvest region of Himalayan Shilajit",
+        "jarAlt": "Himalayan Gold Edition jar",
+        "cta": "Shop Himalayan Shilajit",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "Gilgit-Baltistan Shilajit",
+        "edition": "Premium Skardu",
+        "region": "Skardu, Gilgit-Baltistan",
+        "alt": "5,000 m",
+        "fa": "83.1%",
+        "text": "Collected from sheer rock faces near Skardu in Gilgit-Baltistan, at 5,000 metres and above.",
+        "imgAlt": "Karakoram peaks at dawn near Skardu",
+        "jarAlt": "Premium Skardu jar",
+        "cta": "Shop Skardu Shilajit",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "Harvest altitude",
+      "faLabel": "Fulvic acid",
+      "regionLabel": "Region",
+      "editionLabel": "Edition",
+      "note": "*Lab-measured on the raw material. Values vary naturally between batches.",
+      "vsTitle": "Side by side",
+      "altAnd": "and above"
+    },
+    "labs": {
+      "eyebrow": "Proof",
+      "title": "Lab reports",
+      "accent": "for every batch.",
+      "lead": "Independent labs test every batch twice for heavy metals and check its composition. Look up the report for the batch number on your jar.",
+      "items": [
+        {
+          "t": "Heavy metals, first test",
+          "d": "Lead, cadmium, mercury and arsenic, tested by an independent lab."
+        },
+        {
+          "t": "Heavy metals, second test",
+          "d": "A second independent check, so no result stands on its own."
+        },
+        {
+          "t": "Composition",
+          "d": "What the batch contains, from minerals to organic compounds."
+        },
+        {
+          "t": "Fulvic acid",
+          "d": "The percentage is measured and stated on the report."
+        }
+      ],
+      "cta": "See lab results",
+      "sampleAlt": "Sample lab report"
+    },
+    "inside": {
+      "eyebrow": "What is inside",
+      "title": "Vitamins, minerals",
+      "accent": "and more.",
+      "lead": "The nutrients, minerals and compounds found in our shilajit resin.",
+      "groups": [
+        {
+          "h": "Vitamins",
+          "chips": [
+            "B1–B12",
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin E",
+            "Vitamin D3"
+          ]
+        },
+        {
+          "h": "Minerals",
+          "chips": [
+            "Iron",
+            "Potassium",
+            "Calcium",
+            "Zinc",
+            "Magnesium",
+            "Copper",
+            "+ many more"
+          ]
+        },
+        {
+          "h": "Compounds & acids",
+          "chips": [
+            "Fulvic acid",
+            "Amino acids",
+            "Hippuric acid",
+            "Phospholipids",
+            "DCPs & DBPs"
+          ]
+        },
+        {
+          "h": "Full spectrum",
+          "chips": [
+            "60 macro- & microelements",
+            "85+ beneficial nutrients"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "Why Himalayan Drop",
+      "title": "How we stand out",
+      "accent": "from the rest.",
+      "lead": "Six things to ask any shilajit seller, and how we answer them."
+    },
+    "promise": {
+      "eyebrow": "Our promise",
+      "title": "What you can",
+      "accent": "always count on.",
+      "points": [
+        {
+          "t": "Pure resin only",
+          "d": "Shilajit, mineral water and sunshine. Never fillers, carriers or flavours."
+        },
+        {
+          "t": "Proof, not claims",
+          "d": "A lab report for every batch, there for you to read."
+        },
+        {
+          "t": "Made slowly, by hand",
+          "d": "Hand-harvested, filtered several times and sun-dried for up to 60 days."
+        },
+        {
+          "t": "Backed by a guarantee",
+          "d": "A 60-day money-back guarantee on every order."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'Ask any seller'],
     compare: [
-      ['Origin', 'Collected above 5,000 m near Skardu', 'Is the harvest region named, and how high is it?'],
+      ['Origin', 'Named regions: Himalayas above 3,500 m, Skardu above 5,000 m', 'Is the harvest region named, and how high is it?'],
       ['Purification', 'Dissolved in pure water and filtered several times', 'How is it cleaned, and how many times?'],
       ['Drying', 'Slow sun-drying for up to 60 days', 'Is it dried slowly, or with heat to save time?'],
       ['Testing', 'Lab report for every batch', 'Can you see the report for your own batch?'],
@@ -55,34 +194,174 @@ const T = {
     ],
   },
   da: {
-    hero: { eyebrow: 'Vores shilajit', title: 'Ren, tålmodig,', accent: 'dokumenteret.', lead: 'Det, der gør Himalayan Drop anderledes, er ikke én hemmelighed. Det er mange langsomme, omhyggelige trin, og bevis til sidst.' },
-    s1: { eyebrow: 'Det gør den til vores', title: 'Seks ting, vi', accent: 'aldrig forhaster.' },
-    features: [
-      { icon: 'mountain', title: 'Over 5.000 meter', text: 'Samlet på høje klippevægge ved Skardu i Pakistan, langt fra veje, byer og industri.' },
-      { icon: 'hand', title: 'Samlet med håndkraft', text: 'Høstfolkene samler de shilajit-holdige sten med hånden, få ad gangen.' },
-      { icon: 'filter', title: 'Filtreret flere gange', text: 'Opløst i rent vand og filtreret igen og igen, til kun resinen er tilbage.' },
-      { icon: 'sun', title: 'Soltørret i op til 60 dage', text: 'Tørret langsomt i UV-beskyttede glaskrukker i stålskåle. Ingen ovne, ingen genveje.' },
-      { icon: 'flask', title: 'Hver batch testes', text: 'Tungmetaller, kvalitet og indhold af fulvinsyre, kontrolleret af et laboratorium.' },
-      { icon: 'jar', title: 'Forseglet i UV-beskyttet glas', text: 'Pakket i lysbeskyttende glas, fra os til dig.' },
-    ],
-    inside: {
-      eyebrow: 'Det er der i', title: 'Hvad shilajit', accent: 'indeholder.',
-      lead: 'Shilajit er et naturligt kompleks af humusstoffer, mineraler og organiske forbindelser. Her er, hvad forskningen beskriver, og hvad vi selv måler.',
-      stats: [['85+', 'Mineraler og sporstoffer*'], ['83,1 %', 'Fulvinsyre, Himalayan Gold*'], ['5.000 m+', 'Høsthøjde'], ['60', 'Dages soltørring, op til'], ['4', 'Laboratorietjek pr. batch']],
-      note: '*Specifikation for vores råvare shilajit, bekræftet i rapporten for hver batch. Værdierne varierer naturligt fra batch til batch.',
-      parts: [
-        { icon: 'flask', title: 'Humusstoffer', text: 'Fulvinsyre og huminsyre udgør den største del af shilajit. Fulvinsyre er den mest brugte kvalitetsmarkør, og derfor angiver vi den som et tal.' },
-        { icon: 'mountain', title: 'Mineraler', text: 'Calcium, kalium og magnesium er blandt de vigtigste grundstoffer, sammen med sporstoffer som selen, krom og kobolt.' },
-        { icon: 'leaf', title: 'Organiske forbindelser', text: 'Aminosyrer (især glycin), fedtsyrer, fenoliske forbindelser som kaffesyre og gallussyre samt dibenzo-α-pyroner.' },
-        { icon: 'shield', title: 'Derfor tester vi for metaller', text: 'Fordi shilajit dannes i klipper, kan den naturligt indeholde bly, cadmium, kviksølv eller arsen. Hver batch testes mod EU’s grænseværdier.' },
-      ],
-      sourcesTitle: 'Kilder',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "Ægte shilajit",
+      "title": "Ren resin,",
+      "accent": "dokumenteret i hver batch.",
+      "lead": "Håndhøstet højt oppe i bjergene, renset kun med vand, soltørret og testet af uafhængige laboratorier. Intet tilsat, intet skjult."
     },
-    s2: { eyebrow: 'Vælg med ro i maven', title: 'Det skal du kigge efter', accent: 'i al shilajit.', lead: 'Seks spørgsmål, der er værd at stille, før du køber shilajit, og vores svar.' },
+    "chips": [
+      "Kun ren resin",
+      "Laboratorietestet hver batch",
+      "GMP · ISO 22000 · ISO 9001",
+      "Ingen tilsætningsstoffer"
+    ],
+    "hctas": [
+      "Se laboratorieresultater",
+      "Shop shilajit"
+    ],
+    "where": {
+      "eyebrow": "Hvor den kommer fra",
+      "title": "To bjerge,",
+      "accent": "to shilajit.",
+      "lead": "Vores to resiner kommer fra forskellige højder. Højde, sten og vejr former hver af dem, så vi viser præcis, hvor de samles."
+    },
+    "places": [
+      {
+        "name": "Himalaya-shilajit",
+        "edition": "Himalayan Gold Edition",
+        "region": "Himalaya",
+        "alt": "3.500 m",
+        "fa": "70,1 %",
+        "text": "Samlet fra høj bjergklippe i Himalaya, fra 3.500 meters højde og op.",
+        "imgAlt": "Himalaya-bjergkæder i solnedgang, høstområdet for Himalaya-shilajit",
+        "jarAlt": "Krukke med Himalayan Gold Edition",
+        "cta": "Shop Himalaya-shilajit",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "Gilgit-Baltistan-shilajit",
+        "edition": "Premium Skardu",
+        "region": "Skardu, Gilgit-Baltistan",
+        "alt": "5.000 m",
+        "fa": "83,1 %",
+        "text": "Samlet fra stejle klippevægge ved Skardu i Gilgit-Baltistan, fra 5.000 meters højde og op.",
+        "imgAlt": "Karakoram-tinder ved daggry nær Skardu",
+        "jarAlt": "Krukke med Premium Skardu",
+        "cta": "Shop Skardu-shilajit",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "Høsthøjde",
+      "faLabel": "Fulvinsyre",
+      "regionLabel": "Region",
+      "editionLabel": "Udgave",
+      "note": "*Målt i laboratoriet på råvaren. Værdierne varierer naturligt fra batch til batch.",
+      "vsTitle": "Side om side",
+      "altAnd": "og op"
+    },
+    "labs": {
+      "eyebrow": "Bevis",
+      "title": "Laboratorierapporter",
+      "accent": "for hver batch.",
+      "lead": "Uafhængige laboratorier tester hver batch to gange for tungmetaller og undersøger dens sammensætning. Find rapporten for batchnummeret på din krukke.",
+      "items": [
+        {
+          "t": "Tungmetaller, første test",
+          "d": "Bly, cadmium, kviksølv og arsen, testet af et uafhængigt laboratorium."
+        },
+        {
+          "t": "Tungmetaller, anden test",
+          "d": "En ekstra uafhængig kontrol, så intet resultat står alene."
+        },
+        {
+          "t": "Sammensætning",
+          "d": "Hvad batchen indeholder, fra mineraler til organiske forbindelser."
+        },
+        {
+          "t": "Fulvinsyre",
+          "d": "Procentdelen måles og fremgår af rapporten."
+        }
+      ],
+      "cta": "Se laboratorieresultater",
+      "sampleAlt": "Eksempel på laboratorierapport"
+    },
+    "inside": {
+      "eyebrow": "Det er der i",
+      "title": "Vitaminer, mineraler",
+      "accent": "og mere.",
+      "lead": "Næringsstoffer, mineraler og forbindelser, der findes i vores shilajit-resin.",
+      "groups": [
+        {
+          "h": "Vitaminer",
+          "chips": [
+            "B1–B12",
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin E",
+            "Vitamin D3"
+          ]
+        },
+        {
+          "h": "Mineraler",
+          "chips": [
+            "Jern",
+            "Kalium",
+            "Calcium",
+            "Zink",
+            "Magnesium",
+            "Kobber",
+            "+ mange flere"
+          ]
+        },
+        {
+          "h": "Forbindelser og syrer",
+          "chips": [
+            "Fulvinsyre",
+            "Aminosyrer",
+            "Hippursyre",
+            "Fosfolipider",
+            "DCP’er og DBP’er"
+          ]
+        },
+        {
+          "h": "Fuldt spektrum",
+          "chips": [
+            "60 makro- og mikroelementer",
+            "85+ gavnlige næringsstoffer"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "Hvorfor Himalayan Drop",
+      "title": "Sådan skiller vi os",
+      "accent": "ud fra mængden.",
+      "lead": "Seks ting, du kan spørge enhver shilajit-sælger om, og hvordan vi svarer."
+    },
+    "promise": {
+      "eyebrow": "Vores løfte",
+      "title": "Det kan du",
+      "accent": "altid regne med.",
+      "points": [
+        {
+          "t": "Kun ren resin",
+          "d": "Shilajit, mineralvand og sol. Aldrig fyldstoffer, bærestoffer eller smagsstoffer."
+        },
+        {
+          "t": "Bevis, ikke påstande",
+          "d": "En laboratorierapport for hver batch, så du selv kan læse den."
+        },
+        {
+          "t": "Lavet langsomt, i hånden",
+          "d": "Håndhøstet, filtreret flere gange og soltørret i op til 60 dage."
+        },
+        {
+          "t": "Bakket op af en garanti",
+          "d": "60 dages pengene-tilbage-garanti på hver ordre."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'Spørg enhver forhandler'],
     compare: [
-      ['Oprindelse', 'Samlet over 5.000 m ved Skardu', 'Er høstområdet navngivet, og hvor højt ligger det?'],
+      ['Oprindelse', 'Navngivne områder: Himalaya over 3.500 m, Skardu over 5.000 m', 'Er høstområdet navngivet, og hvor højt ligger det?'],
       ['Rensning', 'Opløst i rent vand og filtreret flere gange', 'Hvordan renses den, og hvor mange gange?'],
       ['Tørring', 'Langsom soltørring i op til 60 dage', 'Tørres den langsomt, eller med varme for at spare tid?'],
       ['Test', 'Laboratorierapport for hver batch', 'Kan du se rapporten for din egen batch?'],
@@ -98,34 +377,174 @@ const T = {
     ],
   },
   de: {
-    hero: { eyebrow: 'Unser Shilajit', title: 'Rein, geduldig,', accent: 'bewiesen.', lead: 'Was Himalayan Drop auszeichnet, ist kein einzelnes Geheimnis. Es sind viele langsame, sorgfältige Schritte und am Ende ein Beweis.' },
-    s1: { eyebrow: 'Was es zu unserem macht', title: 'Sechs Dinge, die wir', accent: 'nie überstürzen.' },
-    features: [
-      { icon: 'mountain', title: 'Über 5.000 Meter', text: 'Gesammelt an hohen Felswänden nahe Skardu in Pakistan, fern von Straßen, Städten und Industrie.' },
-      { icon: 'hand', title: 'Von Hand gesammelt', text: 'Die Sammler lesen die Shilajit-haltigen Steine von Hand, wenige auf einmal.' },
-      { icon: 'filter', title: 'Mehrfach gefiltert', text: 'In reinem Wasser gelöst und immer wieder gefiltert, bis nur das Harz bleibt.' },
-      { icon: 'sun', title: 'Bis zu 60 Tage sonnengetrocknet', text: 'Langsam in UV-geschützten Glasgefäßen in Stahlschalen getrocknet. Keine Öfen, keine Abkürzungen.' },
-      { icon: 'flask', title: 'Jede Charge geprüft', text: 'Schwermetalle, Gesamtqualität und Fulvinsäure-Anteil, von einem Labor kontrolliert.' },
-      { icon: 'jar', title: 'In UV-geschütztem Glas', text: 'In lichtschützendes Glas abgefüllt, von unseren Händen in deine.' },
-    ],
-    inside: {
-      eyebrow: 'Was drin ist', title: 'Was Shilajit', accent: 'enthält.',
-      lead: 'Shilajit (Mumijo) ist ein natürlicher Komplex aus Huminstoffen, Mineralien und organischen Verbindungen. Das beschreibt die Forschung, und das messen wir in unserem.',
-      stats: [['85+', 'Mineralien & Spurenelemente*'], ['83,1 %', 'Fulvinsäure, Himalayan Gold*'], ['5.000 m+', 'Erntehöhe'], ['60', 'Tage Sonnentrocknung, bis zu'], ['4', 'Laborprüfungen je Charge']],
-      note: '*Spezifikation unseres Shilajit-Rohstoffs, bestätigt im Bericht jeder Charge. Die Werte schwanken natürlich zwischen den Chargen.',
-      parts: [
-        { icon: 'flask', title: 'Huminstoffe', text: 'Fulvin- und Huminsäuren machen den größten Teil von Shilajit aus. Fulvinsäure ist das häufigste Qualitätsmerkmal, deshalb geben wir sie als Zahl an.' },
-        { icon: 'mountain', title: 'Mineralien', text: 'Calcium, Kalium und Magnesium gehören zu den Hauptelementen, dazu Spurenelemente wie Selen, Chrom und Kobalt.' },
-        { icon: 'leaf', title: 'Organische Verbindungen', text: 'Aminosäuren (vor allem Glycin), Fettsäuren, phenolische Verbindungen wie Kaffee- und Gallussäure sowie Dibenzo-α-pyrone.' },
-        { icon: 'shield', title: 'Warum wir auf Metalle prüfen', text: 'Da Shilajit im Gestein entsteht, kann es natürlicherweise Blei, Cadmium, Quecksilber oder Arsen enthalten. Jede Charge wird gegen die EU-Grenzwerte geprüft.' },
-      ],
-      sourcesTitle: 'Quellen',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "Echtes Shilajit",
+      "title": "Reines Resin,",
+      "accent": "belegt bei jeder Charge.",
+      "lead": "Von Hand hoch in den Bergen geerntet, nur mit Wasser gereinigt, sonnengetrocknet und von unabhängigen Laboren geprüft. Nichts zugesetzt, nichts verschwiegen."
     },
-    s2: { eyebrow: 'Mit Sicherheit wählen', title: 'Worauf du achten solltest,', accent: 'bei jedem Shilajit.', lead: 'Sechs Fragen, die du vor dem Kauf von Shilajit stellen solltest, und wie wir sie beantworten.' },
+    "chips": [
+      "Nur reines Resin",
+      "Jede Charge laborgeprüft",
+      "GMP · ISO 22000 · ISO 9001",
+      "Keine Zusatzstoffe"
+    ],
+    "hctas": [
+      "Laborergebnisse ansehen",
+      "Shilajit kaufen"
+    ],
+    "where": {
+      "eyebrow": "Woher es kommt",
+      "title": "Zwei Berge,",
+      "accent": "zwei Shilajits.",
+      "lead": "Unsere beiden Resine stammen aus unterschiedlichen Höhen. Höhe, Gestein und Wetter prägen jedes von ihnen, deshalb zeigen wir genau, wo es gesammelt wird."
+    },
+    "places": [
+      {
+        "name": "Himalaya-Shilajit",
+        "edition": "Himalayan Gold Edition",
+        "region": "Himalaya",
+        "alt": "3.500 m",
+        "fa": "70,1 %",
+        "text": "Gesammelt an hohem Berggestein im Himalaya, ab 3.500 Metern Höhe.",
+        "imgAlt": "Himalaya-Bergketten im Sonnenuntergang, Erntegebiet des Himalaya-Shilajits",
+        "jarAlt": "Glas Himalayan Gold Edition",
+        "cta": "Himalaya-Shilajit kaufen",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "Gilgit-Baltistan-Shilajit",
+        "edition": "Premium Skardu",
+        "region": "Skardu, Gilgit-Baltistan",
+        "alt": "5.000 m",
+        "fa": "83,1 %",
+        "text": "Gesammelt an steilen Felswänden bei Skardu in Gilgit-Baltistan, ab 5.000 Metern Höhe.",
+        "imgAlt": "Karakorum-Gipfel im Morgenrot bei Skardu",
+        "jarAlt": "Glas Premium Skardu",
+        "cta": "Skardu-Shilajit kaufen",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "Erntehöhe",
+      "faLabel": "Fulvinsäure",
+      "regionLabel": "Region",
+      "editionLabel": "Edition",
+      "note": "*Im Labor am Rohstoff gemessen. Die Werte schwanken natürlich von Charge zu Charge.",
+      "vsTitle": "Im direkten Vergleich",
+      "altAnd": "und höher"
+    },
+    "labs": {
+      "eyebrow": "Beweis",
+      "title": "Laborberichte",
+      "accent": "für jede Charge.",
+      "lead": "Unabhängige Labore prüfen jede Charge zweimal auf Schwermetalle und untersuchen ihre Zusammensetzung. Finde den Bericht zur Chargennummer auf deinem Glas.",
+      "items": [
+        {
+          "t": "Schwermetalle, erster Test",
+          "d": "Blei, Cadmium, Quecksilber und Arsen, geprüft von einem unabhängigen Labor."
+        },
+        {
+          "t": "Schwermetalle, zweiter Test",
+          "d": "Eine zweite unabhängige Kontrolle, damit kein Ergebnis allein steht."
+        },
+        {
+          "t": "Zusammensetzung",
+          "d": "Was die Charge enthält, von Mineralstoffen bis zu organischen Verbindungen."
+        },
+        {
+          "t": "Fulvinsäure",
+          "d": "Der Prozentwert wird gemessen und im Bericht angegeben."
+        }
+      ],
+      "cta": "Laborergebnisse ansehen",
+      "sampleAlt": "Beispiel eines Laborberichts"
+    },
+    "inside": {
+      "eyebrow": "Was drin ist",
+      "title": "Vitamine, Mineralstoffe",
+      "accent": "und mehr.",
+      "lead": "Nährstoffe, Mineralstoffe und Verbindungen, die in unserem Shilajit-Resin vorkommen.",
+      "groups": [
+        {
+          "h": "Vitamine",
+          "chips": [
+            "B1–B12",
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin E",
+            "Vitamin D3"
+          ]
+        },
+        {
+          "h": "Mineralstoffe",
+          "chips": [
+            "Eisen",
+            "Kalium",
+            "Calcium",
+            "Zink",
+            "Magnesium",
+            "Kupfer",
+            "+ viele weitere"
+          ]
+        },
+        {
+          "h": "Verbindungen & Säuren",
+          "chips": [
+            "Fulvinsäure",
+            "Aminosäuren",
+            "Hippursäure",
+            "Phospholipide",
+            "DCPs & DBPs"
+          ]
+        },
+        {
+          "h": "Vollspektrum",
+          "chips": [
+            "60 Makro- & Mikroelemente",
+            "85+ wertvolle Nährstoffe"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "Warum Himalayan Drop",
+      "title": "So heben wir uns",
+      "accent": "von den anderen ab.",
+      "lead": "Sechs Fragen, die du jedem Shilajit-Anbieter stellen kannst, und unsere Antworten."
+    },
+    "promise": {
+      "eyebrow": "Unser Versprechen",
+      "title": "Worauf du dich",
+      "accent": "immer verlassen kannst.",
+      "points": [
+        {
+          "t": "Nur reines Resin",
+          "d": "Shilajit, Mineralwasser und Sonne. Nie Füllstoffe, Trägerstoffe oder Aromen."
+        },
+        {
+          "t": "Belege statt Behauptungen",
+          "d": "Ein Laborbericht für jede Charge, zum Nachlesen für dich."
+        },
+        {
+          "t": "Langsam, von Hand gemacht",
+          "d": "Von Hand geerntet, mehrfach gefiltert und bis zu 60 Tage sonnengetrocknet."
+        },
+        {
+          "t": "Mit Garantie",
+          "d": "60 Tage Geld-zurück-Garantie auf jede Bestellung."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'Frag jeden Anbieter'],
     compare: [
-      ['Herkunft', 'Gesammelt über 5.000 m nahe Skardu', 'Ist die Ernteregion benannt, und wie hoch liegt sie?'],
+      ['Herkunft', 'Benannte Regionen: Himalaya über 3.500 m, Skardu über 5.000 m', 'Ist die Ernteregion benannt, und wie hoch liegt sie?'],
       ['Reinigung', 'In reinem Wasser gelöst und mehrfach gefiltert', 'Wie wird es gereinigt, und wie oft?'],
       ['Trocknung', 'Langsame Sonnentrocknung bis zu 60 Tage', 'Wird es langsam getrocknet oder mit Hitze, um Zeit zu sparen?'],
       ['Prüfung', 'Laborbericht für jede Charge', 'Kannst du den Bericht deiner eigenen Charge sehen?'],
@@ -141,34 +560,174 @@ const T = {
     ],
   },
   fr: {
-    hero: { eyebrow: 'Notre shilajit', title: 'Pur, patient,', accent: 'prouvé.', lead: 'Ce qui distingue Himalayan Drop n’est pas un secret unique. Ce sont de nombreuses étapes lentes et soignées, et une preuve à la fin.' },
-    s1: { eyebrow: 'Ce qui le rend unique', title: 'Six choses que nous', accent: 'ne précipitons jamais.' },
-    features: [
-      { icon: 'mountain', title: 'Au-dessus de 5 000 mètres', text: 'Récolté sur de hautes parois rocheuses près de Skardu, au Pakistan, loin des routes, des villes et de l’industrie.' },
-      { icon: 'hand', title: 'Récolté à la main', text: 'Les récolteurs ramassent les pierres porteuses de shilajit à la main, quelques-unes à la fois.' },
-      { icon: 'filter', title: 'Filtré plusieurs fois', text: 'Dissous dans de l’eau pure et filtré encore et encore jusqu’à ce qu’il ne reste que la résine.' },
-      { icon: 'sun', title: 'Séché au soleil jusqu’à 60 jours', text: 'Séché lentement dans des bocaux en verre anti-UV posés dans des bassines en acier. Sans four, sans raccourci.' },
-      { icon: 'flask', title: 'Chaque lot testé', text: 'Métaux lourds, qualité globale et taux d’acide fulvique, contrôlés par un laboratoire.' },
-      { icon: 'jar', title: 'Scellé dans du verre anti-UV', text: 'Conditionné dans un verre qui protège de la lumière, de nos mains aux vôtres.' },
-    ],
-    inside: {
-      eyebrow: 'Composition', title: 'Ce que contient', accent: 'le shilajit.',
-      lead: 'Le shilajit est un complexe naturel de substances humiques, de minéraux et de composés organiques. Voici ce que décrit la recherche, et ce que nous mesurons dans le nôtre.',
-      stats: [['85+', 'Minéraux et oligo-éléments*'], ['83,1 %', 'Acide fulvique, Himalayan Gold*'], ['5 000 m+', 'Altitude de récolte'], ['60', 'Jours de séchage, jusqu’à'], ['4', 'Contrôles de labo par lot']],
-      note: '*Spécification de notre matière première shilajit, confirmée dans le rapport de chaque lot. Les valeurs varient naturellement d’un lot à l’autre.',
-      parts: [
-        { icon: 'flask', title: 'Substances humiques', text: 'Les acides fulviques et humiques constituent la plus grande part du shilajit. L’acide fulvique est le marqueur de qualité le plus courant, c’est pourquoi nous l’indiquons en chiffres.' },
-        { icon: 'mountain', title: 'Minéraux', text: 'Le calcium, le potassium et le magnésium font partie des éléments principaux, avec des oligo-éléments comme le sélénium, le chrome et le cobalt.' },
-        { icon: 'leaf', title: 'Composés organiques', text: 'Acides aminés (surtout la glycine), acides gras, composés phénoliques comme les acides caféique et gallique, et dibenzo-α-pyrones.' },
-        { icon: 'shield', title: 'Pourquoi tester les métaux', text: 'Comme le shilajit se forme dans la roche, il peut naturellement contenir du plomb, du cadmium, du mercure ou de l’arsenic. Chaque lot est testé selon les limites européennes.' },
-      ],
-      sourcesTitle: 'Sources',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "Shilajit authentique",
+      "title": "Résine pure,",
+      "accent": "prouvée à chaque lot.",
+      "lead": "Récolté à la main en haute montagne, purifié à l’eau uniquement, séché au soleil et testé par des laboratoires indépendants. Rien d’ajouté, rien de caché."
     },
-    s2: { eyebrow: 'Choisir en confiance', title: 'Ce qu’il faut vérifier', accent: 'pour tout shilajit.', lead: 'Six questions à poser avant d’acheter du shilajit, et nos réponses.' },
+    "chips": [
+      "Résine pure uniquement",
+      "Chaque lot testé en laboratoire",
+      "GMP · ISO 22000 · ISO 9001",
+      "Sans additifs"
+    ],
+    "hctas": [
+      "Voir les résultats de laboratoire",
+      "Acheter le shilajit"
+    ],
+    "where": {
+      "eyebrow": "D’où il vient",
+      "title": "Deux montagnes,",
+      "accent": "deux shilajits.",
+      "lead": "Nos deux résines viennent d’altitudes différentes. L’altitude, la roche et le climat façonnent chacune d’elles, nous montrons donc exactement où elles sont récoltées."
+    },
+    "places": [
+      {
+        "name": "Shilajit de l’Himalaya",
+        "edition": "Himalayan Gold Edition",
+        "region": "L’Himalaya",
+        "alt": "3 500 m",
+        "fa": "70,1 %",
+        "text": "Récolté sur la roche en haute montagne dans l’Himalaya, à 3 500 mètres et plus.",
+        "imgAlt": "Crêtes de l’Himalaya au coucher du soleil, région de récolte du shilajit de l’Himalaya",
+        "jarAlt": "Pot Himalayan Gold Edition",
+        "cta": "Acheter le shilajit de l’Himalaya",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "Shilajit du Gilgit-Baltistan",
+        "edition": "Premium Skardu",
+        "region": "Skardu, Gilgit-Baltistan",
+        "alt": "5 000 m",
+        "fa": "83,1 %",
+        "text": "Récolté sur des parois rocheuses abruptes près de Skardu, au Gilgit-Baltistan, à 5 000 mètres et plus.",
+        "imgAlt": "Sommets du Karakoram à l’aube près de Skardu",
+        "jarAlt": "Pot Premium Skardu",
+        "cta": "Acheter le shilajit de Skardu",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "Altitude de récolte",
+      "faLabel": "Acide fulvique",
+      "regionLabel": "Région",
+      "editionLabel": "Édition",
+      "note": "*Mesuré en laboratoire sur la matière première. Les valeurs varient naturellement d’un lot à l’autre.",
+      "vsTitle": "Côte à côte",
+      "altAnd": "et plus"
+    },
+    "labs": {
+      "eyebrow": "Preuve",
+      "title": "Rapports de laboratoire",
+      "accent": "pour chaque lot.",
+      "lead": "Des laboratoires indépendants testent chaque lot deux fois pour les métaux lourds et vérifient sa composition. Retrouvez le rapport grâce au numéro de lot sur votre pot.",
+      "items": [
+        {
+          "t": "Métaux lourds, premier test",
+          "d": "Plomb, cadmium, mercure et arsenic, testés par un laboratoire indépendant."
+        },
+        {
+          "t": "Métaux lourds, second test",
+          "d": "Un second contrôle indépendant, pour qu’aucun résultat ne repose seul."
+        },
+        {
+          "t": "Composition",
+          "d": "Ce que contient le lot, des minéraux aux composés organiques."
+        },
+        {
+          "t": "Acide fulvique",
+          "d": "Le pourcentage est mesuré et indiqué dans le rapport."
+        }
+      ],
+      "cta": "Voir les résultats de laboratoire",
+      "sampleAlt": "Exemple de rapport de laboratoire"
+    },
+    "inside": {
+      "eyebrow": "Ce qu’il contient",
+      "title": "Vitamines, minéraux",
+      "accent": "et plus encore.",
+      "lead": "Nutriments, minéraux et composés présents dans notre résine de shilajit.",
+      "groups": [
+        {
+          "h": "Vitamines",
+          "chips": [
+            "B1–B12",
+            "Vitamine A",
+            "Vitamine C",
+            "Vitamine E",
+            "Vitamine D3"
+          ]
+        },
+        {
+          "h": "Minéraux",
+          "chips": [
+            "Fer",
+            "Potassium",
+            "Calcium",
+            "Zinc",
+            "Magnésium",
+            "Cuivre",
+            "+ bien d’autres"
+          ]
+        },
+        {
+          "h": "Composés et acides",
+          "chips": [
+            "Acide fulvique",
+            "Acides aminés",
+            "Acide hippurique",
+            "Phospholipides",
+            "DCP et DBP"
+          ]
+        },
+        {
+          "h": "Spectre complet",
+          "chips": [
+            "60 macro- et oligo-éléments",
+            "85+ nutriments bénéfiques"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "Pourquoi Himalayan Drop",
+      "title": "Ce qui nous distingue",
+      "accent": "des autres.",
+      "lead": "Six questions à poser à tout vendeur de shilajit, et nos réponses."
+    },
+    "promise": {
+      "eyebrow": "Notre promesse",
+      "title": "Ce sur quoi vous",
+      "accent": "pouvez toujours compter.",
+      "points": [
+        {
+          "t": "Résine pure uniquement",
+          "d": "Du shilajit, de l’eau minérale et du soleil. Jamais de charges, de supports ni d’arômes."
+        },
+        {
+          "t": "Des preuves, pas des promesses",
+          "d": "Un rapport de laboratoire pour chaque lot, à lire par vous-même."
+        },
+        {
+          "t": "Fait lentement, à la main",
+          "d": "Récolté à la main, filtré plusieurs fois et séché au soleil jusqu’à 60 jours."
+        },
+        {
+          "t": "Une garantie",
+          "d": "Garantie satisfait ou remboursé de 60 jours sur chaque commande."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'À demander à tout vendeur'],
     compare: [
-      ['Origine', 'Récolté au-dessus de 5 000 m près de Skardu', 'La région de récolte est-elle indiquée, et à quelle altitude ?'],
+      ['Origine', 'Régions nommées : Himalaya au-dessus de 3 500 m, Skardu au-dessus de 5 000 m', 'La région de récolte est-elle indiquée, et à quelle altitude ?'],
       ['Purification', 'Dissous dans de l’eau pure et filtré plusieurs fois', 'Comment est-il purifié, et combien de fois ?'],
       ['Séchage', 'Séchage lent au soleil jusqu’à 60 jours', 'Est-il séché lentement, ou à la chaleur pour gagner du temps ?'],
       ['Tests', 'Rapport de laboratoire pour chaque lot', 'Pouvez-vous voir le rapport de votre propre lot ?'],
@@ -184,34 +743,174 @@ const T = {
     ],
   },
   es: {
-    hero: { eyebrow: 'Nuestro shilajit', title: 'Puro, paciente,', accent: 'probado.', lead: 'Lo que distingue a Himalayan Drop no es un único secreto. Son muchos pasos lentos y cuidadosos, y una prueba al final.' },
-    s1: { eyebrow: 'Lo que lo hace nuestro', title: 'Seis cosas que', accent: 'nunca apresuramos.' },
-    features: [
-      { icon: 'mountain', title: 'Más de 5.000 metros', text: 'Recogido en altas paredes de roca cerca de Skardu, Pakistán, lejos de carreteras, pueblos e industria.' },
-      { icon: 'hand', title: 'Recogido a mano', text: 'Los recolectores reúnen a mano las piedras con shilajit, unas pocas cada vez.' },
-      { icon: 'filter', title: 'Filtrado varias veces', text: 'Disuelto en agua pura y filtrado una y otra vez hasta que solo queda la resina.' },
-      { icon: 'sun', title: 'Secado al sol hasta 60 días', text: 'Secado despacio en tarros de vidrio con protección UV dentro de cuencos de acero. Sin hornos ni atajos.' },
-      { icon: 'flask', title: 'Cada lote analizado', text: 'Metales pesados, calidad general y porcentaje de ácido fúlvico, comprobados por un laboratorio.' },
-      { icon: 'jar', title: 'Sellado en vidrio con protección UV', text: 'Envasado en vidrio que lo protege de la luz, de nuestras manos a las tuyas.' },
-    ],
-    inside: {
-      eyebrow: 'Qué contiene', title: 'Lo que contiene', accent: 'el shilajit.',
-      lead: 'El shilajit es un complejo natural de sustancias húmicas, minerales y compuestos orgánicos. Esto es lo que describe la investigación, y lo que medimos en el nuestro.',
-      stats: [['85+', 'Minerales y oligoelementos*'], ['83,1 %', 'Ácido fúlvico, Himalayan Gold*'], ['5.000 m+', 'Altitud de recolección'], ['60', 'Días de secado al sol, hasta'], ['4', 'Controles de laboratorio por lote']],
-      note: '*Especificación de nuestra materia prima de shilajit, confirmada en el informe de cada lote. Los valores varían de forma natural entre lotes.',
-      parts: [
-        { icon: 'flask', title: 'Sustancias húmicas', text: 'Los ácidos fúlvicos y húmicos forman la mayor parte del shilajit. El ácido fúlvico es el indicador de calidad más habitual, por eso lo damos como cifra.' },
-        { icon: 'mountain', title: 'Minerales', text: 'Calcio, potasio y magnesio están entre los elementos principales, junto con oligoelementos como el selenio, el cromo y el cobalto.' },
-        { icon: 'leaf', title: 'Compuestos orgánicos', text: 'Aminoácidos (sobre todo glicina), ácidos grasos, compuestos fenólicos como los ácidos cafeico y gálico, y dibenzo-α-pironas.' },
-        { icon: 'shield', title: 'Por qué analizamos metales', text: 'Como el shilajit se forma en la roca, puede contener de forma natural plomo, cadmio, mercurio o arsénico. Cada lote se analiza frente a los límites de la UE.' },
-      ],
-      sourcesTitle: 'Fuentes',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "Shilajit auténtico",
+      "title": "Resina pura,",
+      "accent": "probada en cada lote.",
+      "lead": "Recolectado a mano en lo alto de las montañas, purificado solo con agua, secado al sol y analizado por laboratorios independientes. Nada añadido, nada oculto."
     },
-    s2: { eyebrow: 'Elige con confianza', title: 'Qué buscar', accent: 'en cualquier shilajit.', lead: 'Seis preguntas que conviene hacer antes de comprar shilajit, y cómo las respondemos.' },
+    "chips": [
+      "Solo resina pura",
+      "Cada lote analizado en laboratorio",
+      "GMP · ISO 22000 · ISO 9001",
+      "Sin aditivos"
+    ],
+    "hctas": [
+      "Ver resultados de laboratorio",
+      "Comprar shilajit"
+    ],
+    "where": {
+      "eyebrow": "De dónde viene",
+      "title": "Dos montañas,",
+      "accent": "dos shilajits.",
+      "lead": "Nuestras dos resinas proceden de alturas distintas. La altitud, la roca y el clima dan forma a cada una, por eso mostramos exactamente dónde se recolectan."
+    },
+    "places": [
+      {
+        "name": "Shilajit del Himalaya",
+        "edition": "Himalayan Gold Edition",
+        "region": "El Himalaya",
+        "alt": "3.500 m",
+        "fa": "70,1 %",
+        "text": "Recolectado en roca de alta montaña en el Himalaya, a 3.500 metros o más.",
+        "imgAlt": "Crestas del Himalaya al atardecer, región de recolección del shilajit del Himalaya",
+        "jarAlt": "Tarro Himalayan Gold Edition",
+        "cta": "Comprar shilajit del Himalaya",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "Shilajit de Gilgit-Baltistán",
+        "edition": "Premium Skardu",
+        "region": "Skardu, Gilgit-Baltistán",
+        "alt": "5.000 m",
+        "fa": "83,1 %",
+        "text": "Recolectado en paredes de roca escarpadas cerca de Skardu, en Gilgit-Baltistán, a 5.000 metros o más.",
+        "imgAlt": "Cumbres del Karakórum al amanecer cerca de Skardu",
+        "jarAlt": "Tarro Premium Skardu",
+        "cta": "Comprar shilajit de Skardu",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "Altitud de recolección",
+      "faLabel": "Ácido fúlvico",
+      "regionLabel": "Región",
+      "editionLabel": "Edición",
+      "note": "*Medido en laboratorio sobre la materia prima. Los valores varían de forma natural entre lotes.",
+      "vsTitle": "Cara a cara",
+      "altAnd": "o más"
+    },
+    "labs": {
+      "eyebrow": "Prueba",
+      "title": "Informes de laboratorio",
+      "accent": "de cada lote.",
+      "lead": "Laboratorios independientes analizan cada lote dos veces en busca de metales pesados y comprueban su composición. Consulta el informe con el número de lote de tu tarro.",
+      "items": [
+        {
+          "t": "Metales pesados, primer análisis",
+          "d": "Plomo, cadmio, mercurio y arsénico, analizados por un laboratorio independiente."
+        },
+        {
+          "t": "Metales pesados, segundo análisis",
+          "d": "Un segundo control independiente, para que ningún resultado dependa de uno solo."
+        },
+        {
+          "t": "Composición",
+          "d": "Lo que contiene el lote, desde minerales hasta compuestos orgánicos."
+        },
+        {
+          "t": "Ácido fúlvico",
+          "d": "El porcentaje se mide y figura en el informe."
+        }
+      ],
+      "cta": "Ver resultados de laboratorio",
+      "sampleAlt": "Ejemplo de informe de laboratorio"
+    },
+    "inside": {
+      "eyebrow": "Qué contiene",
+      "title": "Vitaminas, minerales",
+      "accent": "y más.",
+      "lead": "Nutrientes, minerales y compuestos presentes en nuestra resina de shilajit.",
+      "groups": [
+        {
+          "h": "Vitaminas",
+          "chips": [
+            "B1–B12",
+            "Vitamina A",
+            "Vitamina C",
+            "Vitamina E",
+            "Vitamina D3"
+          ]
+        },
+        {
+          "h": "Minerales",
+          "chips": [
+            "Hierro",
+            "Potasio",
+            "Calcio",
+            "Zinc",
+            "Magnesio",
+            "Cobre",
+            "+ muchos más"
+          ]
+        },
+        {
+          "h": "Compuestos y ácidos",
+          "chips": [
+            "Ácido fúlvico",
+            "Aminoácidos",
+            "Ácido hipúrico",
+            "Fosfolípidos",
+            "DCP y DBP"
+          ]
+        },
+        {
+          "h": "Espectro completo",
+          "chips": [
+            "60 macro- y microelementos",
+            "85+ nutrientes beneficiosos"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "Por qué Himalayan Drop",
+      "title": "Así nos distinguimos",
+      "accent": "del resto.",
+      "lead": "Seis preguntas para hacer a cualquier vendedor de shilajit y cómo respondemos nosotros."
+    },
+    "promise": {
+      "eyebrow": "Nuestra promesa",
+      "title": "Lo que siempre",
+      "accent": "puedes esperar.",
+      "points": [
+        {
+          "t": "Solo resina pura",
+          "d": "Shilajit, agua mineral y sol. Nunca rellenos, soportes ni aromas."
+        },
+        {
+          "t": "Pruebas, no promesas",
+          "d": "Un informe de laboratorio de cada lote, para que lo leas tú mismo."
+        },
+        {
+          "t": "Hecho despacio, a mano",
+          "d": "Recolectado a mano, filtrado varias veces y secado al sol hasta 60 días."
+        },
+        {
+          "t": "Respaldado por una garantía",
+          "d": "Garantía de devolución del dinero de 60 días en cada pedido."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'Pregunta a cualquier vendedor'],
     compare: [
-      ['Origen', 'Recogido a más de 5.000 m cerca de Skardu', '¿Se indica la región de recolección y a qué altitud está?'],
+      ['Origen', 'Regiones indicadas: Himalaya a más de 3.500 m, Skardu a más de 5.000 m', '¿Se indica la región de recolección y a qué altitud está?'],
       ['Purificación', 'Disuelto en agua pura y filtrado varias veces', '¿Cómo se limpia y cuántas veces?'],
       ['Secado', 'Secado lento al sol hasta 60 días', '¿Se seca despacio o con calor para ahorrar tiempo?'],
       ['Análisis', 'Informe de laboratorio de cada lote', '¿Puedes ver el informe de tu propio lote?'],
@@ -227,34 +926,174 @@ const T = {
     ],
   },
   ar: {
-    hero: { eyebrow: 'الشيلاجيت لدينا', title: 'نقي، متأنٍّ،', accent: 'ومُثبت.', lead: 'ما يميز Himalayan Drop ليس سراً واحداً، بل خطوات كثيرة بطيئة ومتأنية، وإثبات في النهاية.' },
-    s1: { eyebrow: 'ما يجعله مميزاً', title: 'ستة أشياء', accent: 'لا نستعجلها أبداً.' },
-    features: [
-      { icon: 'mountain', title: 'فوق 5000 متر', text: 'يُجمع من واجهات صخرية عالية قرب سكردو في باكستان، بعيداً عن الطرق والمدن والصناعة.' },
-      { icon: 'hand', title: 'جمع يدوي', text: 'يجمع العمال الأحجار الحاملة للشيلاجيت بأيديهم، قليلاً في كل مرة.' },
-      { icon: 'filter', title: 'مُصفّى عدة مرات', text: 'يُذاب في ماء نقي ويُصفّى مراراً حتى لا يبقى سوى الراتنج.' },
-      { icon: 'sun', title: 'تجفيف بالشمس حتى 60 يوماً', text: 'يجف ببطء في أوانٍ زجاجية محمية من الأشعة داخل أوعية فولاذية. بلا أفران وبلا اختصارات.' },
-      { icon: 'flask', title: 'فحص كل دفعة', text: 'المعادن الثقيلة والجودة العامة ونسبة حمض الفولفيك، يفحصها مختبر.' },
-      { icon: 'jar', title: 'محفوظ في زجاج محمي', text: 'معبأ في زجاج يحميه من الضوء، من أيدينا إلى يديك.' },
-    ],
-    inside: {
-      eyebrow: 'المكونات', title: 'مما يتكوّن', accent: 'الشيلاجيت.',
-      lead: 'الشيلاجيت مركّب طبيعي من المواد الدبالية والمعادن والمركبات العضوية. هذا ما تصفه الأبحاث، وما نقيسه في منتجنا.',
-      stats: [['+85', 'معدناً وعنصراً نادراً*'], ['83.1%', 'حمض الفولفيك، راتنج الهيمالايا الذهبي*'], ['+5,000 م', 'ارتفاع الجمع'], ['60', 'يوماً من التجفيف بالشمس، حتى'], ['4', 'فحوص مخبرية لكل دفعة']],
-      note: '*مواصفات مادة الشيلاجيت الخام لدينا، مؤكدة في تقرير كل دفعة. تختلف القيم طبيعياً بين الدفعات.',
-      parts: [
-        { icon: 'flask', title: 'المواد الدبالية', text: 'يشكّل حمضا الفولفيك والهيوميك الجزء الأكبر من الشيلاجيت. حمض الفولفيك هو مؤشر الجودة الأكثر شيوعاً، ولذلك نذكره رقماً.' },
-        { icon: 'mountain', title: 'المعادن', text: 'الكالسيوم والبوتاسيوم والمغنيسيوم من أهم العناصر، إلى جانب عناصر نادرة مثل السيلينيوم والكروم والكوبالت.' },
-        { icon: 'leaf', title: 'المركبات العضوية', text: 'أحماض أمينية (أبرزها الجلايسين)، وأحماض دهنية، ومركبات فينولية مثل حمض الكافيك والغاليك، والديبنزو-ألفا-بيرونات.' },
-        { icon: 'shield', title: 'لماذا نفحص المعادن', text: 'لأن الشيلاجيت يتكوّن في الصخور، فقد يحتوي طبيعياً على الرصاص أو الكادميوم أو الزئبق أو الزرنيخ. تُفحص كل دفعة وفق الحدود الأوروبية.' },
-      ],
-      sourcesTitle: 'المصادر',
-      sources: refs('kamgar2025', 'wilson2011', 'stohs2014', 'saper2008', 'reg2023915'),
+    "hero": {
+      "eyebrow": "شيلاجيت أصلي",
+      "title": "راتنج نقي،",
+      "accent": "مُثبَت في كل دفعة.",
+      "lead": "يُجمع يدوياً في أعالي الجبال، ويُنقّى بالماء فقط، ويُجفَّف تحت الشمس، وتفحصه مختبرات مستقلة. لا إضافات ولا أسرار."
     },
-    s2: { eyebrow: 'اختر بثقة', title: 'ما الذي تبحث عنه', accent: 'في أي شيلاجيت.', lead: 'ستة أسئلة تستحق أن تطرحها قبل شراء الشيلاجيت، وكيف نجيب عنها.' },
+    "chips": [
+      "راتنج نقي فقط",
+      "كل دفعة مفحوصة في المختبر",
+      "GMP · ISO 22000 · ISO 9001",
+      "بلا إضافات"
+    ],
+    "hctas": [
+      "عرض نتائج المختبر",
+      "تسوّق الشيلاجيت"
+    ],
+    "where": {
+      "eyebrow": "من أين يأتي",
+      "title": "جبلان،",
+      "accent": "شيلاجيتان.",
+      "lead": "يأتي راتنجانا من ارتفاعين مختلفين. الارتفاع والصخر والطقس تصنع الفرق في كل منهما، لذلك نريك أين يُجمع كل واحد بالضبط."
+    },
+    "places": [
+      {
+        "name": "شيلاجيت الهيمالايا",
+        "edition": "Himalayan Gold Edition",
+        "region": "الهيمالايا",
+        "alt": "3500 متر",
+        "fa": "70.1%",
+        "text": "يُجمع من صخور الجبال العالية في الهيمالايا، عند ارتفاع 3500 متر فأكثر.",
+        "imgAlt": "قمم الهيمالايا عند الغروب، منطقة جمع شيلاجيت الهيمالايا",
+        "jarAlt": "برطمان Himalayan Gold Edition",
+        "cta": "تسوّق شيلاجيت الهيمالايا",
+        "href": "/products/shilajit-gold-resin/",
+        "img": "/images/authentic/himalaya.webp",
+        "jar": "/images/jars/resin-gold.webp",
+        "h": 3500
+      },
+      {
+        "name": "شيلاجيت جيلجيت بالتستان",
+        "edition": "Premium Skardu",
+        "region": "سكردو، جيلجيت بالتستان",
+        "alt": "5000 متر",
+        "fa": "83.1%",
+        "text": "يُجمع من الجدران الصخرية الشاهقة قرب سكردو في جيلجيت بالتستان، عند ارتفاع 5000 متر فأكثر.",
+        "imgAlt": "قمم الكاراكورام عند الفجر قرب سكردو",
+        "jarAlt": "برطمان Premium Skardu",
+        "cta": "تسوّق شيلاجيت سكردو",
+        "href": "/products/shilajit-silver-resin/",
+        "img": "/images/authentic/skardu.webp",
+        "jar": "/images/jars/resin-silver.webp",
+        "h": 5000
+      }
+    ],
+    "lab": {
+      "altLabel": "ارتفاع الجمع",
+      "faLabel": "حمض الفولفيك",
+      "regionLabel": "المنطقة",
+      "editionLabel": "الإصدار",
+      "note": "*يُقاس في المختبر على المادة الخام. تختلف القيم طبيعياً بين الدفعات.",
+      "vsTitle": "جنباً إلى جنب",
+      "altAnd": "فأكثر"
+    },
+    "labs": {
+      "eyebrow": "الإثبات",
+      "title": "تقارير المختبر",
+      "accent": "لكل دفعة.",
+      "lead": "تفحص مختبرات مستقلة كل دفعة مرتين بحثاً عن المعادن الثقيلة، وتدرس تركيبها. اعثر على التقرير برقم الدفعة المدون على عبوتك.",
+      "items": [
+        {
+          "t": "المعادن الثقيلة، الفحص الأول",
+          "d": "الرصاص والكادميوم والزئبق والزرنيخ، يفحصها مختبر مستقل."
+        },
+        {
+          "t": "المعادن الثقيلة، الفحص الثاني",
+          "d": "فحص مستقل ثانٍ، فلا تقوم أي نتيجة وحدها."
+        },
+        {
+          "t": "التركيب",
+          "d": "ما تحتويه الدفعة، من المعادن إلى المركبات العضوية."
+        },
+        {
+          "t": "حمض الفولفيك",
+          "d": "تُقاس النسبة وتُذكر في التقرير."
+        }
+      ],
+      "cta": "عرض نتائج المختبر",
+      "sampleAlt": "نموذج لتقرير مختبر"
+    },
+    "inside": {
+      "eyebrow": "ما بداخله",
+      "title": "فيتامينات ومعادن",
+      "accent": "وأكثر.",
+      "lead": "العناصر الغذائية والمعادن والمركبات الموجودة في راتنج الشيلاجيت لدينا.",
+      "groups": [
+        {
+          "h": "الفيتامينات",
+          "chips": [
+            "B1–B12",
+            "فيتامين A",
+            "فيتامين C",
+            "فيتامين E",
+            "فيتامين D3"
+          ]
+        },
+        {
+          "h": "المعادن",
+          "chips": [
+            "الحديد",
+            "البوتاسيوم",
+            "الكالسيوم",
+            "الزنك",
+            "المغنيسيوم",
+            "النحاس",
+            "+ الكثير غيرها"
+          ]
+        },
+        {
+          "h": "المركبات والأحماض",
+          "chips": [
+            "حمض الفولفيك",
+            "أحماض أمينية",
+            "حمض الهيبوريك",
+            "فوسفوليبيدات",
+            "DCPs و DBPs"
+          ]
+        },
+        {
+          "h": "الطيف الكامل",
+          "chips": [
+            "60 عنصراً كبيراً ودقيقاً",
+            "أكثر من 85 عنصراً غذائياً مفيداً"
+          ]
+        }
+      ]
+    },
+    "stand": {
+      "eyebrow": "لماذا Himalayan Drop",
+      "title": "كيف نتميّز",
+      "accent": "عن غيرنا.",
+      "lead": "ستة أسئلة اطرحها على أي بائع شيلاجيت، وكيف نجيب نحن."
+    },
+    "promise": {
+      "eyebrow": "وعدنا",
+      "title": "ما يمكنك",
+      "accent": "دائماً الاعتماد عليه.",
+      "points": [
+        {
+          "t": "راتنج نقي فقط",
+          "d": "شيلاجيت وماء معدني وشمس. بلا حشوات أو مواد حاملة أو نكهات."
+        },
+        {
+          "t": "إثباتات لا ادعاءات",
+          "d": "تقرير مختبر لكل دفعة، لتقرأه بنفسك."
+        },
+        {
+          "t": "يُصنع ببطء وبيد الإنسان",
+          "d": "يُجمع يدوياً ويُرشَّح عدة مرات ويُجفَّف بالشمس حتى 60 يوماً."
+        },
+        {
+          "t": "مدعوم بضمان",
+          "d": "ضمان استرجاع المال لمدة 60 يوماً على كل طلب."
+        }
+      ]
+    },
     head: ['Himalayan Drop', 'اسأل أي بائع'],
     compare: [
-      ['المصدر', 'يُجمع فوق 5000 متر قرب سكردو', 'هل منطقة الجمع محددة، وما ارتفاعها؟'],
+      ['المصدر', 'مناطق محددة: الهيمالايا فوق 3500 متر وسكردو فوق 5000 متر', 'هل منطقة الجمع محددة، وما ارتفاعها؟'],
       ['التنقية', 'يُذاب في ماء نقي ويُصفّى عدة مرات', 'كيف يُنظّف، وكم مرة؟'],
       ['التجفيف', 'تجفيف بطيء بالشمس حتى 60 يوماً', 'هل يُجفف ببطء، أم بالحرارة لتوفير الوقت؟'],
       ['الفحص', 'تقرير مخبري لكل دفعة', 'هل يمكنك رؤية تقرير دفعتك تحديداً؟'],
@@ -271,49 +1110,128 @@ const T = {
   },
 };
 
+const TICKS = [0, 2000, 4000, 6000];
+
 export default function OurShilajitView({ lang }) {
   const t = tr(T, lang);
+  const [a, b] = t.places;
+  const rows = [
+    [t.lab.altLabel, `${a.alt} ${t.lab.altAnd}`, `${b.alt} ${t.lab.altAnd}`],
+    [t.lab.faLabel, a.fa, b.fa],
+    [t.lab.regionLabel, a.region, b.region],
+    [t.lab.editionLabel, a.edition, b.edition],
+  ];
   return (
     <>
-      <PageHero {...t.hero} />
+      <PageHero {...t.hero}>
+        <ul className="au-chips">
+          {t.chips.map((c) => (
+            <li key={c}><Icon name="shield" size={15} /> {c}</li>
+          ))}
+        </ul>
+        <div className="au-hero-cta">
+          <LLink href="/lab-results/" className="btn gold">{t.hctas[0]}</LLink>
+          <LLink href="/shop/" className="btn ghost">{t.hctas[1]}</LLink>
+        </div>
+      </PageHero>
 
       <Reveal as="section" className="section">
         <div className="container">
-          <SectionHead {...t.s1} />
-          <FeatureGrid items={t.features} />
-        </div>
-      </Reveal>
-
-      <Reveal as="section" className="section tight-top" id="whats-inside">
-        <div className="container">
-          <SectionHead eyebrow={t.inside.eyebrow} title={t.inside.title} accent={t.inside.accent} lead={t.inside.lead} />
-          <div className="stat-band" data-reveal>
-            <svg className="stat-lines" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-              <path d="M0 200 L160 110 L230 150 L380 40 L500 130 L560 100 L720 170 L820 120 L1000 180 L1200 140" fill="none" stroke="#cca25e" strokeWidth="1.2" />
-            </svg>
-            <dl>
-              {t.inside.stats.map(([v, l]) => (
-                <div key={l}><dt>{v}</dt><dd>{l}</dd></div>
-              ))}
-            </dl>
+          <SectionHead {...t.where} />
+          <div className="au-places" data-reveal="stagger">
+            {t.places.map((p) => (
+              <article className="au-place" key={p.name}>
+                <figure className="au-photo">
+                  <img src={p.img} alt={p.imgAlt} width="1536" height="1024" loading="lazy" decoding="async" />
+                  <div className="au-scale" aria-hidden="true">
+                    {TICKS.map((m) => (
+                      <span key={m} style={{ '--a': m / 6000 }}>{m}</span>
+                    ))}
+                  </div>
+                  <div className="au-mark" style={{ '--a': p.h / 6000 }} aria-hidden="true">
+                    <span className="au-chip"><Icon name="mountain" size={14} /> {p.alt}</span>
+                  </div>
+                </figure>
+                <div className="au-body">
+                  <img className="au-jar" src={p.jar} alt={p.jarAlt} width="120" height="100" loading="lazy" decoding="async" />
+                  <div className="au-head">
+                    <h3>{p.name}</h3>
+                    <span>{p.edition} · {p.region}</span>
+                  </div>
+                  <p>{p.text}</p>
+                  <dl className="au-stats">
+                    <div><dt>{t.lab.altLabel}</dt><dd>{p.alt} <small>{t.lab.altAnd}</small></dd></div>
+                    <div><dt>{t.lab.faLabel}</dt><dd>{p.fa}<sup>*</sup></dd></div>
+                  </dl>
+                  <LLink href={p.href} className="btn">{p.cta}</LLink>
+                </div>
+              </article>
+            ))}
           </div>
-          <p className="stat-note">{t.inside.note}</p>
-          <div className="inside-grid" data-reveal="stagger">
-            {t.inside.parts.map((x) => (
-              <div className="inside-item" key={x.title}>
-                <span className="feature-icon"><Icon name={x.icon} size={22} /></span>
-                <h3>{x.title}</h3>
-                <p>{x.text}</p>
+
+          <div className="au-vs" data-reveal>
+            <h3>{t.lab.vsTitle}</h3>
+            <div className="au-vs-row au-vs-head">
+              <span />
+              <span>{a.name}</span>
+              <span>{b.name}</span>
+            </div>
+            {rows.map(([k, x, y]) => (
+              <div className="au-vs-row" key={k}>
+                <span className="au-vs-k">{k}</span>
+                <span>{x}</span>
+                <span>{y}</span>
               </div>
             ))}
           </div>
-          <Sources items={t.inside.sources} title={t.inside.sourcesTitle} id="inside-sources" />
+          <p className="stat-note">{t.lab.note}</p>
         </div>
       </Reveal>
 
       <Reveal as="section" className="section tight-top">
         <div className="container">
-          <SectionHead {...t.s2} />
+          <div className="au-labs" data-reveal>
+            <div className="au-labs-copy">
+              <span className="eyebrow">{t.labs.eyebrow}</span>
+              <h2>{t.labs.title} <em className="gold-text">{t.labs.accent}</em></h2>
+              <p>{t.labs.lead}</p>
+              <ul className="au-checks">
+                {t.labs.items.map((it) => (
+                  <li key={it.t}>
+                    <Icon name="flask" size={20} />
+                    <div><strong>{it.t}</strong><span>{it.d}</span></div>
+                  </li>
+                ))}
+              </ul>
+              <LLink href="/lab-results/" className="btn gold">{t.labs.cta}</LLink>
+            </div>
+            <div className="au-labs-doc">
+              <img src="/images/certs/lab-report-sample.webp" alt={t.labs.sampleAlt} width="390" height="640" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="section tight-top" id="whats-inside">
+        <div className="container">
+          <SectionHead {...t.inside} />
+          <div className="au-inside" data-reveal>
+            {t.inside.groups.map((g) => (
+              <div className="au-group" key={g.h}>
+                <h3>{g.h}</h3>
+                <ul>
+                  {g.chips.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="stat-note">{t.lab.note}</p>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="section tight-top">
+        <div className="container">
+          <SectionHead {...t.stand} />
           <div className="compare" data-reveal>
             <div className="compare-head">
               <span />
@@ -333,6 +1251,16 @@ export default function OurShilajitView({ lang }) {
 
       <Reveal as="section" className="section tight-top">
         <div className="container">
+          <SectionHead eyebrow={t.promise.eyebrow} title={t.promise.title} accent={t.promise.accent} />
+          <div className="au-promise" data-reveal="stagger">
+            {t.promise.points.map((p, i) => (
+              <div className="au-pledge" key={p.t}>
+                <span className="feature-icon"><Icon name={['drop', 'flask', 'hand', 'shield'][i]} size={22} /></span>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            ))}
+          </div>
           <div className="quote-band" data-reveal>
             <svg viewBox="0 0 220 60" width="160" height="44" fill="none" stroke="#cca25e" strokeWidth="1.4" aria-hidden="true"><path d="M0 58 L52 22 L70 34 L104 4 L136 36 L152 26 L220 58" /></svg>
             <p>{t.quote}</p>
