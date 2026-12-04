@@ -6,8 +6,8 @@
 @media (min-width: 620px) { .ig-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .ig-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 
-.ig-card { perspective: 1400px; min-height: 440px; }
-.ig-inner { position: relative; width: 100%; height: 100%; min-height: 440px; transform-style: preserve-3d; transition: transform 0.75s var(--ease); }
+.ig-card { perspective: 1400px; min-height: 400px; }
+.ig-inner { position: relative; width: 100%; height: 100%; min-height: 400px; transform-style: preserve-3d; transition: transform 0.75s var(--ease); }
 .ig-card.is-flip .ig-inner { transform: rotateY(180deg); }
 .ig-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #f4ebe9; box-shadow: inset 0 0 0 1px rgba(33, 22, 26, 0.07); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .ig-back { transform: rotateY(180deg); background: #f6eeec; }
@@ -80,3 +80,9 @@ html .il-empty { text-align: center; color: var(--muted); padding: 40px 0; }
 html .il-empty button { margin-inline-start: 8px; border: 0; background: none; color: var(--burgundy); text-decoration: underline; cursor: pointer; font: inherit; }
 @media (min-width: 900px) { html .il-head { flex-direction: row; align-items: baseline; gap: 28px; } html .il-head h2 { white-space: nowrap; } html .il-head p { padding-inline-start: 28px; border-inline-start: 1px solid rgba(122, 22, 38, 0.4); } }
 @media (max-width: 899px) { html .il-row:not(.il-small) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter, 20px) * -1); padding-inline: var(--gutter, 20px); } html .il-row:not(.il-small)::-webkit-scrollbar { display: none; } html .il-pill { white-space: nowrap; flex: none; } }
+
+/* Mineral cards: element tile instead of a photo */
+html .ig-photo.ig-el { position: relative; display: grid; place-items: center; background: radial-gradient(90% 120% at 50% 100%, #7a2635 0%, #4a030c 70%); color: #f2dca0; }
+html .ig-el b { font: 400 clamp(54px, 6vw, 76px)/1 var(--display); letter-spacing: -0.02em; }
+html .ig-el i { position: absolute; top: 12px; inset-inline-start: 16px; font: 600 14px var(--label); font-style: normal; color: rgba(242, 220, 160, 0.75); }
+html .ig-el::after { content: ''; position: absolute; inset: 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(226, 196, 135, 0.35); pointer-events: none; }

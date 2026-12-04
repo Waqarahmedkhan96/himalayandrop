@@ -4,12 +4,12 @@ import { ridgePoints, toLine } from '@/lib/mountains';
 import { tr } from '@/lib/i18n';
 
 const COPY = {
-  en: { eyebrow: 'Pure. Potent. Premium.', title: 'Every ingredient, openly listed', text: 'What is in each product and how much, in one place.' },
-  da: { eyebrow: 'Ren. Kraftfuld. Premium.', title: 'Hver ingrediens, åbent oplistet', text: 'Hvad der er i hvert produkt, og hvor meget, samlet ét sted.' },
-  de: { eyebrow: 'Rein. Kraftvoll. Premium.', title: 'Jeder Inhaltsstoff, offen aufgelistet', text: 'Was in jedem Produkt steckt und wie viel, an einem Ort.' },
-  fr: { eyebrow: 'Pur. Puissant. Premium.', title: 'Chaque ingrédient, listé en toute transparence', text: 'Ce que contient chaque produit, et en quelle quantité, au même endroit.' },
-  es: { eyebrow: 'Puro. Potente. Premium.', title: 'Cada ingrediente, a la vista', text: 'Qué lleva cada producto y en qué cantidad, en un solo lugar.' },
-  ar: { eyebrow: 'نقي. فعّال. فاخر.', title: 'كل مكوّن، معروض بوضوح', text: 'ما يحتويه كل منتج وبأي كمية، في مكان واحد.' },
+  en: { eyebrow: 'Pure. Potent. Premium.', title: 'Trusted Ingredients, Thoughtfully Formulated', text: 'Our premium formulations bring together carefully selected ingredients, each listed in full with its amount.' },
+  da: { eyebrow: 'Ren. Kraftfuld. Premium.', title: 'Pålidelige ingredienser, omhyggeligt sammensat', text: 'Vores premiumformuleringer samler nøje udvalgte ingredienser, hver især opført i sin helhed med mængde.' },
+  de: { eyebrow: 'Rein. Kraftvoll. Premium.', title: 'Vertrauenswürdige Inhaltsstoffe, sorgfältig komponiert', text: 'Unsere Premium-Rezepturen vereinen sorgfältig ausgewählte Inhaltsstoffe, jeweils vollständig mit Menge aufgeführt.' },
+  fr: { eyebrow: 'Pur. Puissant. Premium.', title: 'Des ingrédients de confiance, formulés avec soin', text: 'Nos formules premium réunissent des ingrédients soigneusement choisis, chacun listé en détail avec sa quantité.' },
+  es: { eyebrow: 'Puro. Potente. Premium.', title: 'Ingredientes de confianza, formulados con cuidado', text: 'Nuestras formulaciones premium reúnen ingredientes cuidadosamente seleccionados, cada uno con su cantidad indicada.' },
+  ar: { eyebrow: 'نقي. فعّال. فاخر.', title: 'مكونات موثوقة، مركّبة بعناية', text: 'تجمع تركيباتنا الفاخرة مكونات مختارة بعناية، يُذكر كل منها بالتفصيل مع كميته.' },
 };
 
 export default function IngredientsHero({ lang }) {
