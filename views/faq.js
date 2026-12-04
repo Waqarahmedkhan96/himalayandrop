@@ -12,7 +12,7 @@ import { POST_SLUGS } from '@/lib/postSlugs';
 
 export const meta = (lang) => pageMeta('faq', lang, '/faq/');
 
-const T = {
+export const T = {
   en: {
     hero: { eyebrow: 'FAQ', title: 'Questions,', accent: 'answered.', lead: 'Everything about the product, using it, our lab testing, orders and the guarantee.' },
     help: 'Didn’t find your answer?', contact: 'Contact us', sources: 'Sources', research: 'Read: shilajit and testosterone, the research', researchHref: '/blog/shilajit-and-testosterone-what-the-research-says/',

@@ -12,6 +12,7 @@
 @import './polish.css';
 @import './compare.css';
 @import './compare-classic.css';
+@import './bundles-tiles.css';
 
 :root {
   --maroon: #580f1b;

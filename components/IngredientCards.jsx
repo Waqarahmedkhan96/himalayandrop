@@ -4,15 +4,15 @@
 // any authorised wording. Data is prepared on the server in views/ingredients.js.
 import { useState } from 'react';
 
-function Card({ c, t }) {
+export function Card({ c, t }) {
   const [flip, setFlip] = useState(false);
-  const logo = c.photo.startsWith('/images/jars');
+  const logo = !!c.photo?.startsWith('/images/jars');
   return (
     <article className={`ig-card ${flip ? 'is-flip' : ''}`}>
       <div className="ig-inner">
         <div className="ig-face ig-front" inert={flip}>
-          <div className={`ig-photo ${logo ? 'is-pack' : ''} ig-p-${c.key}`}>
-            <img src={c.photo} alt="" loading="lazy" decoding="async" />
+          <div className={`ig-photo ${logo ? 'is-pack' : ''} ${c.el ? 'ig-el' : ''} ig-p-${c.key}`}>
+            {c.el ? <><i>{c.el.z}</i><b>{c.el.s}</b></> : <img src={c.photo} alt="" loading="lazy" decoding="async" />}
           </div>
           <div className="ig-body">
             <h3>{c.title}</h3>
