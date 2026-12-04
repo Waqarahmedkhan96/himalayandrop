@@ -4,7 +4,7 @@
 // any authorised wording. Data is prepared on the server in views/ingredients.js.
 import { useState } from 'react';
 
-function Card({ c, t }) {
+export function Card({ c, t }) {
   const [flip, setFlip] = useState(false);
   const logo = c.photo.startsWith('/images/jars');
   return (

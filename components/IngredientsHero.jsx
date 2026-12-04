@@ -4,12 +4,12 @@ import { ridgePoints, toLine } from '@/lib/mountains';
 import { tr } from '@/lib/i18n';
 
 const COPY = {
-  en: { eyebrow: 'Pure. Potent. Premium.', title: 'Trusted Ingredients, Thoughtfully Formulated for Everyday Wellness', text: 'Our premium formulations are developed with Ayurvedic expertise, bringing together carefully selected ingredients to support your daily wellness and mindful routine.' },
-  da: { eyebrow: 'Ren. Kraftfuld. Premium.', title: 'Pålidelige ingredienser, omhyggeligt sammensat til hverdagens velvære', text: 'Vores premiumformuleringer er udviklet med ayurvedisk ekspertise og samler nøje udvalgte ingredienser, der støtter dit daglige velvære og din bevidste rutine.' },
-  de: { eyebrow: 'Rein. Kraftvoll. Premium.', title: 'Vertrauenswürdige Inhaltsstoffe, sorgfältig komponiert für das tägliche Wohlbefinden', text: 'Unsere Premium-Rezepturen entstehen mit ayurvedischem Fachwissen und vereinen sorgfältig ausgewählte Inhaltsstoffe, die dein tägliches Wohlbefinden und deine achtsame Routine unterstützen.' },
-  fr: { eyebrow: 'Pur. Puissant. Premium.', title: 'Des ingrédients de confiance, formulés avec soin pour le bien-être au quotidien', text: 'Nos formules premium sont développées avec une expertise ayurvédique et réunissent des ingrédients soigneusement choisis pour accompagner votre bien-être quotidien et votre routine consciente.' },
-  es: { eyebrow: 'Puro. Potente. Premium.', title: 'Ingredientes de confianza, formulados con cuidado para el bienestar diario', text: 'Nuestras formulaciones premium se desarrollan con experiencia ayurvédica y reúnen ingredientes cuidadosamente seleccionados para acompañar tu bienestar diario y tu rutina consciente.' },
-  ar: { eyebrow: 'نقي. فعّال. فاخر.', title: 'مكونات موثوقة، مركّبة بعناية من أجل العافية اليومية', text: 'تم تطوير تركيباتنا الفاخرة بخبرة أيورفيدية، لتجمع مكونات مختارة بعناية تدعم عافيتك اليومية وروتينك الواعي.' },
+  en: { eyebrow: 'Pure. Potent. Premium.', title: 'Every ingredient, openly listed', text: 'What is in each product and how much, in one place.' },
+  da: { eyebrow: 'Ren. Kraftfuld. Premium.', title: 'Hver ingrediens, åbent oplistet', text: 'Hvad der er i hvert produkt, og hvor meget, samlet ét sted.' },
+  de: { eyebrow: 'Rein. Kraftvoll. Premium.', title: 'Jeder Inhaltsstoff, offen aufgelistet', text: 'Was in jedem Produkt steckt und wie viel, an einem Ort.' },
+  fr: { eyebrow: 'Pur. Puissant. Premium.', title: 'Chaque ingrédient, listé en toute transparence', text: 'Ce que contient chaque produit, et en quelle quantité, au même endroit.' },
+  es: { eyebrow: 'Puro. Potente. Premium.', title: 'Cada ingrediente, a la vista', text: 'Qué lleva cada producto y en qué cantidad, en un solo lugar.' },
+  ar: { eyebrow: 'نقي. فعّال. فاخر.', title: 'كل مكوّن، معروض بوضوح', text: 'ما يحتويه كل منتج وبأي كمية، في مكان واحد.' },
 };
 
 export default function IngredientsHero({ lang }) {
