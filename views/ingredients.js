@@ -4,12 +4,31 @@ import IngredientLibrary from '@/components/IngredientLibrary';
 import { pageMeta } from '@/lib/seo';
 import { pdpText } from '@/lib/pdp';
 import { site } from '@/lib/site';
+import IngredientsFaq from '@/components/IngredientsFaq';
+import HomeBundlesTiles from '@/components/HomeBundlesTiles';
+import { T as FAQ } from '@/views/faq';
+import { getTop3 } from '@/lib/top-bundles';
 import { PHOTOS, AMOUNTS, CLAIMS, MORE } from '@/lib/ingredients';
 import { LIBRARY, NAMES, KIND, UI } from '@/lib/ingredient-library';
 
 export const meta = (lang) => pageMeta('ingredients', lang, '/ingredients/');
 
-export default function IngredientsView({ lang }) {
+const FAQ_UI = {
+  en: { title: 'FAQs', cta: 'Explore all FAQs', bundles: ['Every ingredient,', 'one ritual.'] },
+  da: { title: 'FAQ', cta: 'Se alle spørgsmål', bundles: ['Alle ingredienser,', 'ét ritual.'] },
+  de: { title: 'FAQ', cta: 'Alle Fragen ansehen', bundles: ['Alle Inhaltsstoffe,', 'ein Ritual.'] },
+  fr: { title: 'FAQ', cta: 'Toutes les questions', bundles: ['Tous les ingrédients,', 'un seul rituel.'] },
+  es: { title: 'Preguntas frecuentes', cta: 'Ver todas las preguntas', bundles: ['Todos los ingredientes,', 'un solo ritual.'] },
+  ar: { title: 'الأسئلة الشائعة', cta: 'كل الأسئلة', bundles: ['كل المكونات،', 'طقس واحد.'] },
+};
+// Questions about ingredients, taken from the main FAQ page so the answers stay the same everywhere:
+// what is in the resin, what is in the gummies/drops/capsules, where it comes from, how to tell it is real.
+const FAQ_PICK = [5, 4, 1, 2];
+
+export default async function IngredientsView({ lang }) {
+  const top3 = await getTop3(lang);
+  const fq = FAQ_UI[lang] || FAQ_UI.en;
+  const faqItems = FAQ_PICK.map((i) => (FAQ[lang] || FAQ.en).groups[0].items[i]);
   const ui = UI[lang] || UI.en;
   const names2 = NAMES[lang] || NAMES.en;
   const kind = KIND[lang] || KIND.en;
@@ -46,6 +65,8 @@ export default function IngredientsView({ lang }) {
           <IngredientLibrary items={items} ui={ui} lang={lang} />
         </div>
       </Reveal>
+      <IngredientsFaq title={fq.title} items={faqItems} cta={fq.cta} href="/faq/" image="/images/hero-resin-maroon.webp" />
+      <HomeBundlesTiles bundles={top3} heading={fq.bundles} />
     </>
   );
 }
