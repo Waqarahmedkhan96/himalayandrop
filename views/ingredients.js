@@ -1,4 +1,4 @@
-import PageHero from '@/components/PageHero';
+import IngredientsHero from '@/components/IngredientsHero';
 import Reveal from '@/components/Reveal';
 import IngredientCards from '@/components/IngredientCards';
 import { pageMeta } from '@/lib/seo';
@@ -33,7 +33,7 @@ export default function IngredientsView({ lang }) {
 
   return (
     <>
-      <PageHero {...c.hero} />
+      <IngredientsHero lang={lang} />
       <Reveal as="section" className="section tight-top">
         <div className="container">
           <header className="ig-head">
