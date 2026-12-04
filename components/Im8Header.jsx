@@ -34,7 +34,6 @@ export default function Im8Header() {
   const shopGroup = site[lang].menu[0];
   const products = shopGroup.items.filter((it) => it.img && it.href.startsWith('/products/'));
   const all = site[lang].menu.flatMap((g) => g.items || []);
-  const faq = all.find((it) => it.href === '/faq/');
   const rewards = site[lang].menu.find((g) => g.href === '/rewards/');
   const count = cart?.totalQuantity || 0;
 
@@ -49,20 +48,13 @@ export default function Im8Header() {
 
   const close = () => setMenu(false);
   const tab = open ? 0 : -1;
-  // IM8 order: Shop, Bundles, Ingredients, Reviews, Discover (a menu of the rest).
-  const ingredients = all.find((it) => it.href === '/ingredients/');
-  const links = [
-    { href: '/bundles/', label: t.bundles },
-    { href: '/ingredients/', label: ingredients?.label || 'Ingredients' },
-    { href: '/reviews/', label: t.reviews },
-  ];
+  // Order: Shop, Bundles, Our Shilajit (menu incl. Ingredients), Reviews, Discover.
   const discoverGroup = site[lang].menu.find((g) => g.href === '/about/');
   const sourceGroup = site[lang].menu.find((g) => g.href === '/our-shilajit/');
-  const discover = [
-    ...(sourceGroup?.items || []).filter((it) => it.href !== '/ingredients/' && it.href !== '/faq/'),
-    ...(discoverGroup?.items || []),
-    ...(faq ? [faq] : []),
-  ].filter((it, n, a) => a.findIndex((x) => x.href === it.href) === n && it.href !== '/reviews/' && it.href !== '/wall/');
+  const sourceItems = sourceGroup?.items || [];
+  const discover = (discoverGroup?.items || []).filter((it, n, a) => a.findIndex((x) => x.href === it.href) === n
+    && !sourceItems.some((x) => x.href === it.href) && it.href !== '/reviews/' && it.href !== '/wall/');
+  const reviewsLink = { href: '/reviews/', label: t.reviews };
 
   return (
     <>
@@ -97,7 +89,18 @@ export default function Im8Header() {
                 </div>
               </div>
             </div>
-            {links.map((l) => <Link key={l.href} href={l.href} className="im8-nav-top">{l.label}</Link>)}
+            <Link href="/bundles/" className="im8-nav-top">{t.bundles}</Link>
+            <div className="im8-nav-group">
+              <Link href={sourceGroup?.href || '/our-shilajit/'} className="im8-nav-top">{sourceGroup?.label || 'Our Shilajit'} <Chevron /></Link>
+              <div className="im8-mega">
+                <ul className="im8-dd">
+                  {sourceItems.map((d) => (
+                    <li key={d.href}><Link href={d.href}><strong>{d.label}</strong><em>{d.text}</em></Link></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <Link href={reviewsLink.href} className="im8-nav-top">{reviewsLink.label}</Link>
             <div className="im8-nav-group">
               <Link href={discoverGroup?.href || '/about/'} className="im8-nav-top">{discoverGroup?.label || 'Discover'} <Chevron /></Link>
               <div className="im8-mega">
@@ -139,7 +142,7 @@ export default function Im8Header() {
           <Link href="/shop/" onClick={close} tabIndex={tab} className="im8-dall">{t.viewAll} <Arrow size={12} /></Link>
 
           <div className="im8-drows">
-            {[...links.slice(1), ...discover].map((l) => (
+            {[...sourceItems, reviewsLink, ...discover].map((l) => (
               <Link key={l.href} href={l.href} onClick={close} tabIndex={tab}>{l.label}<Arrow size={12} /></Link>
             ))}
             {rewards && <Link href={rewards.href} onClick={close} tabIndex={tab}>{rewards.label}<Arrow size={12} /></Link>}
