@@ -11,7 +11,8 @@ export const meta = (lang) => pageMeta('certificates', lang, '/certificates/');
 // Replace `file` with a link to each certificate PDF. Remove any you do not hold.
 const T = {
   en: {
-    hero: { eyebrow: 'Certificates', title: 'Standards you', accent: 'can check.', lead: 'The quality systems we produce under, the tests every batch passes, and the promise behind every jar.' },
+    hero: { eyebrow: 'Quality and Standards', title: 'Standards you', accent: 'can check.', lead: 'The quality systems we produce under, the tests every batch passes, and the promise behind every jar.' },
+    commit: { title: "Our Commitment to Quality", text: "We hold ourselves to recognised food-safety and quality standards, and every batch is tested for heavy metals by an independent laboratory, so each jar reaches you as pure as it left the mountain.", alt: "Himalayan Drop shilajit resin, gummies, drops and capsules" },
     details: {
       gmp: { title: 'GMP certified', text: 'Good Manufacturing Practice: production follows documented, hygienic and consistent procedures, checked by audit.', file: null },
       iso22000: { title: 'ISO 22000', text: 'An international standard for food safety management, covering every step from raw material to packing.', file: null },
@@ -27,7 +28,8 @@ const T = {
     ],
   },
   da: {
-    hero: { eyebrow: 'Certifikater', title: 'Standarder, du', accent: 'kan tjekke.', lead: 'Kvalitetssystemerne vi producerer under, testene hver batch består, og løftet bag hver krukke.' },
+    hero: { eyebrow: 'Kvalitet og standarder', title: 'Standarder, du', accent: 'kan tjekke.', lead: 'Kvalitetssystemerne vi producerer under, testene hver batch består, og løftet bag hver krukke.' },
+    commit: { title: "Vores forpligtelse til kvalitet", text: "Vi arbejder efter anerkendte standarder for fødevaresikkerhed og kvalitet, og hver batch testes for tungmetaller af et uafhængigt laboratorium, så hver krukke når frem til dig lige så ren, som den forlod bjerget.", alt: "Himalayan Drop shilajit-resin, vingummi, dråber og kapsler" },
     details: {
       gmp: { title: 'GMP-certificeret', text: 'God fremstillingspraksis: produktionen følger dokumenterede, hygiejniske og ensartede procedurer, kontrolleret ved audit.', file: null },
       iso22000: { title: 'ISO 22000', text: 'En international standard for ledelse af fødevaresikkerhed, der dækker hvert trin fra råvare til pakning.', file: null },
@@ -43,7 +45,8 @@ const T = {
     ],
   },
   de: {
-    hero: { eyebrow: 'Zertifikate', title: 'Standards, die du', accent: 'prüfen kannst.', lead: 'Die Qualitätssysteme, nach denen wir herstellen, die Prüfungen jeder Charge und das Versprechen hinter jedem Glas.' },
+    hero: { eyebrow: 'Qualität und Standards', title: 'Standards, die du', accent: 'prüfen kannst.', lead: 'Die Qualitätssysteme, nach denen wir herstellen, die Prüfungen jeder Charge und das Versprechen hinter jedem Glas.' },
+    commit: { title: "Unser Qualitätsversprechen", text: "Wir arbeiten nach anerkannten Standards für Lebensmittelsicherheit und Qualität, und jede Charge wird von einem unabhängigen Labor auf Schwermetalle geprüft, damit jedes Glas so rein bei dir ankommt, wie es den Berg verlassen hat.", alt: "Himalayan Drop Shilajit-Resin, Fruchtgummis, Tropfen und Kapseln" },
     details: {
       gmp: { title: 'GMP-zertifiziert', text: 'Gute Herstellungspraxis: Die Produktion folgt dokumentierten, hygienischen und gleichbleibenden Abläufen, kontrolliert durch Audits.', file: null },
       iso22000: { title: 'ISO 22000', text: 'Internationaler Standard für Lebensmittelsicherheits-Management, vom Rohstoff bis zur Abfüllung.', file: null },
@@ -59,7 +62,8 @@ const T = {
     ],
   },
   fr: {
-    hero: { eyebrow: 'Certificats', title: 'Des normes', accent: 'vérifiables.', lead: 'Les systèmes qualité de notre production, les tests réussis par chaque lot et la promesse derrière chaque pot.' },
+    hero: { eyebrow: 'Qualité et normes', title: 'Des normes', accent: 'vérifiables.', lead: 'Les systèmes qualité de notre production, les tests réussis par chaque lot et la promesse derrière chaque pot.' },
+    commit: { title: "Notre engagement qualité", text: "Nous suivons des normes reconnues de sécurité alimentaire et de qualité, et chaque lot est testé pour les métaux lourds par un laboratoire indépendant, afin que chaque pot vous parvienne aussi pur qu’à son départ de la montagne.", alt: "Résine, gommes, gouttes et gélules de shilajit Himalayan Drop" },
     details: {
       gmp: { title: 'Certifié GMP', text: 'Bonnes pratiques de fabrication : une production qui suit des procédures documentées, hygiéniques et constantes, contrôlées par audit.', file: null },
       iso22000: { title: 'ISO 22000', text: 'Norme internationale de management de la sécurité des aliments, de la matière première au conditionnement.', file: null },
@@ -75,7 +79,8 @@ const T = {
     ],
   },
   es: {
-    hero: { eyebrow: 'Certificados', title: 'Estándares que', accent: 'puedes comprobar.', lead: 'Los sistemas de calidad con los que producimos, los análisis que supera cada lote y la promesa detrás de cada tarro.' },
+    hero: { eyebrow: 'Calidad y normas', title: 'Estándares que', accent: 'puedes comprobar.', lead: 'Los sistemas de calidad con los que producimos, los análisis que supera cada lote y la promesa detrás de cada tarro.' },
+    commit: { title: "Nuestro compromiso con la calidad", text: "Seguimos normas reconocidas de seguridad alimentaria y calidad, y cada lote se analiza en busca de metales pesados en un laboratorio independiente, para que cada tarro llegue a ti tan puro como salió de la montaña.", alt: "Resina, gominolas, gotas y cápsulas de shilajit Himalayan Drop" },
     details: {
       gmp: { title: 'Certificado GMP', text: 'Buenas prácticas de fabricación: la producción sigue procedimientos documentados, higiénicos y constantes, verificados por auditoría.', file: null },
       iso22000: { title: 'ISO 22000', text: 'Norma internacional de gestión de la seguridad alimentaria, desde la materia prima hasta el envasado.', file: null },
@@ -91,7 +96,8 @@ const T = {
     ],
   },
   ar: {
-    hero: { eyebrow: 'الشهادات', title: 'معايير يمكنك', accent: 'التحقق منها.', lead: 'أنظمة الجودة التي ننتج وفقها، والفحوص التي تجتازها كل دفعة، والوعد خلف كل عبوة.' },
+    hero: { eyebrow: 'الجودة والمعايير', title: 'معايير يمكنك', accent: 'التحقق منها.', lead: 'أنظمة الجودة التي ننتج وفقها، والفحوص التي تجتازها كل دفعة، والوعد خلف كل عبوة.' },
+    commit: { title: "التزامنا بالجودة", text: "نلتزم بمعايير معترف بها لسلامة الغذاء والجودة، وتُفحص كل دفعة بحثاً عن المعادن الثقيلة في مختبر مستقل، لتصلك كل عبوة نقية كما غادرت الجبل.", alt: "راتنج وعلكات وقطرات وكبسولات شيلاجيت Himalayan Drop" },
     details: {
       gmp: { title: 'معتمد GMP', text: 'ممارسات التصنيع الجيدة: إنتاج يتبع إجراءات موثقة وصحية وثابتة، تخضع للتدقيق.', file: null },
       iso22000: { title: 'ISO 22000', text: 'معيار دولي لإدارة سلامة الغذاء، يغطي كل خطوة من المادة الخام إلى التعبئة.', file: null },
@@ -116,6 +122,13 @@ export default function CertificatesView({ lang }) {
   return (
     <>
       <PageHero {...t.hero} />
+      <Reveal as="section" className="qc">
+        <img className="qc-img" src="/images/collection-lineup.webp" alt={t.commit.alt} width="1800" height="1029" decoding="async" data-reveal />
+        <div className="qc-copy" data-reveal>
+          <h2>{t.commit.title}</h2>
+          <p>{t.commit.text}</p>
+        </div>
+      </Reveal>
       <Reveal as="section" className="section tight-top">
         <div className="container">
           <h2 className="sr-only">{t.hero.eyebrow}</h2>
