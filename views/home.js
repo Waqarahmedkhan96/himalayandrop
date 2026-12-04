@@ -12,6 +12,7 @@ import BenefitsExplorer from '@/components/BenefitsExplorer';
 import HomeBundlesSwitch from '@/components/HomeBundlesSwitch';
 import WhyMedals from '@/components/WhyMedals';
 import Im8Home from '@/components/Im8Home';
+import { getReviews } from '@/lib/reviews';
 import { getDemoBundles } from '@/lib/bundles';
 import { getProducts, getProduct, isShopifyConnected } from '@/lib/shopify';
 import { pageMeta, pages, BRAND } from '@/lib/seo';
@@ -25,8 +26,10 @@ export function meta(lang) {
 // The three bundles shown on the home page. With Shopify connected, price, stock and variant
 // come from the Shopify product with the same handle (same as the bundles page).
 const TOP3 = ['bundle-daily-ritual', 'bundle-summit-set', 'bundle-gift-of-the-mountain'];
-async function getTop3(lang) {
-  const demo = TOP3.map((h) => getDemoBundles(lang).find((b) => b.handle === h)).filter(Boolean)
+// The IM8 version leads with the flagship stack.
+const IM8_TOP3 = ['bundle-complete-collection', 'bundle-summit-set', 'bundle-daily-ritual'];
+export async function getTop3(lang, handles = TOP3) {
+  const demo = handles.map((h) => getDemoBundles(lang).find((b) => b.handle === h)).filter(Boolean)
     .map((b) => ({ ...b, jars: `/images/bundles/jars-${b.handle.replace('bundle-', '')}.webp` }));
   if (!isShopifyConnected) return demo;
   return Promise.all(demo.map(async (b) => {
@@ -38,7 +41,7 @@ async function getTop3(lang) {
 }
 
 export default async function HomeView({ lang }) {
-  const [products, top3] = await Promise.all([getProducts(lang), getTop3(lang)]);
+  const [products, top3, im8Sets] = await Promise.all([getProducts(lang), getTop3(lang), getTop3(lang, IM8_TOP3)]);
   return (
     <>
       {/* Current design (default). The version switch shows one of the two. */}
@@ -60,7 +63,7 @@ export default async function HomeView({ lang }) {
       </div>
       {/* IM8-inspired design */}
       <div className="v-im8">
-        <Im8Home products={products} bundles={top3} />
+        <Im8Home products={products} bundles={im8Sets} reviews={getReviews(lang)} />
       </div>
     </>
   );

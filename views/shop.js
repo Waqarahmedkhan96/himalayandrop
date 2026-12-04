@@ -5,7 +5,11 @@ import BenefitsExplorer from '@/components/BenefitsExplorer';
 import Comparison from '@/components/Comparison';
 import JsonLd from '@/components/JsonLd';
 import BundleTeaser from '@/components/BundleTeaser';
+import Im8Shop from '@/components/Im8Shop';
 import { getProducts } from '@/lib/shopify';
+import { getReviews } from '@/lib/reviews';
+import { getTop3 } from '@/views/home';
+import { site } from '@/lib/site';
 import { pageMeta, abs } from '@/lib/seo';
 import { localizeHref, tr } from '@/lib/i18n';
 
@@ -22,7 +26,9 @@ const T = {
 
 export default async function ShopView({ lang }) {
   const t = tr(T, lang);
-  const products = await getProducts(lang);
+  const [products, flagshipList] = await Promise.all([getProducts(lang), getTop3(lang, ['bundle-complete-collection'])]);
+  const menu = site[lang].menu;
+  const links = { bundles: menu[0].items.find((i) => i.href === '/bundles/')?.label || 'Bundles', ingredients: menu.flatMap((g) => g.items || []).find((i) => i.href === '/ingredients/')?.label || 'Ingredients' };
   const list = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -31,6 +37,8 @@ export default async function ShopView({ lang }) {
   return (
     <>
       <JsonLd data={list} />
+      <div className="v-im8"><Im8Shop hero={t} products={products} flagship={flagshipList[0]} reviews={getReviews(lang)} links={links} /></div>
+      <div className="v-classic">
       <PageHero eyebrow={t.eyebrow} title={t.title} accent={t.accent} lead={t.lead} />
       <Reveal as="section" className="section shop-section">
         <div className="container">
@@ -45,6 +53,7 @@ export default async function ShopView({ lang }) {
       <BundleTeaser />
       <BenefitsExplorer />
       <Comparison />
+      </div>
     </>
   );
 }

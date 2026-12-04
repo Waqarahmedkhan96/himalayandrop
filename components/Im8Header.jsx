@@ -49,13 +49,20 @@ export default function Im8Header() {
 
   const close = () => setMenu(false);
   const tab = open ? 0 : -1;
+  // IM8 order: Shop, Bundles, Ingredients, Reviews, Discover (a menu of the rest).
+  const ingredients = all.find((it) => it.href === '/ingredients/');
   const links = [
     { href: '/bundles/', label: t.bundles },
-    { href: '/our-shilajit/', label: t.source },
-    { href: '/lab-results/', label: t.lab },
+    { href: '/ingredients/', label: ingredients?.label || 'Ingredients' },
     { href: '/reviews/', label: t.reviews },
-    { href: '/our-story/', label: t.story },
   ];
+  const discoverGroup = site[lang].menu.find((g) => g.href === '/about/');
+  const sourceGroup = site[lang].menu.find((g) => g.href === '/our-shilajit/');
+  const discover = [
+    ...(sourceGroup?.items || []).filter((it) => it.href !== '/ingredients/' && it.href !== '/faq/'),
+    ...(discoverGroup?.items || []),
+    ...(faq ? [faq] : []),
+  ].filter((it, n, a) => a.findIndex((x) => x.href === it.href) === n && it.href !== '/reviews/' && it.href !== '/wall/');
 
   return (
     <>
@@ -91,6 +98,16 @@ export default function Im8Header() {
               </div>
             </div>
             {links.map((l) => <Link key={l.href} href={l.href} className="im8-nav-top">{l.label}</Link>)}
+            <div className="im8-nav-group">
+              <Link href={discoverGroup?.href || '/about/'} className="im8-nav-top">{discoverGroup?.label || 'Discover'} <Chevron /></Link>
+              <div className="im8-mega">
+                <ul className="im8-dd">
+                  {discover.map((d) => (
+                    <li key={d.href}><Link href={d.href}><strong>{d.label}</strong><em>{d.text}</em></Link></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </nav>
 
           <div className="im8-actions">
@@ -122,10 +139,9 @@ export default function Im8Header() {
           <Link href="/shop/" onClick={close} tabIndex={tab} className="im8-dall">{t.viewAll} <Arrow size={12} /></Link>
 
           <div className="im8-drows">
-            {links.slice(1).map((l) => (
+            {[...links.slice(1), ...discover].map((l) => (
               <Link key={l.href} href={l.href} onClick={close} tabIndex={tab}>{l.label}<Arrow size={12} /></Link>
             ))}
-            {faq && <Link href={faq.href} onClick={close} tabIndex={tab}>{faq.label}<Arrow size={12} /></Link>}
             {rewards && <Link href={rewards.href} onClick={close} tabIndex={tab}>{rewards.label}<Arrow size={12} /></Link>}
           </div>
 

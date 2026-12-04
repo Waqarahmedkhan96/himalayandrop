@@ -16,14 +16,20 @@ import { IM8 } from '@/lib/im8-i18n';
 import { IM8H, SAMPLE, PHOTOS, PEOPLE } from '@/lib/im8-home2';
 import { nameOf } from '@/lib/im8-names';
 import Im8Rating from './Im8Rating';
+import Im8People from './Im8People';
+import Im8ValueStack from './Im8ValueStack';
+import Im8Faq from './Im8Faq';
+import Im8ReviewsTeaser from './Im8ReviewsTeaser';
+import { IM8C } from '@/lib/im8-home3';
 
 const ORDER = ['shilajit-gold-resin', 'shilajit-silver-resin', 'shilajit-gummies', 'shilajit-drops', 'shilajit-capsules'];
 const SET_ORDER = ['bundle-complete-collection', 'bundle-summit-set', 'bundle-daily-ritual'];
 
-export default function Im8Home({ products = [], bundles = [] }) {
+export default function Im8Home({ products = [], bundles = [], reviews = [] }) {
   const lang = useLang();
   const t = IM8[lang] || IM8.en;
   const h = IM8H[lang] || IM8H.en;
+  const c3 = IM8C[lang] || IM8C.en;
   const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
@@ -47,6 +53,9 @@ export default function Im8Home({ products = [], bundles = [] }) {
             <Im8Rating />
             <h1>{t.hero.h1a} <em>{t.hero.h1b}</em></h1>
             <p className="im8-lead">{t.hero.sub}</p>
+            <ul className="im8-checks">
+              {c3.checks.map((x) => <li key={x}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{x}</li>)}
+            </ul>
             <div className="im8-cta-row">
               <Link href="/bundles/#bundle-complete-collection" className="im8-btn dark">{t.hero.cta1} <Arrow size={14} /></Link>
               <Link href="/lab-results/" className="im8-btn outl">{t.hero.cta2}</Link>
@@ -73,28 +82,6 @@ export default function Im8Home({ products = [], bundles = [] }) {
           </li>
         </ul>
         <p className="im8-proof-link"><Link href="/lab-results/">{h.proof.link} <Arrow size={13} /></Link></p>
-      </section>
-
-      {/* 2b · Ambassadors (sample) */}
-      <section className="im8-sec im8-people" aria-labelledby="im8-people-h">
-        <header className="im8-head">
-          <p className="im8-eyebrow">{h.people.eyebrow}</p>
-          <h2 id="im8-people-h">{h.people.title}</h2>
-          <p>{h.people.sub}</p>
-          {SAMPLE && <span className="im8-sample">Sample content, replace with real partners before launch</span>}
-        </header>
-        <div className="im8-people-track">
-          {PEOPLE.map((p, i) => (
-            <figure key={p.handle} className="im8-person">
-              <div className="im8-person-top">
-                <span className="im8-avatar" style={{ background: p.hue }} aria-hidden="true">{p.name.charAt(0)}</span>
-                <div><strong>{p.name}</strong><span dir="ltr">{p.handle}</span></div>
-              </div>
-              <blockquote>{h.people.quotes[i]}</blockquote>
-              <figcaption>{p.product} · {p.city}</figcaption>
-            </figure>
-          ))}
-        </div>
       </section>
 
       {/* 3 · Sets first */}
@@ -155,6 +142,12 @@ export default function Im8Home({ products = [], bundles = [] }) {
         </div>
       </section>
 
+      {/* 4a · Ambassadors carousel (sample) */}
+      <Im8People />
+
+      {/* 4a2 · Value stack */}
+      <Im8ValueStack bundle={summit} />
+
       {/* 4b · Daily ritual with photos */}
       <section className="im8-ritual">
         <div className="im8-ritual-in">
@@ -198,6 +191,9 @@ export default function Im8Home({ products = [], bundles = [] }) {
         </figure>
       </section>
 
+      {/* 6b · Reviews */}
+      <Im8ReviewsTeaser reviews={reviews} />
+
       {/* 7 · Guarantee */}
       <section className="im8-guarantee">
         <div className="im8-g-num" aria-hidden="true">60</div>
@@ -225,6 +221,8 @@ export default function Im8Home({ products = [], bundles = [] }) {
           </div>
         </div>
       </section>
+
+      <Im8Faq />
 
       <div className="im8-news"><Newsletter /></div>
 

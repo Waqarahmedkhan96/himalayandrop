@@ -90,3 +90,4 @@ export default function Faq() {
     </Reveal>
   );
 }
+export const FAQ_T = T;
