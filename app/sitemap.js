@@ -1,5 +1,5 @@
 // /sitemap.xml: every page in every language, each linked to all its
-// counterparts with hreflang (with country codes: de-DE, ar-AE, ur-PK ...).
+// counterparts with hreflang (with country codes: de-DE, ar-AE ...).
 import { SITE_URL, LOCALES, LANGS, localizeHref } from '@/lib/i18n';
 import { getProducts } from '@/lib/shopify';
 import { POST_SLUGS } from '@/lib/postSlugs';
@@ -14,11 +14,12 @@ const STATIC = [
   ['/bundles/', 0.8, 'weekly'],
   ['/our-shilajit/', 0.8, 'monthly'],
   ['/process/', 0.7, 'monthly'],
+  ['/ingredients/', 0.7, 'monthly'],
   ['/lab-results/', 0.8, 'monthly'],
   ['/how-to-use/', 0.7, 'monthly'],
   ['/faq/', 0.7, 'monthly'],
   ['/blog/', 0.7, 'weekly'],
-  ['/our-story/', 0.5, 'monthly'],
+  ['/about/', 0.5, 'monthly'],
   ['/certificates/', 0.5, 'monthly'],
   ['/reviews/', 0.5, 'weekly'],
   ['/contact/', 0.4, 'yearly'],

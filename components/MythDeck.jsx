@@ -1,14 +1,14 @@
 'use client';
 // Myth vs fact carousel.
-// Phones: a fanned hand of cards (swipe sideways or tap).
-// Tablet and desktop: a wheel of landscape cards turning around a centre off
-// to the side (drag up/down, use the up/down buttons, keys or tap a card).
+// A wheel of landscape cards turning around a centre off to the side. Desktop and tablet: drag
+// up/down. Phones: a smaller wheel, swipe sideways. Also the buttons, keys or tap a card.
 // A new front card shows the myth first; after a few seconds (a gold bar shows
 // the time) or on a tap, it turns over to the fact. Text: lib/pdp.js (myths).
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from './LangProvider';
 import RealIcon from './RealIcon';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
+import { usePdp } from './OriginContext';
 import { pdpText } from '@/lib/pdp';
 
 const T = {
@@ -18,7 +18,6 @@ const T = {
   fr: { hint: 'Faites glisser ou touchez une carte', prev: 'Mythe précédent', next: 'Mythe suivant', of: 'sur', reveal: 'Touchez la carte pour voir la réalité', again: 'Touchez à nouveau pour le mythe' },
   es: { hint: 'Arrastra, desliza o toca una tarjeta', prev: 'Mito anterior', next: 'Mito siguiente', of: 'de', reveal: 'Toca la tarjeta para ver la realidad', again: 'Toca otra vez para el mito' },
   ar: { hint: 'اسحب أو اضغط على بطاقة', prev: 'الخرافة السابقة', next: 'الخرافة التالية', of: 'من', reveal: 'اضغط على البطاقة لرؤية الحقيقة', again: 'اضغط مجدداً لرؤية الخرافة' },
-  ur: { hint: 'کارڈ کو کھینچیں، سوائپ کریں یا ٹیپ کریں', prev: 'پچھلی غلط فہمی', next: 'اگلی غلط فہمی', of: 'میں سے', reveal: 'حقیقت دیکھنے کے لیے کارڈ پر ٹیپ کریں', again: 'غلط فہمی کے لیے دوبارہ ٹیپ کریں' },
 };
 
 const FINISH = ['velvet', 'gold', 'paper', 'ink', 'rose'];
@@ -41,7 +40,7 @@ const Arrow = ({ d }) => <svg viewBox="0 0 24 24" width="20" height="20" aria-hi
 export default function MythDeck({ kind }) {
   const lang = useLang();
   const t = T[lang] || T.en;
-  const m = pdpText(lang).myths;
+  const m = usePdp(lang).myths;
   const items = [
     [m.shared[0], 'crystal'],
     [m[kind] || m.resin, KIND_ICON[kind] || 'glass'],
@@ -53,17 +52,37 @@ export default function MythDeck({ kind }) {
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [auto, setAuto] = useState(true);
-  const [wheel, setWheel] = useState(false);
+  const wheel = true; // the wheel is used at every width; phones get a smaller one
+  const [narrow, setNarrow] = useState(false);
   const root = useRef(null);
   const drag = useRef(null);
   const stage = useRef(null);
 
+  const prevD = useRef(null);
+
+  // A card that wraps round from one end of the deck to the other must not sweep back across the
+  // wheel. Its position (--d) jumps by almost the whole circle, so the CSS transition would carry it
+  // the long way round, the opposite way to the others. Mark it, so it jumps while invisible and
+  // then fades in at its new place.
+  useLayoutEffect(() => {
+    const els = stage.current?.querySelectorAll('[data-i]');
+    if (!els) return undefined;
+    const now = Array.from(els, (_, i) => { let d = i - active; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; });
+    const jumped = [];
+    if (prevD.current) now.forEach((d, i) => { if (Math.abs(d - prevD.current[i]) > n / 2) { els[i].dataset.jump = '1'; jumped.push(els[i]); } });
+    prevD.current = now;
+    if (!jumped.length) return undefined;
+    let r2;
+    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => jumped.forEach((el) => { delete el.dataset.jump; })); });
+    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); jumped.forEach((el) => { delete el.dataset.jump; }); };
+  }, [active, n]);
+
   const go = useCallback((i) => { setActive(((i % n) + n) % n); setRevealed(false); setAuto(true); }, [n]);
 
-  // Wheel layout from tablet width up.
+  // Phones: the page scrolls up/down, so the wheel is turned by swiping sideways there.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const set = () => setWheel(mq.matches);
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    const set = () => setNarrow(mq.matches);
     set();
     mq.addEventListener('change', set);
     return () => mq.removeEventListener('change', set);
@@ -88,12 +107,12 @@ export default function MythDeck({ kind }) {
     { scope: root }
   );
 
-  const rtl = lang === 'ar' || lang === 'ur';
+  const rtl = lang === 'ar';
   // Wheel: drag up/down with mouse or touch. Fan (phones): drag up/down with a mouse, swipe sideways with touch.
   const amountOf = (d, e) => {
     const dy = e.clientY - d.y;
     const dx = e.clientX - d.x;
-    if (wheel || d.type === 'mouse' || Math.abs(dy) > Math.abs(dx)) return dy;
+    if ((wheel && !narrow) || d.type === 'mouse' || Math.abs(dy) > Math.abs(dx)) return dy;
     return rtl ? -dx : dx;
   };
   const onDown = (e) => {
@@ -196,6 +215,15 @@ export default function MythDeck({ kind }) {
                 aria-hidden={!front}
               >
                 <div className="md-lift">
+                  {front && (
+                    <div className="md-cardnav" onPointerDown={(e) => e.stopPropagation()}>
+                      <button type="button" onClick={() => go(active - 1)} aria-label={t.prev}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
+                      <span className="md-cardnav-dots" aria-hidden="true">
+                        {items.map((x, k) => <i key={x.myth} className={k === active ? 'on' : ''} />)}
+                      </span>
+                      <button type="button" onClick={() => go(active + 1)} aria-label={t.next}><Arrow d="M5 12h14M13 6l6 6-6 6" /></button>
+                    </div>
+                  )}
                   <div className="md-flip">
                     <div className="bd-card-in md-face md-front">
                       <div className="bd-top">

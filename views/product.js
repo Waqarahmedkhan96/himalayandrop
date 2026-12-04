@@ -1,12 +1,16 @@
 import { notFound } from 'next/navigation';
 import ProductView from '@/components/ProductView';
 import MythDeck from '@/components/MythDeck';
-import ShilajitAnatomy from '@/components/ShilajitAnatomy';
 import StoneComposition from '@/components/StoneComposition';
-import FormulaBenefits from '@/components/FormulaBenefits';
+import ProductChips from '@/components/ProductChips';
 import Comparison from '@/components/Comparison';
+import Harvest from '@/components/Harvest';
+import CertTabs from '@/components/CertTabs';
+import { LabSpotlight, HeavyMetals } from '@/components/LabResults';
 import JsonLd from '@/components/JsonLd';
-import { ProofStrip, LabSpotlight, LabelPanel, ProductReviews, Guarantee, ProductFaq, StickyBuy, RefreshOnLoad } from '@/components/ProductSections';
+import { OriginProvider } from '@/components/OriginContext';
+import { isHimalayan } from '@/lib/origin';
+import { ProofStrip, ProductReviews, Guarantee, ProductFaq, StickyBuy, RefreshOnLoad } from '@/components/ProductSections';
 import { faqItems } from '@/lib/pdp';
 import { getProduct, getProducts, isShopifyConnected } from '@/lib/shopify';
 import { productSeo } from '@/lib/products';
@@ -14,9 +18,9 @@ import { kindOf } from '@/lib/benefits';
 import { buildMeta, breadcrumbLd, abs, BRAND } from '@/lib/seo';
 import { localizeHref, tr } from '@/lib/i18n';
 
-const CATEGORY = { en: 'Food supplement', da: 'Kosttilskud', de: 'Nahrungsergänzungsmittel', fr: 'Complément alimentaire', es: 'Complemento alimenticio', ar: 'مكمل غذائي', ur: 'غذائی سپلیمنٹ' };
-const HOME = { en: 'Home', da: 'Forside', de: 'Startseite', fr: 'Accueil', es: 'Inicio', ar: 'الرئيسية', ur: 'ہوم' };
-const SHOP = { en: 'Shop', da: 'Shop', de: 'Shop', fr: 'Boutique', es: 'Tienda', ar: 'المتجر', ur: 'شاپ' };
+const CATEGORY = { en: 'Food supplement', da: 'Kosttilskud', de: 'Nahrungsergänzungsmittel', fr: 'Complément alimentaire', es: 'Complemento alimenticio', ar: 'مكمل غذائي' };
+const HOME = { en: 'Home', da: 'Forside', de: 'Startseite', fr: 'Accueil', es: 'Inicio', ar: 'الرئيسية' };
+const SHOP = { en: 'Shop', da: 'Shop', de: 'Shop', fr: 'Boutique', es: 'Tienda', ar: 'المتجر' };
 
 export async function params() {
   const products = await getProducts();
@@ -84,20 +88,23 @@ export default async function ProductPageView({ lang, handle }) {
       <JsonLd data={productLd} />
       <JsonLd data={crumbs} />
       <JsonLd data={faqLd} />
+    <OriginProvider handle={handle}>
       <ProductView product={product} />
       <ProofStrip />
       <LabSpotlight product={product} />
-      <LabelPanel product={product} kind={kind} />
-      <ShilajitAnatomy product={product} kind={kind} />
+      <HeavyMetals />
+      {!isHimalayan(handle) && <Harvest />}
       <StoneComposition />
-      {kind === 'capsules' && <FormulaBenefits product={product} />}
+      <ProductChips product={product} kind={kind} />
       <MythDeck kind={kind} />
       <ProductReviews product={product} kind={kind} />
       <Comparison initial={kind} />
+      <CertTabs />
       <Guarantee product={product} kind={kind} />
       <ProductFaq product={product} kind={kind} />
       <StickyBuy product={product} />
       <RefreshOnLoad />
+    </OriginProvider>
     </>
   );
 }

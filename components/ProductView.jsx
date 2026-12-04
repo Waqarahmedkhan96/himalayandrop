@@ -1,16 +1,17 @@
 'use client';
-import { useRef, useState } from 'react';
+import { isHimalayan, localizeOrigin } from '@/lib/origin';
+import { useEffect, useRef, useState } from 'react';
+import ImageLightbox from './ImageLightbox';
 import Link from './LLink';
 import { useT } from './LangProvider';
 
 const T = {
-  en: { step: 'Step', nothing: 'Nothing added', images: 'Product images', shop: 'Shop', soon: 'Launching soon', vat: 'incl. VAT', buy: 'Buy now', add: 'Add to cart', trust: ['Harvested above 5,000 m', 'Danish brand', 'Lab report per batch'], ingredient: 'Ingredient', amount: 'Amount', how: 'How to use', storage: 'Storage', caution: 'Caution', lab: 'Lab results', labText: 'Each batch is tested by an independent lab for heavy metals, quality and fulvic acid. Look up your batch number on our Lab results page.' },
-  da: { step: 'Trin', nothing: 'Intet tilsat', images: 'Produktbilleder', shop: 'Shop', soon: 'Lanceres snart', vat: 'inkl. moms', buy: 'Køb nu', add: 'Læg i kurv', trust: ['Høstet over 5.000 m', 'Dansk brand', 'Rapport for hver batch'], ingredient: 'Ingrediens', amount: 'Mængde', how: 'Sådan bruger du det', storage: 'Opbevaring', caution: 'Advarsler', lab: 'Laboratorieresultater', labText: 'Hver batch testes af et uafhængigt laboratorium for tungmetaller, kvalitet og fulvinsyre. Find dit batchnummer på siden Laboratorieresultater.' },
-  de: { step: 'Schritt', nothing: 'Nichts zugesetzt', images: 'Produktbilder', shop: 'Shop', soon: 'Bald erhältlich', vat: 'inkl. MwSt.', buy: 'Jetzt kaufen', add: 'In den Warenkorb', trust: ['Geerntet über 5.000 m', 'Dänische Marke', 'Laborbericht je Charge'], ingredient: 'Zutat', amount: 'Menge', how: 'Anwendung', storage: 'Aufbewahrung', caution: 'Hinweise', lab: 'Laborergebnisse', labText: 'Jede Charge wird von einem unabhängigen Labor auf Schwermetalle, Qualität und Fulvinsäure geprüft. Gib deine Chargennummer auf unserer Seite Laborergebnisse ein.' },
-  fr: { step: 'Étape', nothing: 'Rien d’ajouté', images: 'Images du produit', shop: 'Boutique', soon: 'Bientôt disponible', vat: 'TVA incluse', buy: 'Acheter', add: 'Ajouter au panier', trust: ['Récolté au-dessus de 5 000 m', 'Marque danoise', 'Rapport de labo par lot'], ingredient: 'Ingrédient', amount: 'Quantité', how: 'Utilisation', storage: 'Conservation', caution: 'Précautions', lab: 'Résultats de laboratoire', labText: 'Chaque lot est testé par un laboratoire indépendant : métaux lourds, qualité et acide fulvique. Consultez votre numéro de lot sur notre page Résultats de laboratoire.' },
-  es: { step: 'Paso', nothing: 'Nada añadido', images: 'Imágenes del producto', shop: 'Tienda', soon: 'Próximamente', vat: 'IVA incluido', buy: 'Comprar ahora', add: 'Añadir al carrito', trust: ['Recolectado a más de 5.000 m', 'Marca danesa', 'Informe de laboratorio por lote'], ingredient: 'Ingrediente', amount: 'Cantidad', how: 'Modo de uso', storage: 'Conservación', caution: 'Advertencias', lab: 'Resultados de laboratorio', labText: 'Cada lote lo analiza un laboratorio independiente: metales pesados, calidad y ácido fúlvico. Busca tu número de lote en nuestra página Resultados de laboratorio.' },
-  ar: { step: 'الخطوة', nothing: 'لا شيء مضاف', images: 'صور المنتج', shop: 'المتجر', soon: 'قريباً', vat: 'شامل الضريبة', buy: 'اشترِ الآن', add: 'أضف إلى السلة', trust: ['يُجمع فوق 5000 متر', 'علامة دنماركية', 'تقرير مخبري لكل دفعة'], ingredient: 'المكوّن', amount: 'الكمية', how: 'طريقة الاستخدام', storage: 'الحفظ', caution: 'تحذيرات', lab: 'نتائج المختبر', labText: 'يفحص مختبر مستقل كل دفعة للمعادن الثقيلة والجودة وحمض الفولفيك. ابحث عن رقم دفعتك في صفحة نتائج المختبر.' },
-  ur: { step: 'مرحلہ', nothing: 'کچھ شامل نہیں', images: 'پروڈکٹ کی تصاویر', shop: 'شاپ', soon: 'جلد دستیاب', vat: 'ٹیکس سمیت', buy: 'ابھی خریدیں', add: 'کارٹ میں شامل کریں', trust: ['5,000 میٹر سے بلند سے حاصل', 'ڈنمارک کا برانڈ', 'ہر بیچ کی لیب رپورٹ'], ingredient: 'جزو', amount: 'مقدار', how: 'استعمال کا طریقہ', storage: 'محفوظ کرنا', caution: 'احتیاط', lab: 'لیب رپورٹس', labText: 'ہر بیچ ایک آزاد لیبارٹری میں بھاری دھاتوں، معیار اور فلوک ایسڈ کے لیے ٹیسٹ ہوتا ہے۔ ہمارے لیب رپورٹس کے صفحے پر اپنا بیچ نمبر تلاش کریں۔' },
+  en: { step: 'Step', nothing: 'Nothing added', images: 'Product images', shop: 'Shop', soon: 'Launching soon', vat: 'incl. VAT', buy: 'Buy now', add: 'Add to cart', trust: ['Harvested above 5,000 m', 'Tested in Denmark', 'Lab report per batch'], ingredient: 'Ingredient', amount: 'Amount', how: 'How to use', storage: 'Storage', caution: 'Caution', lab: 'Lab results', labText: 'Each batch is tested by an independent lab for heavy metals, quality and fulvic acid. Look up your batch number on our Lab results page.' },
+  da: { step: 'Trin', nothing: 'Intet tilsat', images: 'Produktbilleder', shop: 'Shop', soon: 'Lanceres snart', vat: 'inkl. moms', buy: 'Køb nu', add: 'Læg i kurv', trust: ['Høstet over 5.000 m', 'Testet i Danmark', 'Rapport for hver batch'], ingredient: 'Ingrediens', amount: 'Mængde', how: 'Sådan bruger du det', storage: 'Opbevaring', caution: 'Advarsler', lab: 'Laboratorieresultater', labText: 'Hver batch testes af et uafhængigt laboratorium for tungmetaller, kvalitet og fulvinsyre. Find dit batchnummer på siden Laboratorieresultater.' },
+  de: { step: 'Schritt', nothing: 'Nichts zugesetzt', images: 'Produktbilder', shop: 'Shop', soon: 'Bald erhältlich', vat: 'inkl. MwSt.', buy: 'Jetzt kaufen', add: 'In den Warenkorb', trust: ['Geerntet über 5.000 m', 'In Dänemark getestet', 'Laborbericht je Charge'], ingredient: 'Zutat', amount: 'Menge', how: 'Anwendung', storage: 'Aufbewahrung', caution: 'Hinweise', lab: 'Laborergebnisse', labText: 'Jede Charge wird von einem unabhängigen Labor auf Schwermetalle, Qualität und Fulvinsäure geprüft. Gib deine Chargennummer auf unserer Seite Laborergebnisse ein.' },
+  fr: { step: 'Étape', nothing: 'Rien d’ajouté', images: 'Images du produit', shop: 'Boutique', soon: 'Bientôt disponible', vat: 'TVA incluse', buy: 'Acheter', add: 'Ajouter au panier', trust: ['Récolté au-dessus de 5 000 m', 'Testé au Danemark', 'Rapport de labo par lot'], ingredient: 'Ingrédient', amount: 'Quantité', how: 'Utilisation', storage: 'Conservation', caution: 'Précautions', lab: 'Résultats de laboratoire', labText: 'Chaque lot est testé par un laboratoire indépendant : métaux lourds, qualité et acide fulvique. Consultez votre numéro de lot sur notre page Résultats de laboratoire.' },
+  es: { step: 'Paso', nothing: 'Nada añadido', images: 'Imágenes del producto', shop: 'Tienda', soon: 'Próximamente', vat: 'IVA incluido', buy: 'Comprar ahora', add: 'Añadir al carrito', trust: ['Recolectado a más de 5.000 m', 'Analizado en Dinamarca', 'Informe de laboratorio por lote'], ingredient: 'Ingrediente', amount: 'Cantidad', how: 'Modo de uso', storage: 'Conservación', caution: 'Advertencias', lab: 'Resultados de laboratorio', labText: 'Cada lote lo analiza un laboratorio independiente: metales pesados, calidad y ácido fúlvico. Busca tu número de lote en nuestra página Resultados de laboratorio.' },
+  ar: { step: 'الخطوة', nothing: 'لا شيء مضاف', images: 'صور المنتج', shop: 'المتجر', soon: 'قريباً', vat: 'شامل الضريبة', buy: 'اشترِ الآن', add: 'أضف إلى السلة', trust: ['يُجمع فوق 5000 متر', 'فُحص في الدنمارك', 'تقرير مخبري لكل دفعة'], ingredient: 'المكوّن', amount: 'الكمية', how: 'طريقة الاستخدام', storage: 'الحفظ', caution: 'تحذيرات', lab: 'نتائج المختبر', labText: 'يفحص مختبر مستقل كل دفعة للمعادن الثقيلة والجودة وحمض الفولفيك. ابحث عن رقم دفعتك في صفحة نتائج المختبر.' },
 };
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { useCart } from '@/lib/cart';
@@ -23,6 +24,8 @@ import { Icon } from './Icons';
 import RealIcon from './RealIcon';
 import Im8ProductExtras from './Im8ProductExtras';
 import Im8Rating from './Im8Rating';
+import RatingLine from './RatingLine';
+import NutritionLabel from './NutritionLabel';
 import { FORMULA_KEYS } from '@/lib/labdata';
 import { howToSteps } from './HowToTabs';
 import { kindOf } from '@/lib/benefits';
@@ -69,7 +72,7 @@ function Ridge() {
 }
 // Wrap the place name in the title so it can sit in gold italics.
 const markSkardu = (txt) => {
-  const m = txt.match(/(Skardu|سکردو|سكردو)/);
+  const m = txt.match(/(Skardu|Himalayan|Himalaya|الهيمالايا|سکردو|سكردو)/);
   if (!m) return txt;
   const i = m.index;
   return <>{txt.slice(0, i)}<em>{m[0]}</em>{txt.slice(i + m[0].length)}</>;
@@ -81,30 +84,59 @@ const ALC = {
   fr: { eyebrow: 'La collection Skardu', withSub: '{p} avec l’abonnement', guarantee: 'Garantie satisfait ou remboursé 60 jours', place: 'Skardu, Pakistan · au-delà de 5 000 m', view: 'Voir la collection' },
   es: { eyebrow: 'La colección Skardu', withSub: '{p} con suscripción', guarantee: 'Garantía de devolución de 60 días', place: 'Skardu, Pakistán · más de 5.000 m', view: 'Ver la colección' },
   ar: { eyebrow: 'مجموعة سكردو', withSub: '{p} مع الاشتراك والتوفير', guarantee: 'ضمان استرداد المال لمدة 60 يوماً', place: 'سكردو، باكستان · فوق 5000 م', view: 'عرض المجموعة' },
-  ur: { eyebrow: 'سکردو کلیکشن', withSub: 'سبسکرائب اینڈ سیو کے ساتھ {p}', guarantee: '60 دن کی منی بیک گارنٹی', place: 'سکردو، پاکستان · 5,000 میٹر سے بلند', view: 'کلیکشن دیکھیں' },
 };
 
 // Small icon per formula row (same order as lib/products.js).
 // How-to step icons: the measuring step shows the spoon.
 const STEP_ICON = { jar: 'spoon' };
-const GUIDE = { en: 'See the full guide', da: 'Se hele vejledningen', de: 'Zur ganzen Anleitung', fr: 'Voir le guide complet', es: 'Ver la guía completa', ar: 'عرض الدليل الكامل', ur: 'مکمل رہنمائی دیکھیں' };
+const GAL = {
+  en: { prev: 'Previous image', next: 'Next image', zoom: 'Enlarge image', close: 'Close' },
+  da: { prev: 'Forrige billede', next: 'Næste billede', zoom: 'Forstør billede', close: 'Luk' },
+  de: { prev: 'Vorheriges Bild', next: 'Nächstes Bild', zoom: 'Bild vergrößern', close: 'Schließen' },
+  fr: { prev: 'Image précédente', next: 'Image suivante', zoom: 'Agrandir l’image', close: 'Fermer' },
+  es: { prev: 'Imagen anterior', next: 'Imagen siguiente', zoom: 'Ampliar imagen', close: 'Cerrar' },
+  ar: { prev: 'الصورة السابقة', next: 'الصورة التالية', zoom: 'تكبير الصورة', close: 'إغلاق' },
+};
+const GUIDE = { en: 'See the full guide', da: 'Se hele vejledningen', de: 'Zur ganzen Anleitung', fr: 'Voir le guide complet', es: 'Ver la guía completa', ar: 'عرض الدليل الكامل' };
 
 export default function ProductView({ product }) {
   const root = useRef(null);
   const { addItem, buyNow, busy } = useCart();
-  const t = useT(T);
+  const t0 = useT(T);
   const lang = useLang();
   const kind = kindOf(product.handle);
   const steps = howToSteps(lang, kind);
 
   // First slide is the clean packshot, then the packaging photos.
   const stage = STAGE[product.handle];
-  const a = useT(ALC);
+  const a0 = useT(ALC);
+  const him = isHimalayan(product.handle);
+  const t = him ? localizeOrigin(t0, lang) : t0;
+  const a = him ? localizeOrigin(a0, lang) : a0;
   const slides = [
     stage ? { src: stage, alt: product.imageAlt, cutout: false } : { src: product.image, alt: product.imageAlt, cutout: product.cutout },
     ...(product.gallery || []).map((g) => ({ ...g, cutout: false })),
   ];
   const [index, setIndex] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  const swipe = useRef(null);
+  const strip = useRef(null);
+  const [more, setMore] = useState(false);
+  const [less, setLess] = useState(false);
+  // Show a "next" arrow at the end of the thumbnail strip while more thumbnails are hidden.
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const check = () => {
+      setMore(Math.abs(el.scrollLeft) + el.clientWidth < el.scrollWidth - 6);
+      setLess(Math.abs(el.scrollLeft) > 6);
+    };
+    check();
+    el.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { el.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [slides.length]);
+  const g = useT(GAL);
   const slide = slides[index];
 
   useGSAP(
@@ -159,8 +191,22 @@ export default function ProductView({ product }) {
       )}
       <div className="container pdp-grid">
         <div className="pdp-gallery">
-          <div className={`pdp-media ${slide.cutout ? 'cutout' : 'photo'}${stage && index === 0 ? ' is-stage' : ''}`}>
-            <img key={slide.src} src={slide.src} alt={slide.alt} />
+          <div
+            className={`pdp-media ${slide.cutout ? 'cutout' : 'photo'}${stage && index === 0 ? ' is-stage' : ''}`}
+            onClick={() => setZoom(true)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(true); } }}
+            role="button"
+            tabIndex={0}
+            aria-label={g.zoom}
+            onTouchStart={(e) => { swipe.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              if (swipe.current == null || slides.length < 2) return;
+              const dx = e.changedTouches[0].clientX - swipe.current;
+              swipe.current = null;
+              if (Math.abs(dx) > 45) show((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+            }}
+          >
+            <img key={slide.src} src={slide.src} alt={slide.alt} width="1216" height="1200" decoding="async" fetchPriority="high" />
             {stage && (
               <span className="pdp-tag">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.8-2.6 6.6-6 7.9-3.4-1.3-6-4.1-6-7.9V5z" /><path d="m7.2 10 2 2 3.8-4" /></svg>
@@ -169,7 +215,8 @@ export default function ProductView({ product }) {
             )}
           </div>
           {slides.length > 1 && (
-            <div className="pdp-thumbs" role="tablist" aria-label={t.images}>
+            <div className="pdp-thumbs-wrap">
+            <div className="pdp-thumbs" role="tablist" aria-label={t.images} ref={strip}>
               {slides.map((s, i) => (
                 <button
                   key={s.src}
@@ -184,12 +231,28 @@ export default function ProductView({ product }) {
                 </button>
               ))}
             </div>
+            {less && (
+              <button type="button" className="pdp-thumbs-prev" aria-label={g.prev} onClick={() => strip.current?.scrollBy({ left: (document.dir === 'rtl' ? 1 : -1) * 160, behavior: 'smooth' })}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+              </button>
+            )}
+            {more && (
+              <button type="button" className="pdp-thumbs-next" aria-label={g.next} onClick={() => strip.current?.scrollBy({ left: (document.dir === 'rtl' ? -1 : 1) * 160, behavior: 'smooth' })}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </button>
+            )}
+            </div>
           )}
+          <div className="pdp-after">
+            <NutritionLabel product={product} kind={kind} />
+            <RatingLine className="pdp-rate-m" />
+          </div>
         </div>
         <div className="pdp-info">
-          <p className="crumb">
+          <p className="crumb pdp-crumb-m">
             <Link href="/shop/">{t.shop}</Link> / {product.title}
           </p>
+          <RatingLine className="pdp-rate-top" />
           <h1>
             <span className="line"><span>{titleParts ? <>{titleParts[0]} <em>{titleParts[1]}</em></> : product.title}</span></span>
           </h1>
@@ -200,16 +263,6 @@ export default function ProductView({ product }) {
             {stage && product.amount != null && <span className="pdp-subtag">{a.withSub.replace('{p}', formatMoney(Math.round(product.amount * (1 - SUBSCRIBE_PCT / 100) * 100) / 100, product.currency))}</span>}
           </p>
           <p className="desc">{product.description}</p>
-          {product.facts && (
-            <dl className="pdp-stats">
-              {product.facts.map(([v, l], i) => (
-                <div key={l}>
-                  <span className="ps-ico"><RealIcon name={factIcon(i, v, kind)} size={30} /></span>
-                  <span className="ps-txt"><dt><bdi>{v}</bdi></dt><dd>{l}</dd></span>
-                </div>
-              ))}
-            </dl>
-          )}
           {product.amount != null ? (
             <PurchaseBox product={product} />
           ) : (
@@ -280,6 +333,7 @@ export default function ProductView({ product }) {
           </div>
         </div>
       </div>
+      {zoom && <ImageLightbox slides={slides} index={index} onIndex={setIndex} onClose={() => setZoom(false)} labels={g} />}
     </section>
   );
 }

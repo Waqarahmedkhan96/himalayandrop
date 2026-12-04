@@ -19,13 +19,22 @@ const T = {
   fr: { mobile: 'Mobile', main: 'Menu principal', login: 'Connexion', create: 'Créer un compte', discover: 'Découvrir', account: 'Compte', cart: (n) => `Ouvrir le panier, ${n} articles`, menu: 'Menu', viewAll: 'Voir tous les produits', trust: ['Chaque lot testé en laboratoire', 'Garantie satisfait ou remboursé 60 jours'] },
   es: { mobile: 'Móvil', main: 'Menú principal', login: 'Iniciar sesión', create: 'Crear cuenta', discover: 'Descubrir', account: 'Cuenta', cart: (n) => `Abrir carrito, ${n} artículos`, menu: 'Menú', viewAll: 'Ver todos los productos', trust: ['Cada lote analizado en laboratorio', 'Garantía de devolución de 60 días'] },
   ar: { mobile: 'الجوال', main: 'القائمة الرئيسية', login: 'تسجيل الدخول', create: 'إنشاء حساب', discover: 'اكتشف', account: 'الحساب', cart: (n) => `فتح السلة، ${n} منتجات`, menu: 'القائمة', viewAll: 'عرض جميع المنتجات', trust: ['كل دفعة مفحوصة مخبرياً', 'ضمان استرداد المال لمدة 60 يوماً'] },
-  ur: { mobile: 'موبائل', main: 'مین مینو', login: 'لاگ ان', create: 'اکاؤنٹ بنائیں', discover: 'مزید دیکھیں', account: 'اکاؤنٹ', cart: (n) => `کارٹ کھولیں، ${n} اشیاء`, menu: 'مینو', viewAll: 'تمام مصنوعات دیکھیں', trust: ['ہر بیچ لیب ٹیسٹڈ', '60 دن کی منی بیک گارنٹی'] },
 };
 
 function Chevron() {
   return (
     <svg className="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
       <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+// Drop-shaped + button, the same one used on the About team cards.
+function DropPlus() {
+  return (
+    <svg className="mn-dp" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
+      <path className="d" d="M24 3C24 3 7 22 7 34a17 17 0 0 0 34 0C41 22 24 3 24 3Z" />
+      <g className="p"><path d="M24 27v14M17 34h14" /></g>
     </svg>
   );
 }
@@ -102,7 +111,12 @@ export default function Header() {
                       <span className="mn-img"><img src={it.img} alt="" loading="lazy" />{it.badge && <span className="mn-badge">{it.badge}</span>}</span>
                       <span className="mn-txt">
                         <strong>{it.label}</strong>
-                        <em>{it.blurb}</em>
+                        {it.blurb?.includes('•') ? (
+                          // Benefit words: each word keeps its dot, so lines never start with "•"
+                          <em className="mn-benefits">
+                            {it.blurb.split(' • ').map((w, j, a) => [j > 0 && ' ', <span key={w}>{w.charAt(0) + w.slice(1).toLocaleLowerCase()}{j < a.length - 1 ? '\u00a0•' : ''}</span>])}
+                          </em>
+                        ) : <em>{it.blurb}</em>}
                       </span>
                     </Link>
                   ))}
@@ -116,6 +130,7 @@ export default function Header() {
                     <summary tabIndex={tab}>
                       <span>{g.label}</span>
                       <Chevron />
+                      <DropPlus />
                     </summary>
                     <div className="mn-sub">
                       {g.items.map((it) => (
@@ -150,6 +165,9 @@ export default function Header() {
 
       <header className={`header ${hidden && !menuOpen ? 'hidden' : ''}`}>
         <div className="header-inner">
+          <button className={`icon-btn menu-btn ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen((m) => !m)} aria-label={t.menu} aria-expanded={menuOpen}>
+            <span className={`burger ${menuOpen ? 'is-open' : ''}`} aria-hidden="true"><i /><i /><i /></span>
+          </button>
           <Logo size={26} />
           <nav className={`nav ${hold ? 'nav-hold' : ''}`} aria-label={t.main} onClickCapture={navClick} onMouseLeave={() => setHold(false)}>
             {menu.map((g) =>
@@ -167,7 +185,10 @@ export default function Header() {
                               {it.img && <span className={`nav-thumb ${it.href === '/shop/' ? 'all' : ''}`}><img src={it.href === '/shop/' ? '/images/collection-lineup.webp' : it.img} alt="" loading="lazy" /></span>}
                               <span className="nav-txt">
                                 <strong>{it.label}</strong>
-                                <span>{it.text}</span>
+                                {/* Products show their benefit tags (like the phone menu); other items show their short description */}
+                                <span>{it.blurb
+                                  ? (it.blurb.includes('•') ? it.blurb.split(' • ').map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase()).join(' • ') : it.blurb)
+                                  : it.text}</span>
                               </span>
                             </Link>
                           </li>
@@ -202,10 +223,7 @@ export default function Header() {
                 <path d="M5 8h14l-1 12H6L5 8Z" />
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
-              {count > 0 && <span className="cart-count">{count}</span>}
-            </button>
-            <button className="icon-btn menu-btn" onClick={() => setMenuOpen((m) => !m)} aria-label={t.menu} aria-expanded={menuOpen}>
-              <span className={`burger ${menuOpen ? 'is-open' : ''}`} aria-hidden="true"><i /><i /><i /></span>
+              {count > 0 && <span className="cart-count"><b>{count}</b></span>}
             </button>
           </div>
         </div>

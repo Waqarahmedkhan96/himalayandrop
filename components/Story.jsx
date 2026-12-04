@@ -12,14 +12,13 @@ const T = {
   fr: { aria: 'Crêtes de l’Himalaya au coucher du soleil', eyebrow: 'Notre histoire', l1: 'Inspiré par', l2: 'les montagnes.', p: 'Himalayan Drop repose sur un profond respect de la nature et une fascination pour ce que les montagnes nous offrent. Nous apportons cette patience de haute altitude à un rituel quotidien moderne, conçu au Danemark.', cta: 'Lire notre histoire' },
   es: { aria: 'Cordilleras del Himalaya al atardecer', eyebrow: 'Nuestra historia', l1: 'Inspirado por', l2: 'las montañas.', p: 'Himalayan Drop nace de un profundo respeto por la naturaleza y de la fascinación por lo que ofrecen las montañas. Llevamos esa paciencia de alta montaña a un ritual diario moderno, diseñado en Dinamarca.', cta: 'Leer nuestra historia' },
   ar: { aria: 'سلاسل جبال الهيمالايا عند الغروب', eyebrow: 'قصتنا', l1: 'مستوحاة من', l2: 'الجبال.', p: 'تقوم Himalayan Drop على احترام عميق للطبيعة وشغف بما تمنحه الجبال. ننقل صبر المرتفعات إلى طقس يومي عصري، مصمم في الدنمارك.', cta: 'اقرأ قصتنا' },
-  ur: { aria: 'غروبِ آفتاب کے وقت ہمالیہ کی چوٹیاں', eyebrow: 'ہماری کہانی', l1: 'پہاڑوں سے', l2: 'متاثر۔', p: 'Himalayan Drop فطرت کے گہرے احترام اور پہاڑوں کی عطا سے محبت پر قائم ہے۔ ہم بلندیوں کے اسی صبر کو ایک جدید روزمرہ معمول میں لاتے ہیں، جو ڈنمارک میں ڈیزائن کیا گیا ہے۔', cta: 'ہماری کہانی پڑھیں' },
 };
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { ridgePoints, toLine, toShape } from '@/lib/mountains';
 import { Arrow } from './Arrow';
 
 const layers = [
-  { seed: 11, base: 520, amp: 340, peaks: 3, fill: '#f1e2d2', speed: -4 },
+  { seed: 11, base: 520, amp: 340, peaks: 3, fill: '#efe2d3', speed: -4 },
   { seed: 27, base: 600, amp: 230, peaks: 4, fill: '#c98f7c', speed: -8 },
   { seed: 43, base: 680, amp: 170, peaks: 5, fill: '#8c3a44', speed: -14 },
   { seed: 61, base: 760, amp: 120, peaks: 6, fill: '#580f1b', speed: -22 },
@@ -74,7 +73,7 @@ export default function Story() {
               <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
                 <stop offset="0" stopColor="#fff6e2" stopOpacity="1" />
                 <stop offset="0.35" stopColor="#ffe9c2" stopOpacity="0.7" />
-                <stop offset="1" stopColor="#ffe0b0" stopOpacity="0" />
+                <stop offset="1" stopColor="#eed9a6" stopOpacity="0" />
               </radialGradient>
               <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#f6e6c8" stopOpacity="0" />

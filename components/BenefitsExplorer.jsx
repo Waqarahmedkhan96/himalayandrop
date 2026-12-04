@@ -15,7 +15,6 @@ const T = {
   fr: { eyebrow: 'Pourquoi l’adopter', h: 'Une montagne,', hg: 'quatre rituels.', p: 'Choisissez un format pour découvrir ce qui le distingue.', choose: 'Choisir un produit', discover: 'Découvrir' },
   es: { eyebrow: 'Por qué forma parte de tu ritual', h: 'Una montaña,', hg: 'cuatro rituales.', p: 'Elige un formato y descubre qué lo hace nuestro.', choose: 'Elige un producto', discover: 'Descubrir' },
   ar: { eyebrow: 'لماذا يستحق مكاناً في طقسك', h: 'جبل واحد،', hg: 'أربعة طقوس.', p: 'اختر شكلاً لترى ما يميّزه.', choose: 'اختر منتجاً', discover: 'اكتشف' },
-  ur: { eyebrow: 'یہ آپ کے معمول کا حصہ کیوں ہے', h: 'ایک پہاڑ،', hg: 'چار انداز۔', p: 'کوئی شکل منتخب کریں اور اس کی خاصیت دیکھیں۔', choose: 'پروڈکٹ منتخب کریں', discover: 'دیکھیں' },
 };
 import KindTabs from './KindTabs';
 import { Icon } from './Icons';
@@ -55,7 +54,7 @@ function Panel({ kind, active, b, t }) {
             <linearGradient id={`bx-gold-${kind.key}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#eed9a6" />
               <stop offset="0.5" stopColor="#cca25e" />
-              <stop offset="1" stopColor="#a8803f" />
+              <stop offset="1" stopColor="#b88f4d" />
             </linearGradient>
           </defs>
           <circle cx={CX} cy={CY} r="200" fill="none" stroke="rgba(88,15,27,0.25)" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round" />
@@ -65,7 +64,7 @@ function Panel({ kind, active, b, t }) {
             <g key={i} className="bx-link">
               <path d={`M ${p.x + 22} ${p.y} L ${PILL_X} ${p.y}`} stroke="rgba(88,15,27,0.35)" strokeWidth="2" strokeDasharray="1 8" strokeLinecap="round" fill="none" />
               <circle className="bx-node" cx={p.x} cy={p.y} r="21" fill="#580f1b" stroke="#f7f1e8" strokeWidth="4" />
-              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#e2c487" fontSize="15" fontWeight="700" fontFamily="Playfair Display Variable, Playfair Display, serif">{i + 1}</text>
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#e2c487" fontSize="15" fontWeight="700" fontFamily="Rosario Variable, Rosario, sans-serif">{i + 1}</text>
             </g>
           ))}
         </svg>
@@ -82,7 +81,7 @@ function Panel({ kind, active, b, t }) {
         <ol className="bx-pills">
           {b.items.map((it, i) => (
             <li key={it.title} className="bx-pill" style={{ '--y': `${(pts[i].y / 560) * 100}%` }}>
-              <span className="bx-icon"><Icon name={it.icon} size={22} /></span>
+              <span className="bx-icon">{it.img ? <img src={it.img} alt="" loading="lazy" /> : <Icon name={it.icon} size={22} />}</span>
               <span className="bx-text">
                 <strong>{it.title}</strong>
                 <span>{it.text}</span>

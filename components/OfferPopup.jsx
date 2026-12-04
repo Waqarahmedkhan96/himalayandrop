@@ -12,6 +12,7 @@ import { usePathname } from 'next/navigation';
 import { useT } from './LangProvider';
 import { Arrow } from './Arrow';
 import Link from './LLink';
+import { getConsent } from '@/lib/consent';
 
 export const OFFER_CODE = 'WELCOME10';
 const KEY = 'hd_offer_v1';
@@ -72,15 +73,6 @@ const T = {
     done: 'مرحباً بك في الجبل.', codeText: 'استخدم هذا الكود عند الدفع:', copy: 'نسخ الكود', copied: 'تم النسخ', shop: 'تسوّق الآن',
     terms: 'استخدام واحد لكل عميل، للطلب الأول فقط.',
   },
-  ur: {
-    label: 'پہلے آرڈر کی پیشکش', close: 'بند کریں',
-    q1: 'کیا آپ', q2: 'چاہیں گے', pct: '10%', off: 'رعایت؟', sub: 'اپنے پہلے آرڈر پر۔',
-    yes: 'جی ہاں', no: 'نہیں، شکریہ',
-    emailTitle: 'ہم اسے کہاں بھیجیں؟', email: 'آپ کا ای میل ایڈریس', send: 'میرا 10% کوڈ حاصل کریں', wait: 'براہِ کرم انتظار کریں…', invalid: 'براہِ کرم درست ای میل ایڈریس درج کریں۔', failed: 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',
-    consent: 'سائن اپ کر کے آپ Himalayan Drop کی ای میلز وصول کرنے پر رضامند ہیں۔ کسی بھی وقت ان سبسکرائب کریں۔',
-    done: 'پہاڑ پر خوش آمدید۔', codeText: 'چیک آؤٹ پر یہ کوڈ استعمال کریں:', copy: 'کوڈ کاپی کریں', copied: 'کاپی ہو گیا', shop: 'ابھی خریدیں',
-    terms: 'ہر گاہک کے لیے ایک بار، صرف پہلے آرڈر پر۔',
-  },
 };
 
 async function subscribe(email) {
@@ -111,8 +103,12 @@ export default function OfferPopup() {
     const at = Number(String(seen || '').split(':')[1]);
     if (seen && at && Date.now() - at < AGAIN_AFTER) return;
     let shown = false;
+    let dead = false;
     const show = () => {
-      if (shown) return;
+      if (shown || dead) return;
+      if (!getConsent()) return; // wait until the visitor has answered the cookie banner
+      // One thing at a time: wait while another dialog (cart, nutrition label, image viewer) is open.
+      if (document.querySelector('[aria-modal="true"]')) { setTimeout(show, 4000); return; }
       shown = true;
       lastFocus.current = document.activeElement;
       setOpen(true);
@@ -123,7 +119,9 @@ export default function OfferPopup() {
       if (max > 0 && window.scrollY / max > (document.documentElement.getAttribute('data-version') === 'im8' ? 0.85 : 0.35)) show();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); };
+    const onConsent = () => setTimeout(show, 1500);
+    window.addEventListener('hd:consent', onConsent);
+    return () => { dead = true; clearTimeout(timer); window.removeEventListener('scroll', onScroll); window.removeEventListener('hd:consent', onConsent); };
   }, [blocked]);
 
   // Pause smooth scrolling, focus the dialog, close on Escape.

@@ -6,7 +6,7 @@ import CertRidge from '@/components/CertRidge';
 import TopSection from '@/components/TopSection';
 import CollectionGallery from '@/components/CollectionGallery';
 import Reviews from '@/components/Reviews';
-import CertVaultSwitch from '@/components/CertVaultSwitch';
+import CertTabs from '@/components/CertTabs';
 import Newsletter from '@/components/Newsletter';
 import BenefitsExplorer from '@/components/BenefitsExplorer';
 import HomeBundlesSwitch from '@/components/HomeBundlesSwitch';
@@ -44,16 +44,18 @@ export default async function HomeView({ lang }) {
       {/* Current design (default). The version switch shows one of the two. */}
       <div className="v-classic">
         <TopSection>
-          <Hero />
-          <ProofThread />
-          <CertRidge />
+          <div className="hv-burg">
+            <Hero />
+            <ProofThread />
+            <CertRidge />
+          </div>
         </TopSection>
         <CollectionGallery products={products} />
         <BenefitsExplorer />
         <WhyMedals />
         <Reviews />
         <HomeBundlesSwitch bundles={top3} />
-        <CertVaultSwitch />
+        <CertTabs cream />
         <Newsletter />
       </div>
       {/* IM8-inspired design */}
