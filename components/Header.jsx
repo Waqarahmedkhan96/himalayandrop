@@ -13,8 +13,8 @@ import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 
 const T = {
-  en: { mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
-  da: { mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
+  en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
+  da: { themeLabel: 'Menufarve', cream: 'Creme', dark: 'Mørk', mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
   de: { mobile: 'Mobil', main: 'Hauptmenü', login: 'Anmelden', create: 'Konto erstellen', discover: 'Entdecken', account: 'Konto', cart: (n) => `Warenkorb öffnen, ${n} Artikel`, menu: 'Menü', viewAll: 'Alle Produkte ansehen', trust: ['Jede Charge laborgeprüft', '60 Tage Geld-zurück-Garantie'] },
   fr: { mobile: 'Mobile', main: 'Menu principal', login: 'Connexion', create: 'Créer un compte', discover: 'Découvrir', account: 'Compte', cart: (n) => `Ouvrir le panier, ${n} articles`, menu: 'Menu', viewAll: 'Voir tous les produits', trust: ['Chaque lot testé en laboratoire', 'Garantie satisfait ou remboursé 60 jours'] },
   es: { mobile: 'Móvil', main: 'Menú principal', login: 'Iniciar sesión', create: 'Crear cuenta', discover: 'Descubrir', account: 'Cuenta', cart: (n) => `Abrir carrito, ${n} artículos`, menu: 'Menú', viewAll: 'Ver todos los productos', trust: ['Cada lote analizado en laboratorio', 'Garantía de devolución de 60 días'] },
@@ -46,6 +46,9 @@ export default function Header() {
   const { menu } = site[lang];
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuTheme, setMenuTheme] = useState('cream');
+  useEffect(() => { try { if (localStorage.getItem('menu-theme') === 'dark') setMenuTheme('dark'); } catch (e) {} }, []);
+  const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
   const pathname = usePathname();
 
@@ -89,7 +92,7 @@ export default function Header() {
 
   return (
     <>
-      <nav className={`mobile-nav ${menuOpen ? 'open' : ''}`} aria-label={t.mobile} aria-hidden={!menuOpen} inert={!menuOpen} data-lenis-prevent>
+      <nav className={`mobile-nav ${menuOpen ? 'open' : ''} ${menuTheme === 'cream' ? 'is-cream' : ''}`} aria-label={t.mobile} aria-hidden={!menuOpen} inert={!menuOpen} data-lenis-prevent>
         {(() => {
           const tab = menuOpen ? 0 : -1;
           const shop = menu[0];
@@ -99,7 +102,6 @@ export default function Header() {
               <section className="mn-shop" aria-label={shop.label}>
                 <div className="mn-head">
                   <p className="m-title">{shop.label}</p>
-                  <Link href="/shop/" onClick={close} tabIndex={tab} className="mn-see">{t.viewAll} <Arrow size={12} /></Link>
                 </div>
                 <ul className="mn-trust">
                   <li><Icon name="shield" size={14} /> {t.trust[0]}</li>
@@ -144,7 +146,6 @@ export default function Header() {
                 ) : (
                   <Link key={g.label} className="mn-row" href={g.href} onClick={close} tabIndex={tab} style={{ '--i': products.length + gi }}>
                     <span>{g.label}</span>
-                    <Arrow size={14} />
                   </Link>
                 )
               )}
@@ -159,6 +160,10 @@ export default function Header() {
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4" /><path d="M2.5 21c1.4-4 4.2-6 7.5-6 1.4 0 2.6.3 3.7.9M19 14v6M16 17h6" /></svg>
                   </Link>
                 </div>
+              </div>
+              <div className="mn-theme" role="group" aria-label={t.themeLabel}>
+                <button type="button" tabIndex={tab} aria-pressed={menuTheme === 'cream'} onClick={() => pickTheme('cream')}>{t.cream}</button>
+                <button type="button" tabIndex={tab} aria-pressed={menuTheme === 'dark'} onClick={() => pickTheme('dark')}>{t.dark}</button>
               </div>
               <svg className="mn-ridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <path d="M0 120 L54 70 L80 86 L140 28 L184 74 L212 58 L272 104 L310 82 L400 116" fill="none" stroke="#cca25e" strokeWidth="1.2" />

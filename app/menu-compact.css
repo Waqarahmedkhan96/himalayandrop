@@ -29,3 +29,47 @@
   html:root nav.mobile-nav { right: auto; width: 50vw; min-width: 420px; max-width: 560px; border-radius: 0 28px 28px 0; box-shadow: 0 0 70px rgba(0, 0, 0, 0.5); clip-path: circle(0% at 40px 40px); }
   html:root nav.mobile-nav.open { clip-path: circle(160% at 40px 40px); }
 }
+
+/* No numbering in the menu; centred heading and trust line */
+@media (max-width: 1099.98px) {
+  html:root .mobile-nav .mn-shop .m-title::before,
+  html:root .mobile-nav .mn-acc summary > span::before,
+  html:root .mobile-nav a.mn-row > span::before { content: none; display: none; }
+  html:root .mobile-nav .mn-head { justify-content: center; text-align: center; }
+  html:root .mobile-nav .mn-trust { justify-content: center; }
+  html:root .mobile-nav .mn-theme { display: flex; width: fit-content; margin: 10px auto 0; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(226, 196, 135, 0.35); }
+  html:root .mobile-nav .mn-theme button { min-height: 30px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font: 700 11px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); cursor: pointer; }
+  html:root .mobile-nav .mn-theme button[aria-pressed='true'] { background: var(--gold-grad); color: var(--burgundy-ink); }
+  html:root .mobile-nav .mn-theme button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+}
+
+/* Cream version of the menu panel */
+@media (max-width: 1099.98px) {
+  html:root nav.mobile-nav.is-cream { background: linear-gradient(180deg, #fbf6ec 0%, #f3e9d8 100%); color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-shop .m-title { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-trust li { color: rgba(64, 1, 10, 0.72); }
+  html:root .mobile-nav.is-cream .mn-trust svg { color: var(--gold-text, #7d5a22); }
+  html:root .mobile-nav.is-cream a.mn-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(204, 162, 94, 0.45), 0 10px 18px -16px rgba(64, 1, 10, 0.5); }
+  html:root .mobile-nav.is-cream a.mn-card:hover, html:root .mobile-nav.is-cream a.mn-card:active { box-shadow: inset 0 0 0 1px rgba(204, 162, 94, 0.9), 0 14px 24px -16px rgba(64, 1, 10, 0.55); }
+  html:root .mobile-nav.is-cream .mn-img { background: radial-gradient(60% 55% at 50% 55%, #fffaf2 0%, rgba(255, 250, 242, 0) 72%), linear-gradient(180deg, #f6eee0 0%, #eadcc3 100%); }
+  html:root .mobile-nav.is-cream .mn-txt strong { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-txt em { color: var(--gold-text, #7d5a22); opacity: 1; }
+  html:root .mobile-nav.is-cream a.mn-cta { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-acc, html:root .mobile-nav.is-cream a.mn-row { border-color: rgba(64, 1, 10, 0.12); color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-acc summary { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-sub { border-left-color: rgba(204, 162, 94, 0.6); }
+  html:root .mobile-nav.is-cream .mn-sub a strong { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .mn-sub a span { color: rgba(64, 1, 10, 0.6); }
+  html:root .mobile-nav.is-cream .mn-foot { border-top-color: rgba(64, 1, 10, 0.12); }
+  html:root .mobile-nav.is-cream .mn-foot .lang-rail { background: rgba(64, 1, 10, 0.06); box-shadow: inset 0 0 0 1px rgba(64, 1, 10, 0.12); }
+  html:root .mobile-nav.is-cream .lang-rail a { color: rgba(64, 1, 10, 0.7); }
+  html:root .mobile-nav.is-cream .lang-rail a.on { color: var(--burgundy-ink); }
+  html:root .mobile-nav.is-cream .lang-rail a.on .lang-flag { box-shadow: 0 0 0 2px #fbf6ec, 0 0 0 4px var(--gold); }
+  html:root .mobile-nav.is-cream .mn-foot .m-account a { color: var(--burgundy-ink); box-shadow: inset 0 0 0 1px rgba(64, 1, 10, 0.3); }
+  html:root .mobile-nav.is-cream .mn-foot .m-account a:last-child { background: var(--gold-grad); color: var(--burgundy-ink); box-shadow: none; }
+  html:root .mobile-nav.is-cream .mn-theme { box-shadow: inset 0 0 0 1px rgba(64, 1, 10, 0.2); }
+  html:root .mobile-nav.is-cream .mn-theme button { color: rgba(64, 1, 10, 0.75); }
+  html:root .mobile-nav.is-cream .mn-theme button[aria-pressed='true'] { background: var(--burgundy-deep); color: var(--gold-soft); }
+  html:root .mobile-nav.is-cream .mn-ridge { opacity: 0.55; }
+  html:root .mobile-nav.is-cream .mn-ridge path { stroke: #b88f4d; }
+}
