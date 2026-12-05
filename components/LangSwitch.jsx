@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { counterpartSlug } from '@/lib/postSlugs';
-import { stripLocale, localizeHref, LANGS, LOCALES } from '@/lib/i18n';
+import { stripLocale, localizeHref, LANGS, ACTIVE_LOCALES as LOCALES } from '@/lib/i18n';
 import { useLang } from './LangProvider';
 
 const T = {

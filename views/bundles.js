@@ -45,7 +45,7 @@ const T = {
       { q: 'Can I use two formats on the same day?', a: 'Each product has its own daily dose on the label. Most people use one format per day, for example resin at home and gummies when they travel. Do not take the full daily dose of several shilajit products on the same day, and ask your doctor if you are unsure.' },
       { q: 'Does every product in a bundle have a lab report?', a: 'Yes. Each product carries its own batch number, and you can look up its report on our Lab results page.' },
       { q: 'Does the 60-day guarantee apply to bundles?', a: 'Yes. If you are not satisfied, contact us within 60 days of delivery and we refund your purchase.' },
-      { q: 'Can I send a bundle as a gift?', a: 'Yes. The Valhalla Gift Box is made for it, and every product comes in gift-ready packaging. Add the recipient’s address at checkout.' },
+      { q: 'Can I send a bundle as a gift?', a: 'Yes. Every product comes in gift-ready packaging, so any bundle makes an easy present. Add the recipient’s address at checkout.' },
     ],
   },
   da: {
@@ -63,7 +63,7 @@ const T = {
       { q: 'Kan jeg bruge to former samme dag?', a: 'Hvert produkt har sin egen daglige dosis på etiketten. De fleste bruger én form om dagen, for eksempel resin derhjemme og vingummi på rejsen. Tag ikke den fulde daglige dosis af flere shilajit-produkter samme dag, og spørg din læge, hvis du er i tvivl.' },
       { q: 'Har alle produkter i et sæt en laboratorierapport?', a: 'Ja. Hvert produkt har sit eget batchnummer, og du kan finde rapporten på siden Laboratorieresultater.' },
       { q: 'Gælder 60 dages garanti også for sæt?', a: 'Ja. Er du ikke tilfreds, så kontakt os inden for 60 dage efter levering, så refunderer vi dit køb.' },
-      { q: 'Kan jeg sende et sæt som gave?', a: 'Ja. The Valhalla Gift Box er lavet til det, og alle produkter kommer i gaveklar emballage. Skriv modtagerens adresse i checkout.' },
+      { q: 'Kan jeg sende et sæt som gave?', a: 'Ja. Alle produkter kommer i gaveklar emballage, så ethvert sæt er en nem gave. Skriv modtagerens adresse i checkout.' },
     ],
   },
   de: {

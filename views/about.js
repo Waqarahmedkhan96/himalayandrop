@@ -2,7 +2,7 @@
 // quality, trusted-by videos, bundles and newsletter. English copy; other languages fall back to it.
 import AboutTeam from '@/components/AboutTeam';
 import AboutReels from '@/components/AboutReels';
-import HomeBundlesSwitch from '@/components/HomeBundlesSwitch';
+import HomeBundlesMD from '@/components/HomeBundlesMD';
 import Newsletter from '@/components/Newsletter';
 import { getDemoBundles } from '@/lib/bundles';
 import { getProduct, isShopifyConnected } from '@/lib/shopify';
@@ -10,7 +10,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const meta = (lang) => pageMeta('about', lang, '/about/');
 
-const TOP3 = ['bundle-daily-ritual', 'bundle-summit-set', 'bundle-gift-of-the-mountain'];
+const TOP3 = ['bundle-summit-set', 'bundle-daily-ritual', 'bundle-ritual-duo'];
 async function getTop3(lang) {
   const demo = TOP3.map((h) => getDemoBundles(lang).find((b) => b.handle === h)).filter(Boolean)
     .map((b) => ({ ...b, jars: `/images/bundles/jars-${b.handle.replace('bundle-', '')}.webp` }));
@@ -93,7 +93,7 @@ export default async function AboutView({ lang }) {
         <AboutReels />
       </section>
 
-      <HomeBundlesSwitch bundles={top3} />
+      <HomeBundlesMD bundles={top3} />
     </div>
   );
 }

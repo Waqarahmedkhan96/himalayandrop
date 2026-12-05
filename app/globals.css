@@ -6,6 +6,7 @@
 @import './wall.css';
 @import './ingredients.css';
 @import './authentic.css';
+@import './home-md.css';
 @import './about.css';
 @import './videoreels.css';
 @import './announce.css';
@@ -1294,7 +1295,6 @@ em { font-style: italic; }
 .mobile-nav .m-lang a { font-family: var(--sans); font-size: 14px; line-height: 1; border: 0; padding: 10px 16px; }
 
 /* ═════════ Lightning bolt action icon (brand colours) ═════════ */
-.arrow.bolt { fill: var(--gold); stroke: none; flex: none; transform-origin: 50% 50%; filter: drop-shadow(0 1px 0 rgba(64, 1, 10, 0.12)); }
 .btn .arrow.bolt { fill: var(--gold-soft); }
 .btn.gold .arrow.bolt { fill: var(--maroon); filter: none; }
 .btn.outline .arrow.bolt, .details-link .arrow.bolt, .journal-more .arrow.bolt, .cta-go .arrow.bolt, .nav-feature .arrow.bolt, .journal-all .arrow.bolt, .faq-help .arrow.bolt { fill: var(--gold-shadow); }

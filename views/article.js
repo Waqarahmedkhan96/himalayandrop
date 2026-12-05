@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { getArticle, getArticles } from '@/lib/shopify';
 import { counterpartSlug } from '@/lib/posts';
 import { buildMeta, breadcrumbLd, abs, BRAND } from '@/lib/seo';
-import { localizeHref, SITE_URL, LOCALES, LANGS } from '@/lib/i18n';
+import { localizeHref, SITE_URL, ACTIVE_LOCALES as LOCALES, LANGS } from '@/lib/i18n';
 import { refs } from '@/lib/sources';
 
 const HOME = { en: 'Home', da: 'Forside', de: 'Startseite', fr: 'Accueil', es: 'Inicio', ar: 'الرئيسية' };

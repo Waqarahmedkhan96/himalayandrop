@@ -4,12 +4,12 @@ import Hero from '@/components/Hero';
 import ProofThread from '@/components/ProofThread';
 import CertRidge from '@/components/CertRidge';
 import TopSection from '@/components/TopSection';
-import CollectionGallery from '@/components/CollectionGallery';
+import HomeProducts from '@/components/HomeProducts';
 import Reviews from '@/components/Reviews';
 import CertTabs from '@/components/CertTabs';
 import Newsletter from '@/components/Newsletter';
 import BenefitsExplorer from '@/components/BenefitsExplorer';
-import HomeBundlesSwitch from '@/components/HomeBundlesSwitch';
+import HomeBundlesMD from '@/components/HomeBundlesMD';
 import WhyMedals from '@/components/WhyMedals';
 import { getDemoBundles } from '@/lib/bundles';
 import { getProducts, getProduct, isShopifyConnected } from '@/lib/shopify';
@@ -23,7 +23,7 @@ export function meta(lang) {
 
 // The three bundles shown on the home page. With Shopify connected, price, stock and variant
 // come from the Shopify product with the same handle (same as the bundles page).
-const TOP3 = ['bundle-daily-ritual', 'bundle-summit-set', 'bundle-gift-of-the-mountain'];
+const TOP3 = ['bundle-summit-set', 'bundle-daily-ritual', 'bundle-ritual-duo'];
 async function getTop3(lang) {
   const demo = TOP3.map((h) => getDemoBundles(lang).find((b) => b.handle === h)).filter(Boolean)
     .map((b) => ({ ...b, jars: `/images/bundles/jars-${b.handle.replace('bundle-', '')}.webp` }));
@@ -47,11 +47,11 @@ export default async function HomeView({ lang }) {
           <CertRidge />
         </div>
       </TopSection>
-      <CollectionGallery products={products} />
+      <HomeProducts products={products} />
+      <HomeBundlesMD bundles={top3} />
       <BenefitsExplorer />
       <WhyMedals />
       <Reviews />
-      <HomeBundlesSwitch bundles={top3} />
       <CertTabs cream />
       <Newsletter />
     </>
