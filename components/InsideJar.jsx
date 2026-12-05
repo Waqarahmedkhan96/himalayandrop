@@ -7,13 +7,13 @@ import { useLang } from './LangProvider';
 const STATS = [
   { to: 85, dec: 0, suffix: '+' },
   { to: 71.7, dec: 1, suffix: '%', hero: true },
-  { to: 8, dec: 0, prefix: '6–', suffix: '×' },
-  { to: 2, dec: 0, suffix: '×' },
+  { text: 'DBP & DCP' },
+  { text: 'Amino acids' },
 ];
 
 const T = {
-  en: { eyebrow: 'Himalayan Drop', title: 'What’s inside every jar', labels: ['Minerals', 'Fulvic acid', 'Filtrations', 'Heavy-metal tests'], subs: ['Naturally present', 'In our shilajit', 'Water-washed by hand', 'By independent labs'] },
-  da: { eyebrow: 'Himalayan Drop', title: 'Hvad der er i hver krukke', labels: ['Mineraler', 'Fulvinsyre', 'Filtreringer', 'Tungmetaltests'], subs: ['Naturligt til stede', 'I vores shilajit', 'Vandvasket i hånden', 'Af uafhængige labs'] },
+  en: { eyebrow: 'Himalayan Drop', title: 'Each jar contains', labels: ['Minerals', 'Fulvic acid', 'Dibenzo-α-pyrones & chromoproteins', 'Natural building blocks'], texts: ['DBP & DCP', 'Amino acids'], subs: ['Naturally present', 'In our shilajit', '', ''] },
+  da: { eyebrow: 'Himalayan Drop', title: 'Hver krukke indeholder', labels: ['Mineraler', 'Fulvinsyre', 'Dibenzo-α-pyroner & chromoproteiner', 'Naturlige byggesten'], texts: ['DBP & DCP', 'Aminosyrer'], subs: ['Naturligt til stede', 'I vores shilajit', '', ''] },
 };
 
 function Num({ s, p }) {
@@ -57,10 +57,14 @@ export default function InsideJar() {
         </header>
         <ul className="ij-band">
           {STATS.map((s, i) => (
-            <li key={i} className={s.hero ? 'is-hero' : undefined}>
-              <b aria-label={`${s.prefix || ''}${s.dec ? s.to.toFixed(s.dec) : s.to}${s.suffix} ${t.labels[i]}`}><span aria-hidden="true"><Num s={s} p={p} /></span></b>
-              <strong>{t.labels[i]}</strong>
-              <em>{t.subs[i]}</em>
+            <li key={i} className={`${s.hero ? 'is-hero' : ''}${s.text ? ' is-text' : ''}`.trim() || undefined}>
+              {s.text ? (
+                <b>{t.texts[i - 2]}</b>
+              ) : (
+                <b aria-label={`${s.dec ? s.to.toFixed(s.dec) : s.to}${s.suffix} ${t.labels[i]}`}><span aria-hidden="true"><Num s={s} p={p} /></span></b>
+              )}
+              <strong>{s.text ? t.labels[i] : t.labels[i]}</strong>
+              {t.subs[i] ? <em>{t.subs[i]}</em> : null}
             </li>
           ))}
           <svg className="ij-ridge" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
