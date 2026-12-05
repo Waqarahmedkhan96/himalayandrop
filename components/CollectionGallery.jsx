@@ -10,14 +10,14 @@ import { formatMoney } from '@/lib/shopify';
 const ORDER = ['shilajit-gold-resin', 'shilajit-silver-resin', 'shilajit-gummies', 'shilajit-drops', 'shilajit-capsules'];
 
 const T = {
-  en: { eyebrow: 'The collection', title: 'Find your daily ritual.', sub: 'Resin, gummies, drops and capsules.', prev: 'Previous products', next: 'Next products', status: 'Showing {a} to {b} of {n}', shop: 'Shop {x}',
-    names: ['Himalayan Gold Resin', 'Premium Skardu Resin', 'Aura Shilajit Gummies', 'Élan Shilajit Drops', 'Vigor Shilajit Capsules'],
+  en: { eyebrow: 'Himalayan Drop', title: 'Shop our best sellers', sub: '', from: 'From', shopNow: 'Shop now', prev: 'Previous products', next: 'Next products', status: 'Showing {a} to {b} of {n}', shop: 'Shop {x}',
+    names: ['Himalayan Shilajit', 'Skardu Shilajit', 'Aura Gummies', 'Élan Drops', 'Vigor Capsules'],
     short: ['Himalayan Gold', 'Premium Skardu', 'Gummies', 'Drops', 'Capsules'],
-    detail: ['Himalayan Gold Edition · 30 g', 'Premium Skardu · 30 g', 'Strawberry · 60 gummies', 'Elderberry · 30 ml', 'Daily formula · 60 capsules'] },
-  da: { eyebrow: 'Kollektionen', title: 'Find dit daglige ritual.', sub: 'Resin, vingummi, dråber og kapsler.', prev: 'Forrige produkter', next: 'Næste produkter', status: 'Viser {a} til {b} af {n}', shop: 'Køb {x}',
-    names: ['Himalayan Gold Resin', 'Premium Skardu Resin', 'Aura Shilajit Vingummi', 'Élan Shilajit Dråber', 'Vigor Shilajit Kapsler'],
+    detail: ['Vitality · Drive · Stamina', 'Vitality · Energy · Sleep', 'Energy · Glow · Balance', 'Energy · Stamina · Drive', 'Energy · Strength · Focus'] },
+  da: { eyebrow: 'Himalayan Drop', title: 'Køb vores bestsellere', sub: '', from: 'Fra', shopNow: 'Køb nu', prev: 'Forrige produkter', next: 'Næste produkter', status: 'Viser {a} til {b} af {n}', shop: 'Køb {x}',
+    names: ['Himalaya-shilajit', 'Skardu-shilajit', 'Aura Vingummi', 'Élan Dråber', 'Vigor Kapsler'],
     short: ['Himalayan Gold', 'Premium Skardu', 'Vingummi', 'Dråber', 'Kapsler'],
-    detail: ['Himalayan Gold Edition · 30 g', 'Premium Skardu · 30 g', 'Jordbær · 60 vingummier', 'Hyldebær · 30 ml', 'Daglig formel · 60 kapsler'] },
+    detail: ['Vitalitet · Driv · Udholdenhed', 'Vitalitet · Energi · Søvn', 'Energi · Glød · Balance', 'Energi · Udholdenhed · Drive', 'Energi · Styrke · Fokus'] },
   de: { eyebrow: 'Die Kollektion', title: 'Finde dein tägliches Ritual.', sub: 'Harz, Gummies, Tropfen und Kapseln.', prev: 'Vorherige Produkte', next: 'Nächste Produkte', status: '{a} bis {b} von {n}', shop: '{x} kaufen',
     names: ['Himalayan Gold Harz', 'Premium Skardu Harz', 'Aura Shilajit Gummies', 'Élan Shilajit Tropfen', 'Vigor Shilajit Kapseln'],
     short: ['Himalayan Gold Harz', 'Premium Skardu Harz', 'Gummies', 'Tropfen', 'Kapseln'],
@@ -141,7 +141,7 @@ export default function CollectionGallery({ products }) {
           <div className="cg-titles">
             <span className="cg-eyebrow">{t.eyebrow}</span>
             <h2 id="cg-title">{t.title}</h2>
-            <p>{t.sub}</p>
+            {t.sub ? <p>{t.sub}</p> : null}
           </div>
           <div className="cg-controls" dir="ltr">
             <span className="cg-count" aria-hidden="true">
@@ -179,9 +179,9 @@ export default function CollectionGallery({ products }) {
                 <div className="cg-info" dir={rtl ? 'rtl' : undefined} style={{ '--dx': s.dx || 0 }}>
                   <h3 id={`cg-${p.handle}`}>{t.names[p.i]}</h3>
                   <p>{t.detail[p.i]}</p>
-                  <b className="cg-price">{price}</b>
+                  <b className="cg-price">{t.from ? `${t.from} ${price}` : price}</b>
                   <Link href={href} className="cg-shop">
-                    {t.shop.replace('{x}', t.short[p.i])}
+                    {t.shopNow || t.shop.replace('{x}', t.short[p.i])}
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
                   </Link>
                 </div>
