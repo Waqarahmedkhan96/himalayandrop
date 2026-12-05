@@ -50,9 +50,9 @@ export default async function HomeView({ lang }) {
       <HomeProducts products={products} />
       <HomeBundlesMD bundles={top3} />
       <BenefitsExplorer />
-      <WhyMedals />
       <Reviews />
       <CertTabs cream />
+      <WhyMedals />
       <Newsletter />
     </>
   );
