@@ -8,6 +8,7 @@ import HomeProductsSwitch from '@/components/HomeProductsSwitch';
 import Reviews from '@/components/Reviews';
 import CertTabs from '@/components/CertTabs';
 import Newsletter from '@/components/Newsletter';
+import InsideJar from '@/components/InsideJar';
 import BenefitsExplorer from '@/components/BenefitsExplorer';
 import HomeBundlesMD from '@/components/HomeBundlesMD';
 import WhyMedals from '@/components/WhyMedals';
@@ -50,6 +51,7 @@ export default async function HomeView({ lang }) {
       <HomeProductsSwitch products={products} />
       <HomeBundlesMD bundles={top3} />
       <BenefitsExplorer />
+      <InsideJar />
       <Reviews />
       <CertTabs cream />
       <WhyMedals />
