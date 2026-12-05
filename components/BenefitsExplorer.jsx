@@ -9,12 +9,12 @@ import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { getKinds, getBenefits } from '@/lib/benefits';
 
 const T = {
-  en: { eyebrow: 'Benefits of shilajit', h: 'One mountain,', hg: 'four rituals.', p: 'Choose a format to see the benefits of shilajit and what makes ours different.', choose: 'Choose a product', discover: 'Discover' },
-  da: { eyebrow: 'Fordele ved shilajit', h: 'Ét bjerg,', hg: 'fire ritualer.', p: 'Vælg en form og se fordelene ved shilajit, og hvad der gør vores anderledes.', choose: 'Vælg et produkt', discover: 'Se' },
-  de: { eyebrow: 'Warum es in dein Ritual gehört', h: 'Ein Berg,', hg: 'vier Rituale.', p: 'Wähle eine Form und sieh, was sie besonders macht.', choose: 'Produkt wählen', discover: 'Entdecken' },
-  fr: { eyebrow: 'Pourquoi l’adopter', h: 'Une montagne,', hg: 'quatre rituels.', p: 'Choisissez un format pour découvrir ce qui le distingue.', choose: 'Choisir un produit', discover: 'Découvrir' },
-  es: { eyebrow: 'Por qué forma parte de tu ritual', h: 'Una montaña,', hg: 'cuatro rituales.', p: 'Elige un formato y descubre qué lo hace nuestro.', choose: 'Elige un producto', discover: 'Descubrir' },
-  ar: { eyebrow: 'لماذا يستحق مكاناً في طقسك', h: 'جبل واحد،', hg: 'أربعة طقوس.', p: 'اختر شكلاً لترى ما يميّزه.', choose: 'اختر منتجاً', discover: 'اكتشف' },
+  en: { eyebrow: 'Benefits of shilajit', h: 'One mountain,', hg: 'every ritual.', p: 'Choose a format to see the benefits of shilajit and what makes ours different.', choose: 'Choose a product', discover: 'Discover' },
+  da: { eyebrow: 'Fordele ved shilajit', h: 'Ét bjerg,', hg: 'alle ritualer.', p: 'Vælg en form og se fordelene ved shilajit, og hvad der gør vores anderledes.', choose: 'Vælg et produkt', discover: 'Se' },
+  de: { eyebrow: 'Warum es in dein Ritual gehört', h: 'Ein Berg,', hg: 'jedes Ritual.', p: 'Wähle eine Form und sieh, was sie besonders macht.', choose: 'Produkt wählen', discover: 'Entdecken' },
+  fr: { eyebrow: 'Pourquoi l’adopter', h: 'Une montagne,', hg: 'chaque rituel.', p: 'Choisissez un format pour découvrir ce qui le distingue.', choose: 'Choisir un produit', discover: 'Découvrir' },
+  es: { eyebrow: 'Por qué forma parte de tu ritual', h: 'Una montaña,', hg: 'cada ritual.', p: 'Elige un formato y descubre qué lo hace nuestro.', choose: 'Elige un producto', discover: 'Descubrir' },
+  ar: { eyebrow: 'لماذا يستحق مكاناً في طقسك', h: 'جبل واحد،', hg: 'لكل طقس.', p: 'اختر شكلاً لترى ما يميّزه.', choose: 'اختر منتجاً', discover: 'اكتشف' },
 };
 import KindTabs from './KindTabs';
 import { Icon } from './Icons';

@@ -30,7 +30,6 @@ export default function HomeBundlesMD({ bundles }) {
             const href = `/bundles/#${b.handle}`;
             return (
               <li className="hm-card" key={b.handle}>
-                <span className="hm-num" aria-hidden="true">{i + 1}</span>
                 {b.savePct > 0 && <span className="hm-pill">-{b.savePct}%</span>}
                 <Link href={href} className="hm-media" tabIndex={-1} aria-hidden="true">
                   <img src={b.jars || b.image} alt="" width="320" height="220" loading="lazy" decoding="async" />
