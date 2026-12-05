@@ -2,6 +2,8 @@
 // Home "Why Himalayan Drop", compact layout with heritage medallions. Styles: .why-medals in app/globals.css.
 import { Fragment, useState } from 'react';
 import LLink from './LLink';
+import { useLang } from './LangProvider';
+import { Arrow } from './Arrow';
 
 const GOLD = '#eed9a6';
 const SERIF = 'var(--display), serif';
@@ -82,6 +84,17 @@ const ICON = {
       <path d="M50 70l3-1M54 72l3-1M58 70l3-1M62 72l3-1M66 70l3-1" strokeWidth=".8" /><path d="M52 55l5 4 9-9" strokeWidth="2.2" />
     </Seal>
   ),
+  why: () => (
+    <Seal id="why" top="AYURVEDIC TRADITION" bottom="3,000 YEARS">
+      <path d="M32 78 51 48l9 12 11-22 17 40Z" /><path d="M56 50l5-9 6 11" strokeWidth="1.6" /><path d="M30 78h60" strokeWidth="1.2" />
+      <path d="M60 30c-4 5-4 9 0 12 4-3 4-7 0-12Z" strokeWidth="1.2" />
+    </Seal>
+  ),
+  pick: () => (
+    <Seal id="pick" top="FOUR FORMS" bottom="TWO ORIGINS">
+      <rect x="39" y="44" width="18" height="14" rx="3" /><circle cx="73" cy="51" r="7" /><rect x="39" y="64" width="18" height="14" rx="7" /><path d="M73 62c-5 6-5 10 0 13 5-3 5-7 0-13Z" />
+    </Seal>
+  ),
   dk: () => (
     <Seal id="dk" top="FORMULATED IN DENMARK" bottom="A DANISH BRAND">
       <clipPath id="fcdk"><rect x="36" y="46" width="48" height="32" rx="1.5" /></clipPath>
@@ -97,13 +110,38 @@ const ICON = {
   ),
 };
 
-const L = [
-  { k: 'The promise', t: '60-day guarantee', n: '60', p: 'Use it for 60 days. If it is not for you, send it back and we refund you.', m: 'How the guarantee works', href: '/policies/refund-policy/', icon: () => ICON.days() },
-  { k: 'The standard', t: 'Quality standards', n: 'GMP', p: 'Produced under GMP and ISO food-safety standards (ISO 22000 and ISO 9001). The certificates are on our certificates page for anyone to read.', m: 'See the certificates', href: '/certificates/', multi: true, icon: () => [ICON.gmp(), ICON.iso('i22', '22000', 'FOOD SAFETY'), ICON.iso('i90', '9001', 'QUALITY')] },
-  { k: 'The proof', t: 'Third-party lab tested', n: 'Lab', p: 'Each product is tested by an independent laboratory for heavy metals. The results are published on our lab results page.', m: 'Read the lab results', href: '/lab-results/', icon: () => ICON.lab() },
-  { k: 'The home', t: 'Formulated in Denmark', n: 'DK', p: 'Himalayan Drop is a Danish brand. Every product is formulated in Denmark, from shilajit sourced in the Himalayas.', m: 'Meet the brand', href: '/about/', icon: () => ICON.dk() },
-  { k: 'The source', t: 'Hand-harvested at 5,000 m', n: '5,000 m', p: 'Our shilajit comes from above 5,000 metres near Skardu, Pakistan, where it is collected by hand and brought down the mountain.', m: 'Explore our shilajit', href: '/our-shilajit/', icon: () => ICON.mt() },
+const COPY = {
+  en: {
+    eyebrow: 'Why Himalayan Drop', h: 'Trust, ', em: 'layer by layer.',
+    sub: 'What sets us apart, which product fits you, and the proof behind every jar.',
+    rows: [
+      { k: 'Why us', t: 'What makes Himalayan Drop different?', n: 'Why', p: 'Most shilajit brands sell one resin and leave the rest to you. We offer four forms from two high-altitude origins, shaped by a team of specialists in Ayurvedic and South Asian traditional medicine, a practice followed for over 3,000 years. The same careful process sits behind every product.', m: 'Explore our shilajit' },
+      { k: 'Your pick', t: 'Which product should I choose?', n: 'Choose', p: 'Choose the form that fits your day. Resin is the traditional form, drops and gummies are easy to take, and capsules go anywhere. Himalayan Shilajit and Skardu Shilajit differ by origin and altitude. Every form follows the same formulation and the same testing.', m: 'Shop all products' },
+      { k: 'The standard', t: 'Quality standards', n: 'GMP', p: 'Produced under GMP and ISO food-safety standards (ISO 22000 and ISO 9001). The certificates are on our Quality and Standards page for anyone to read.', m: 'See our standards' },
+      { k: 'The proof', t: 'Independent lab testing', n: 'Lab', p: 'Each product is tested by an independent laboratory for heavy metals. The results are published on our lab results page.', m: 'Read the lab results' },
+      { k: 'The promise', t: 'Up to 60 days guarantee', n: '60', p: 'Try it for up to 60 days, depending on the product. If it is not for you, send it back and we refund you.', m: 'How the guarantee works' },
+    ],
+  },
+  da: {
+    eyebrow: 'Hvorfor Himalayan Drop', h: 'Tillid, ', em: 'lag for lag.',
+    sub: 'Hvad der gør os anderledes, hvilket produkt der passer dig, og beviset bag hver krukke.',
+    rows: [
+      { k: 'Hvorfor os', t: 'Hvad gør Himalayan Drop anderledes?', n: 'Hvorfor', p: 'De fleste shilajit-mærker sælger én harpiks og overlader resten til dig. Vi tilbyder fire former fra to oprindelser i stor højde, udviklet af et team af specialister i ayurvedisk og sydasiatisk traditionel medicin, en praksis der har været fulgt i over 3.000 år. Den samme omhyggelige proces ligger bag alle produkter.', m: 'Udforsk vores shilajit' },
+      { k: 'Dit valg', t: 'Hvilket produkt skal jeg vælge?', n: 'Vælg', p: 'Vælg den form, der passer til din hverdag. Harpiks er den traditionelle form, dråber og vingummi er lette at tage, og kapsler kan tages med overalt. Himalaya-shilajit og Skardu-shilajit adskiller sig på oprindelse og højde. Alle former følger samme formulering og samme test.', m: 'Se alle produkter' },
+      { k: 'Standarden', t: 'Kvalitetsstandarder', n: 'GMP', p: 'Produceret efter GMP og ISO-fødevaresikkerhedsstandarder (ISO 22000 og ISO 9001). Certifikaterne ligger på vores side om kvalitet og standarder, så alle kan læse dem.', m: 'Se vores standarder' },
+      { k: 'Beviset', t: 'Uafhængig labtest', n: 'Lab', p: 'Hvert produkt testes af et uafhængigt laboratorium for tungmetaller. Resultaterne er offentliggjort på vores side med laboratorieresultater.', m: 'Læs laboratorieresultaterne' },
+      { k: 'Løftet', t: 'Op til 60 dages garanti', n: '60', p: 'Prøv det i op til 60 dage, afhængigt af produktet. Passer det ikke til dig, sender du det tilbage, og vi refunderer dig.', m: 'Sådan virker garantien' },
+    ],
+  },
+};
+const META = [
+  { href: '/our-shilajit/', icon: () => ICON.why() },
+  { href: '/shop/', icon: () => ICON.pick() },
+  { href: '/certificates/', multi: true, icon: () => [ICON.gmp(), ICON.iso('i22', '22000', 'FOOD SAFETY'), ICON.iso('i90', '9001', 'QUALITY')] },
+  { href: '/lab-results/', icon: () => ICON.lab() },
+  { href: '/policies/refund-policy/', icon: () => ICON.days() },
 ];
+const L = COPY.en.rows;
 
 // seeded wave so the strata edges are identical on every load (no hydration mismatch)
 let seed = 11;
@@ -112,15 +150,18 @@ const WAVES = L.map(() => Array.from({ length: 17 }, (_, i) => [(i / 16) * 100, 
 
 export default function WhyMedals() {
   const [open, setOpen] = useState(-1);
+  const lang = useLang();
+  const C = COPY[lang] || COPY.en;
+  const rows = C.rows.map((r, i) => ({ ...r, ...META[i] }));
   return (
     <section className="why-medals">
       <div className="wrap">
         <div className="head">
-          <div><span className="eyebrow">Why Himalayan Drop</span><h2>Trust, <em>layer by layer.</em></h2></div>
-          <p className="sub">Five layers stand behind every jar. Tap one to read more, from the promise on the surface down to the mountain at the core.</p>
+          <div><span className="eyebrow">{C.eyebrow}</span><h2>{C.h}<em>{C.em}</em></h2></div>
+          <p className="sub">{C.sub}</p>
         </div>
         <div className="stack">
-          {L.map((c, i) => {
+          {rows.map((c, i) => {
             const w = WAVES[i];
             const clip = i ? `polygon(${w.map((p) => `${p[0]}% ${p[1]}px`).join(',')},100% 100%,0 100%)` : 'none';
             const isOpen = open === i;
@@ -140,7 +181,7 @@ export default function WhyMedals() {
                     <div className="inner">
                       <div className="txt">
                         <p>{c.p}</p>
-                        <LLink className="more" href={c.href}>{c.m}&nbsp;<svg width="12" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.9 1 5.9 13.9h5.3L8.1 23l10-12.6h-5.3Z" /></svg></LLink>
+                        <LLink className="more" href={c.href}>{c.m}&nbsp;<Arrow size={13} /></LLink>
                       </div>
                     </div>
                   </div>
