@@ -55,3 +55,11 @@ html .hp-in, html .hm-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--f
   .hm-media { height: 190px; }
 }
 [dir='rtl'] .hp-btns .arrow, [dir='rtl'] .hm-btn .arrow { transform: scaleX(-1); }
+
+/* Shelf / Compact switch */
+.hps-wrap { position: relative; }
+.hps-switch { display: flex; justify-content: center; padding: 6px var(--frame, 20px) 0; margin-top: -8px; }
+.hps-switch { display: flex; width: fit-content; margin-inline: auto; padding: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.hps-switch button { min-height: 36px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: 700 13px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy-ink); cursor: pointer; }
+.hps-switch button[aria-pressed='true'] { background: var(--burgundy-deep); color: var(--gold-soft); }
+.hps-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
