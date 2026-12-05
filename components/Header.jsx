@@ -149,11 +149,17 @@ export default function Header() {
                 )
               )}
 
-              <div className="m-account">
-                <Link href="/account/login/" onClick={close} tabIndex={tab}>{t.login}</Link>
-                <Link href="/account/register/" onClick={close} tabIndex={tab}>{t.create}</Link>
+              <div className="mn-foot">
+                <LangSwitch className="m-lang" onNavigate={close} tabIndex={tab} />
+                <div className="m-account">
+                  <Link href="/account/login/" onClick={close} tabIndex={tab} aria-label={t.login} title={t.login}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+                  </Link>
+                  <Link href="/account/register/" onClick={close} tabIndex={tab} aria-label={t.create} title={t.create}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4" /><path d="M2.5 21c1.4-4 4.2-6 7.5-6 1.4 0 2.6.3 3.7.9M19 14v6M16 17h6" /></svg>
+                  </Link>
+                </div>
               </div>
-              <LangSwitch className="m-lang" onNavigate={close} tabIndex={tab} />
               <svg className="mn-ridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <path d="M0 120 L54 70 L80 86 L140 28 L184 74 L212 58 L272 104 L310 82 L400 116" fill="none" stroke="#cca25e" strokeWidth="1.2" />
                 <path d="M0 120 L40 98 L110 110 L176 84 L240 106 L306 92 L400 118" fill="none" stroke="#cca25e" strokeOpacity="0.4" strokeWidth="1" />

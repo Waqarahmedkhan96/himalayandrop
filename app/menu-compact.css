@@ -1,0 +1,31 @@
+/* Mobile menu, compact: tight rows, full width on phones, half width on tablets, icons for login and account.
+   Desktop (1100px and wider) has no mobile menu and is unchanged. */
+@media (max-width: 1099.98px) {
+  html:root .mobile-nav .mn { gap: 4px; padding-bottom: 20px; }
+  html:root .mobile-nav { padding-inline: 16px; }
+  html:root .mobile-nav .mn-trust { margin: 4px 0 8px; gap: 4px 14px; }
+  html:root .mobile-nav .mn-trust li { font-size: 11.5px; }
+  html:root .mobile-nav .mn-shop .m-title { font-size: 19px; }
+  html:root .mobile-nav .mn-grid { gap: 6px; }
+  html:root .mobile-nav a.mn-cta { margin-top: 8px; min-height: 42px; font-size: 13px; }
+  html:root .mobile-nav .mn-acc summary { padding: 10px 2px 8px; font-size: 21px; }
+  html:root .mobile-nav a.mn-row { padding: 10px 2px 8px; font-size: 21px; }
+  html:root .mobile-nav .mn-sub { margin-bottom: 8px; }
+  html:root .mobile-nav .mn-sub a { padding: 7px 0; }
+  html:root .mobile-nav .mn-dp { width: 24px; height: 24px; }
+
+  html:root .mobile-nav .mn-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(226, 196, 135, 0.18); }
+  html:root .mobile-nav .mn-foot .lang-rail-wrap { margin: 0; align-self: auto; }
+  html:root .mobile-nav .mn-foot .lang-rail-head { display: none; }
+  html:root .mobile-nav .mn-foot .lang-rail { display: flex; gap: 16px; padding: 8px 14px; border-radius: 16px; }
+  html:root .mobile-nav .mn-foot .lang-rail .lang-flag { width: 26px; height: 26px; }
+  html:root .mobile-nav .mn-foot .lang-rail a { gap: 5px; font-size: 10px; }
+  html:root .mobile-nav .mn-foot .m-account { display: flex; gap: 10px; margin: 0; }
+  html:root .mobile-nav .mn-foot .m-account a { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; font-size: 0; box-shadow: inset 0 0 0 1px rgba(226, 196, 135, 0.45); color: var(--gold-soft); }
+  html:root .mobile-nav .mn-foot .m-account a:last-child { background: var(--gold-grad); color: var(--burgundy-ink); box-shadow: none; }
+  html:root .mobile-nav .mn-ridge { height: 70px; }
+}
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  html:root nav.mobile-nav { right: auto; width: 50vw; min-width: 420px; max-width: 560px; border-radius: 0 28px 28px 0; box-shadow: 0 0 70px rgba(0, 0, 0, 0.5); clip-path: circle(0% at 40px 40px); }
+  html:root nav.mobile-nav.open { clip-path: circle(160% at 40px 40px); }
+}
