@@ -5,7 +5,7 @@
 // EU authorised claims. Do not make these flat promises; check any change with a regulatory adviser.
 import { useMemo, useState } from 'react';
 import { useLang } from './LangProvider';
-import { benefitItems } from '@/lib/benefit-items';
+import { pdpBenefitItems } from '@/lib/benefit-items';
 
 const T = {
   en: {
@@ -18,6 +18,14 @@ const T = {
     p: 'Hvad shilajit traditionelt bruges til, og hvad tidlig forskning har set på. Vælg et emne for at læse mere.',
     tabs: 'Emner', note: 'Kosttilskud. Der er ikke godkendt nogen sundhedsanprisning for shilajit selv, så teksterne beskriver traditionel brug og tidlig forskning. Linjer om zink og selen følger EU-godkendte anprisninger. Erstatter ikke en varieret, afbalanceret kost.',
   },
+};
+
+const PN = {
+  'shilajit-gold-resin': { en: 'Himalayan Gold Edition' },
+  'shilajit-silver-resin': { en: 'Premium Skardu' },
+  'shilajit-gummies': { en: 'Gold Edition Gummies' },
+  'shilajit-drops': { en: 'Elderberry Drops', da: 'Drops med hyldebær' },
+  'shilajit-capsules': { en: 'Daily Capsules', da: 'Daglige kapsler' },
 };
 
 // Stage geometry (viewBox 1000 x 500): disc in the middle, topics on an ellipse around it.
@@ -36,11 +44,7 @@ function place(n) {
 export default function PdpBenefits({ product, kind }) {
   const lang = useLang();
   const t = T[lang] || T.en;
-  const items = useMemo(() => {
-    const list = benefitItems(kind, lang);
-    // Every format carries shilajit, so the traditional-use energy line (same wording as the drops) leads.
-    return kind === 'gummies' || kind === 'capsules' ? [benefitItems('drops', lang)[0], ...list] : list;
-  }, [kind, lang]);
+  const items = useMemo(() => pdpBenefitItems(kind, lang), [kind, lang]);
   const pts = useMemo(() => place(items.length), [items.length]);
   const [on, setOn] = useState(0);
   const cur = items[on] || items[0];
@@ -79,22 +83,20 @@ export default function PdpBenefits({ product, kind }) {
           </ul>
         </div>
 
-        <div className="pbx-tabs" role="group" aria-label={t.tabs}>
+        <div className="pbx-tabs" role="tablist" aria-label={t.tabs}>
           {items.map((it, i) => (
-            <button key={it.title} type="button" className="pbx-tab" aria-pressed={i === on} onClick={() => setOn(i)}>
+            <button key={it.title} type="button" role="tab" id={`pbx-t${i}`} className="pbx-tab" aria-selected={i === on} aria-controls="pbx-detail" onClick={() => setOn(i)}>
               <span className="pbx-ic"><img src={it.img} alt="" width="26" height="26" loading="lazy" /></span>
-              <span>{it.title}</span>
+              <span className="pbx-tl">{it.title}</span>
             </button>
           ))}
         </div>
 
-        <div className="pbx-detail" id="pbx-detail" aria-live="polite">
+        <div className="pbx-detail" id="pbx-detail" role="tabpanel" aria-labelledby={`pbx-t${on}`} aria-live="polite">
           <div className="pbx-card" key={on}>
-            <span className="pbx-ic pbx-ic-lg"><img src={cur.img} alt="" width="44" height="44" /></span>
-            <div>
-              <h3>{cur.title}</h3>
-              <p>{cur.text}</p>
-            </div>
+            <span className="pbx-dk">{PN[product.handle]?.[lang] || PN[product.handle]?.en || ''}</span>
+            <h3>{cur.title}</h3>
+            <p>{cur.text}</p>
           </div>
         </div>
         <p className="pbx-note">{t.note}</p>
