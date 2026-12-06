@@ -20,6 +20,14 @@ const T = {
   },
 };
 
+const PN = {
+  'shilajit-gold-resin': { en: 'Himalayan Gold Edition' },
+  'shilajit-silver-resin': { en: 'Premium Skardu' },
+  'shilajit-gummies': { en: 'Gold Edition Gummies' },
+  'shilajit-drops': { en: 'Elderberry Drops', da: 'Drops med hyldebær' },
+  'shilajit-capsules': { en: 'Daily Capsules', da: 'Daglige kapsler' },
+};
+
 // Stage geometry (viewBox 1000 x 500): disc in the middle, topics on an ellipse around it.
 const CX = 500, CY = 250, DISC = 142, RX = 262, RY = 190, SPAN = 54;
 
@@ -79,22 +87,20 @@ export default function PdpBenefits({ product, kind }) {
           </ul>
         </div>
 
-        <div className="pbx-tabs" role="group" aria-label={t.tabs}>
+        <div className="pbx-tabs" role="tablist" aria-label={t.tabs}>
           {items.map((it, i) => (
-            <button key={it.title} type="button" className="pbx-tab" aria-pressed={i === on} onClick={() => setOn(i)}>
+            <button key={it.title} type="button" role="tab" id={`pbx-t${i}`} className="pbx-tab" aria-selected={i === on} aria-controls="pbx-detail" onClick={() => setOn(i)}>
               <span className="pbx-ic"><img src={it.img} alt="" width="26" height="26" loading="lazy" /></span>
-              <span>{it.title}</span>
+              <span className="pbx-tl">{it.title}</span>
             </button>
           ))}
         </div>
 
-        <div className="pbx-detail" id="pbx-detail" aria-live="polite">
+        <div className="pbx-detail" id="pbx-detail" role="tabpanel" aria-labelledby={`pbx-t${on}`} aria-live="polite">
           <div className="pbx-card" key={on}>
-            <span className="pbx-ic pbx-ic-lg"><img src={cur.img} alt="" width="44" height="44" /></span>
-            <div>
-              <h3>{cur.title}</h3>
-              <p>{cur.text}</p>
-            </div>
+            <span className="pbx-dk">{PN[product.handle]?.[lang] || PN[product.handle]?.en || ''}</span>
+            <h3>{cur.title}</h3>
+            <p>{cur.text}</p>
           </div>
         </div>
         <p className="pbx-note">{t.note}</p>
