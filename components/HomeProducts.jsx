@@ -1,10 +1,12 @@
 'use client';
 // Home "best sellers": five compact product cards in a swipeable row (five across on desktop).
 // Each card: pack shot, name, three benefit words, "From" price, Shop now and Details.
+import { useState } from 'react';
 import Link from './LLink';
 import { useLang } from './LangProvider';
 import { formatMoney } from '@/lib/shopify';
 import { Arrow } from './Arrow';
+import ProductDetails from './ProductDetails';
 
 const ITEMS = [
   { handle: 'shilajit-gold-resin', img: '/images/jars/resin-gold.webp' },
@@ -30,6 +32,9 @@ const T = {
 export default function HomeProducts({ products }) {
   const lang = useLang();
   const t = T[lang] || T.en;
+  const [open, setOpen] = useState(null);
+  const close = () => setOpen(null);
+  const openItem = open != null ? products.find((x) => x.handle === ITEMS[open].handle) : null;
   return (
     <section id="collection" className="hp" aria-labelledby="hp-title">
       <div className="hp-in">
@@ -53,13 +58,14 @@ export default function HomeProducts({ products }) {
                 <p className="hp-price"><span>{t.from}</span> <strong>{price}</strong></p>
                 <div className="hp-btns">
                   <Link href={href} className="btn gold hp-shop">{t.shop} <Arrow size={15} /></Link>
-                  <Link href={href} className="btn outline hp-details">{t.details}</Link>
+                  <button type="button" className="btn outline hp-details" onClick={() => setOpen(i)} aria-haspopup="dialog">{t.details}</button>
                 </div>
               </li>
             );
           })}
         </ul>
       </div>
+      {openItem && <ProductDetails index={open} product={openItem} onClose={close} />}
     </section>
   );
 }

@@ -4,6 +4,7 @@
 // One action per product: "Shop X", straight to its product page.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from './LLink';
+import ProductDetails from './ProductDetails';
 import { useLang } from './LangProvider';
 import { formatMoney } from '@/lib/shopify';
 
@@ -56,6 +57,7 @@ export default function CollectionGallery({ products }) {
   const track = useRef(null);
   const drag = useRef(null);
   const [view, setView] = useState({ first: 0, per: 3 });
+  const [detail, setDetail] = useState(null);
 
   const items = ORDER.map((h, i) => {
     const p = products.find((x) => x.handle === h);
@@ -184,6 +186,7 @@ export default function CollectionGallery({ products }) {
                     {t.shopNow || t.shop.replace('{x}', t.short[p.i])}
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
                   </Link>
+                  <button type="button" className="cg-details" onClick={() => setDetail(p.i)} aria-haspopup="dialog">{t.detailsLabel || (lang === 'da' ? 'Detaljer' : 'Details')}</button>
                 </div>
               </article>
             );
@@ -195,6 +198,7 @@ export default function CollectionGallery({ products }) {
         </div>
         <p className="sr-only" aria-live="polite">{status}</p>
       </div>
+      {detail != null && items[detail] && <ProductDetails index={detail} product={items[detail]} onClose={() => setDetail(null)} />}
     </section>
   );
 }
