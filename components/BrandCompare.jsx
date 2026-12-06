@@ -13,7 +13,7 @@ const T = {
     market: 'Typical shilajit brands', elsewhere: 'Elsewhere', ours: 'Our standard', vs: 'VS', aria: 'Himalayan Drop compared with typical shilajit brands',
     note: 'The market column reflects common findings from independent tests and buying guides, not any specific brand.',
     rows: [
-      ['Formulation', 'Formulated with Ayurvedic and homoeopathic practitioners', 'Who formulated it is rarely stated'],
+      ['Formulation', 'Formulated with Ayurvedic and homeopathic practitioners', 'Who formulated it is rarely stated'],
       ['Origin', 'Named region and altitude: Skardu, Pakistan, above 5,000 m', 'Often just “Himalayan”, with no region or altitude'],
       ['Fulvic acid', 'Fulvic acid percentage stated for each product', 'Percentage often missing from the label'],
       ['Purification', 'Mineral water, filtered several times, in the traditional way', 'Method rarely explained'],
