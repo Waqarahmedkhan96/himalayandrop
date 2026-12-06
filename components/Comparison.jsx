@@ -18,14 +18,14 @@ const T = {
 import KindTabs from './KindTabs';
 import { Icon } from './Icons';
 
-function Check() {
+export function Check() {
   return (
     <svg className="cmp-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
 }
-function Dash() {
+export function Dash() {
   return (
     <svg className="cmp-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
       <path d="M7 12h10" />
@@ -33,7 +33,7 @@ function Dash() {
   );
 }
 
-function MarketJar() {
+export function MarketJar() {
   return (
     <svg className="cmp-jar" viewBox="0 0 120 120" aria-hidden="true">
       <rect x="34" y="18" width="52" height="16" rx="4" fill="#b9b0a6" />
@@ -56,7 +56,7 @@ const ROW_ICONS = {
 };
 
 // Grey low hills on the market side, burgundy peaks on ours.
-function Ridge() {
+export function Ridge() {
   return (
     <svg className="hh-ridge" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
       <defs>
