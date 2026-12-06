@@ -5,7 +5,7 @@
 // EU authorised claims. Do not make these flat promises; check any change with a regulatory adviser.
 import { useMemo, useState } from 'react';
 import { useLang } from './LangProvider';
-import { benefitItems } from '@/lib/benefit-items';
+import { pdpBenefitItems } from '@/lib/benefit-items';
 
 const T = {
   en: {
@@ -44,11 +44,7 @@ function place(n) {
 export default function PdpBenefits({ product, kind }) {
   const lang = useLang();
   const t = T[lang] || T.en;
-  const items = useMemo(() => {
-    const list = benefitItems(kind, lang);
-    // Every format carries shilajit, so the traditional-use energy line (same wording as the drops) leads.
-    return kind === 'gummies' || kind === 'capsules' ? [benefitItems('drops', lang)[0], ...list] : list;
-  }, [kind, lang]);
+  const items = useMemo(() => pdpBenefitItems(kind, lang), [kind, lang]);
   const pts = useMemo(() => place(items.length), [items.length]);
   const [on, setOn] = useState(0);
   const cur = items[on] || items[0];
