@@ -7,6 +7,7 @@ import Comparison from '@/components/Comparison';
 import Harvest from '@/components/Harvest';
 import CertTabs from '@/components/CertTabs';
 import { LabSpotlight, HeavyMetals } from '@/components/LabResults';
+import PdpBenefits from '@/components/PdpBenefits';
 import JsonLd from '@/components/JsonLd';
 import { OriginProvider } from '@/components/OriginContext';
 import { isHimalayan } from '@/lib/origin';
@@ -92,6 +93,7 @@ export default async function ProductPageView({ lang, handle }) {
       <ProductView product={product} />
       <ProofStrip />
       <LabSpotlight product={product} />
+      <PdpBenefits product={product} kind={kind} />
       <HeavyMetals />
       {!isHimalayan(handle) && <Harvest />}
       <StoneComposition />

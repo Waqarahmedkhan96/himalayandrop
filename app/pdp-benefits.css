@@ -1,0 +1,50 @@
+/* Product page: benefit topics around the product. */
+.pbx { padding: 56px 0 48px; background: var(--ivory, #fbf6ee); }
+.pbx-in { max-width: 1100px; margin: 0 auto; padding: 0 var(--frame, 20px); }
+.pbx-head { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+.pbx-eyebrow { display: block; font: 700 12px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-text, #7d5a22); }
+.pbx-head h2 { margin: 12px 0 0; font: 600 clamp(30px, 7vw, 48px)/1.06 var(--display); color: var(--burgundy-ink); }
+.pbx-head p { margin: 12px auto 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+.pbx-stage { position: relative; display: grid; place-items: center; }
+.pbx-lines, .pbx-pills { display: none; }
+.pbx-disc { position: relative; width: min(64vw, 250px); height: min(64vw, 250px); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #fffaf2, #f1e7d8 70%); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.6), 0 0 0 9px rgba(204, 162, 94, 0.55), 0 30px 50px -30px rgba(64, 1, 10, 0.5); }
+.pbx-disc img { width: 70%; height: 70%; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(64, 20, 10, 0.3)); }
+
+.pbx-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--burgundy-deep); box-shadow: inset 0 0 0 1.5px rgba(226, 196, 135, 0.45); }
+.pbx-ic img { width: 24px; height: 24px; object-fit: contain; }
+.pbx-ic-lg { width: 64px; height: 64px; }
+.pbx-ic-lg img { width: 36px; height: 36px; }
+
+.pbx-tabs { display: flex; gap: 8px; margin: 26px calc(var(--frame, 20px) * -1) 0; padding: 4px var(--frame, 20px) 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.pbx-tabs::-webkit-scrollbar { display: none; }
+.pbx-tab { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 5px 16px 5px 6px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font: 600 14px var(--sans); color: var(--burgundy-ink); cursor: pointer; white-space: nowrap; }
+.pbx-tab .pbx-ic { width: 38px; height: 38px; }
+.pbx-tab[aria-pressed='true'], .pbx-pill[aria-pressed='true'] { background: var(--burgundy-deep); color: var(--cream); box-shadow: inset 0 0 0 1px rgba(226, 196, 135, 0.55), 0 14px 26px -16px rgba(64, 1, 10, 0.7); }
+.pbx-tab[aria-pressed='true'] .pbx-ic, .pbx-pill[aria-pressed='true'] .pbx-ic { background: rgba(226, 196, 135, 0.16); }
+.pbx-tab:focus-visible, .pbx-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.pbx-detail { margin: 14px auto 0; max-width: 680px; }
+.pbx-card { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(204, 162, 94, 0.4), 0 22px 40px -28px rgba(64, 1, 10, 0.45); animation: pbx-in 0.35s ease; }
+@keyframes pbx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pbx-card { animation: none; } }
+.pbx-card h3 { margin: 0; font: 600 22px/1.15 var(--display); color: var(--burgundy-ink); }
+.pbx-card p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.pbx-note { margin: 16px auto 0; max-width: 62ch; text-align: center; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .pbx { padding: 72px 0 60px; }
+  .pbx-tabs { display: none; }
+  .pbx-stage { display: block; aspect-ratio: 1000 / 500; }
+  .pbx-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pbx-lines path { transition: stroke 0.3s; }
+  .pbx-lines path.is-on { stroke: var(--gold); }
+  .pbx-disc { position: absolute; left: 50%; top: 50%; width: 25.4%; height: auto; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%); }
+  .pbx-pills { display: block; list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .pbx-pills li { position: absolute; transform: translate(-100%, -50%); }
+  .pbx-pills li[data-side='r'] { transform: translate(0, -50%); }
+  .pbx-pill { display: inline-flex; align-items: center; gap: 12px; width: max-content; max-width: 255px; min-height: 58px; padding: 6px 20px 6px 7px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 26px -20px rgba(64, 1, 10, 0.45); font: 600 15px/1.2 var(--sans); color: var(--burgundy-ink); text-align: start; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.25s; }
+  .pbx-pill:hover { transform: translateY(-2px); }
+  .pbx-pills li[data-side='l'] .pbx-pill { flex-direction: row-reverse; padding: 6px 7px 6px 20px; text-align: end; }
+  .pbx-detail { margin-top: 26px; }
+}
