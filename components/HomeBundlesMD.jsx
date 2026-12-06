@@ -1,13 +1,13 @@
 'use client';
-// Home "Top 3 bundles": compact cards, brand name on top, one saving badge, link to all bundles.
+// Home bundles ("Complete your ritual"): compact cards, brand name on top, one saving badge, link to all bundles.
 import Link from './LLink';
 import { useLang } from './LangProvider';
 import { formatMoney } from '@/lib/shopify';
 import { Arrow } from './Arrow';
 
 const T = {
-  en: { eyebrow: 'Himalayan Drop', title: 'Top 3 bundles', up: 'Save up to 33%', all: 'See all bundles', more: 'Learn more' },
-  da: { eyebrow: 'Himalayan Drop', title: 'Top 3 sæt', up: 'Spar op til 33%', all: 'Se alle sæt', more: 'Læs mere' },
+  en: { eyebrow: 'Himalayan Drop', title: 'Complete your ritual', up: 'Save up to 33%', all: 'See all bundles', more: 'Learn more' },
+  da: { eyebrow: 'Himalayan Drop', title: 'Fuldend dit ritual', up: 'Spar op til 33%', all: 'Se alle sæt', more: 'Læs mere' },
 };
 
 export default function HomeBundlesMD({ bundles }) {
