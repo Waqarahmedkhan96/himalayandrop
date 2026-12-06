@@ -19,6 +19,7 @@
 @import './pdp-reviews.css';
 @import './pdp-benefits.css';
 @import './pdp-harvest.css';
+@import './pdp-fulvic.css';
 
 :root {
   --maroon: #580f1b;
