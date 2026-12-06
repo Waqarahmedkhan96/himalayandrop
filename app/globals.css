@@ -18,6 +18,7 @@
 @import './bundles-tiles.css';
 @import './pdp-reviews.css';
 @import './pdp-benefits.css';
+@import './pdp-harvest.css';
 
 :root {
   --maroon: #580f1b;
