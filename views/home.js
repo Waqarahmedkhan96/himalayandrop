@@ -5,6 +5,7 @@ import ProofThread from '@/components/ProofThread';
 import CertRidge from '@/components/CertRidge';
 import TopSection from '@/components/TopSection';
 import HomeProductsSwitch from '@/components/HomeProductsSwitch';
+import BrandCompare from '@/components/BrandCompare';
 import HomeReviews from '@/components/HomeReviews';
 import CertTabs from '@/components/CertTabs';
 import Newsletter from '@/components/Newsletter';
@@ -54,6 +55,7 @@ export default async function HomeView({ lang }) {
       <BenefitsExplorer />
       <InsideJar />
       <CertTabs cream />
+      <BrandCompare />
       <WhyMedals />
       <Newsletter />
     </>
