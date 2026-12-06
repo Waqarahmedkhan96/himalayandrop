@@ -97,7 +97,6 @@ export default async function ProductPageView({ lang, handle }) {
       <StoneComposition />
       <ProductChips product={product} kind={kind} />
       <MythDeck kind={kind} />
-      <ProductReviews product={product} kind={kind} />
       <Comparison initial={kind} />
       <CertTabs />
       <Guarantee product={product} kind={kind} />
