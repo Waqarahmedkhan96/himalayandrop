@@ -23,6 +23,7 @@ import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
 import RatingLine from './RatingLine';
+import PdpReviews, { LabBar } from './PdpReviews';
 import NutritionLabel from './NutritionLabel';
 import { FORMULA_KEYS } from '@/lib/labdata';
 import { howToSteps } from './HowToTabs';
@@ -272,9 +273,8 @@ export default function ProductView({ product }) {
               </button>
             </div>
           )}
-          <div className="pdp-trust">
-            {t.trust.map((x) => <span key={x}>{x}</span>)}
-          </div>
+          <LabBar />
+          <PdpReviews product={product} kind={kind} />
           {f && (
             <div className={`pdp-band pdp-ing ${f.rows.length === 1 ? 'single' : ''}`}>
               <div className="band-head">

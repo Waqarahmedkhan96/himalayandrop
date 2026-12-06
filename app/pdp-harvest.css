@@ -1,0 +1,21 @@
+/* Product page: harvest altitude on a photograph (resins). */
+.hvp { padding: 40px 0; background: var(--ivory, #fbf6ee); }
+.hvp-card { position: relative; margin: 0 auto; width: calc(100% - 2 * var(--frame, 20px)); max-width: 1240px; aspect-ratio: 4 / 5; max-height: 640px; border-radius: 26px; overflow: hidden; background: #1c1210; box-shadow: 0 30px 60px -36px rgba(40, 8, 12, 0.6); isolation: isolate; }
+.hvp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transform-origin: 60% 50%; animation: hvp-drift 28s ease-in-out infinite alternate; }
+@keyframes hvp-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .hvp-img { animation: none; } }
+.hvp-card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 6, 8, 0) 38%, rgba(20, 6, 8, 0.72) 100%); pointer-events: none; }
+.hvp-cap { position: absolute; z-index: 2; inset: auto 0 0 0; display: grid; justify-items: start; gap: 4px; padding: 0 26px 28px; color: #fff8ee; text-shadow: 0 2px 18px rgba(20, 6, 8, 0.45); }
+.hvp-label { font: 700 12px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft, #e2c487); }
+.hvp-num { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font: 500 clamp(64px, 20vw, 120px)/0.95 var(--display); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.02em; }
+.hvp-num small { font-size: 0.34em; font-weight: 500; letter-spacing: 0; color: var(--gold-soft, #e2c487); }
+.hvp-rule { display: block; width: 56px; height: 2px; margin: 12px 0 8px; background: linear-gradient(90deg, var(--gold, #cca25e), transparent); }
+.hvp-place { font: 600 clamp(20px, 5vw, 26px)/1.2 var(--display); }
+.hvp-line { font-size: 14.5px; line-height: 1.4; color: rgba(255, 248, 238, 0.82); }
+@media (min-width: 768px) {
+  .hvp { padding: 56px 0; }
+  .hvp-card { aspect-ratio: 21 / 9; max-height: none; min-height: 420px; border-radius: 32px; }
+  .hvp-card::after { background: linear-gradient(90deg, rgba(20, 6, 8, 0.72) 0%, rgba(20, 6, 8, 0.25) 48%, rgba(20, 6, 8, 0) 70%); }
+  .hvp-cap { inset: 0 auto 0 0; align-content: end; padding: 0 56px 52px; max-width: 52%; }
+  .hvp-img { object-position: 50% 45%; }
+}

@@ -4,12 +4,12 @@ import MythDeck from '@/components/MythDeck';
 import StoneComposition from '@/components/StoneComposition';
 import ProductChips from '@/components/ProductChips';
 import Comparison from '@/components/Comparison';
-import Harvest from '@/components/Harvest';
 import CertTabs from '@/components/CertTabs';
-import { LabSpotlight, HeavyMetals } from '@/components/LabResults';
+import { LabSpotlight } from '@/components/LabResults';
+import PdpBenefits from '@/components/PdpBenefits';
+import HarvestPhoto from '@/components/HarvestPhoto';
 import JsonLd from '@/components/JsonLd';
 import { OriginProvider } from '@/components/OriginContext';
-import { isHimalayan } from '@/lib/origin';
 import { ProofStrip, ProductReviews, Guarantee, ProductFaq, StickyBuy, RefreshOnLoad } from '@/components/ProductSections';
 import { faqItems } from '@/lib/pdp';
 import { getProduct, getProducts, isShopifyConnected } from '@/lib/shopify';
@@ -92,15 +92,14 @@ export default async function ProductPageView({ lang, handle }) {
       <ProductView product={product} />
       <ProofStrip />
       <LabSpotlight product={product} />
-      <HeavyMetals />
-      {!isHimalayan(handle) && <Harvest />}
+      <CertTabs cream />
+      <PdpBenefits product={product} kind={kind} />
+      {kind === 'resin' && <HarvestPhoto handle={handle} />}
       <StoneComposition />
       <ProductChips product={product} kind={kind} />
       <MythDeck kind={kind} />
-      <ProductReviews product={product} kind={kind} />
-      <Comparison initial={kind} />
-      <CertTabs />
       <Guarantee product={product} kind={kind} />
+      <Comparison initial={kind} />
       <ProductFaq product={product} kind={kind} />
       <StickyBuy product={product} />
       <RefreshOnLoad />

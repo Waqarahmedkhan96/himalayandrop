@@ -27,13 +27,24 @@ const HM = {
   ar: { eyebrow: 'فحص المعادن الثقيلة', h: 'أقل بكثير من', hg: 'حدود الاتحاد الأوروبي.', measured: 'القياس', report: 'عرض تقرير المختبر', rep: 'تقرير المختبر' },
 };
 
+const NAMES = {
+  'shilajit-gold-resin': { en: 'Himalayan Gold Edition', da: 'Himalayan Gold Edition' },
+  'shilajit-silver-resin': { en: 'Premium Skardu', da: 'Premium Skardu' },
+  'shilajit-gummies': { en: 'Gold Edition Gummies', da: 'Gold Edition Gummies' },
+  'shilajit-drops': { en: 'Elderberry Drops', da: 'Drops med hyldebær' },
+  'shilajit-capsules': { en: 'Daily Capsules', da: 'Daglige kapsler' },
+};
+const WIDE = ['shilajit-gold-resin', 'shilajit-silver-resin'];
+
 export function LabSpotlight({ product }) {
   const fulvic = useFulvic();
   const lang = useLang();
   const t = usePdp(lang).lab;
   const root = useRef(null);
   const num = useRef(null);
-  const date = new Intl.DateTimeFormat(`${LANGS[lang]?.locale || 'en-GB'}-u-nu-latn`, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(LAB.date));
+  const date = new Intl.DateTimeFormat(`${LANGS[lang]?.locale || 'en-GB'}-u-nu-latn`, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(LAB.date));
+  const name = (NAMES[product.handle] || {})[lang] || (NAMES[product.handle] || {}).en || '';
+  const wide = WIDE.includes(product.handle);
 
   useGSAP(
     () => {
@@ -43,10 +54,17 @@ export function LabSpotlight({ product }) {
       tl.from('.lr-copy > *', { y: 22, opacity: 0, stagger: 0.07, duration: 1, ease: 'expo.out' })
         .to(o, { v: fulvic, duration: 2, ease: 'power3.out', onUpdate: () => { if (num.current) num.current.textContent = nf(lang, o.v); } }, 0.1)
         .from('.lr-jar', { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.2)
-        .from('.lr-report', { y: 50, x: -24, rotate: -14, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.4);
+        .from('.lr-report', { y: 40, x: -20, rotate: -12, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.4);
     },
     { scope: root }
   );
+
+  const rows = [
+    [t.result, <bdi dir="ltr" key="r">{nf(lang, fulvic)} ± {nf(lang, LAB.fulvicMargin)} % {t.fulvicLabel}</bdi>],
+    [t.method, LAB.method],
+    [t.lab, t.labName],
+    [t.report, <bdi dir="ltr" key="n">{LAB.report} · {date}</bdi>],
+  ];
 
   return (
     <section className="section lr" ref={root} id="lab">
@@ -54,24 +72,27 @@ export function LabSpotlight({ product }) {
         <div className="lr-stage">
           <div className="lr-big" aria-label={`${nf(lang, fulvic)}% ${t.fulvicLabel}`}>
             <strong aria-hidden="true"><span ref={num}>{nf(lang, fulvic)}</span><small>%</small></strong>
-            <span className="lr-unit">{t.fulvicLabel}</span>
           </div>
-          <img className="lr-jar" src={product.image} alt="" loading="lazy" />
+          <img className={`lr-jar${wide ? ' is-wide' : ''}`} src={product.image} alt={name} loading="lazy" />
           <div className="lr-report" aria-hidden="true">
             <b className="lr-rh">{HM[lang]?.rep || HM.en.rep}</b>
-            <span className="lr-rn"><bdi>{LAB.report}</bdi> · {date}</span>
+            <span className="lr-rn"><bdi>{LAB.report}</bdi></span>
             <dl>
-              <div><dt>{t.fulvicLabel}</dt><dd><bdi dir="ltr">{nf(lang, fulvic)} ± {nf(lang, LAB.fulvicMargin)} %</bdi></dd></div>
+              <div><dt>{t.fulvicLabel}</dt><dd><bdi dir="ltr">{nf(lang, fulvic)} %</bdi></dd></div>
               <div><dt>{t.method}</dt><dd>{LAB.method}</dd></div>
-              <div><dt>{t.lab}</dt><dd>{t.labName}</dd></div>
             </dl>
             <i className="lr-ex">{t.example}</i>
           </div>
+          <span className="lr-chip">{name}</span>
         </div>
         <div className="lr-copy">
           <p className="lr-eyebrow"><i aria-hidden="true" /> {t.eyebrow}</p>
-          <h2>{t.hg}</h2>
+          <h2><span>{t.h}</span> <em>{t.hg}</em></h2>
           <p className="lr-lead">{t.p}</p>
+          <dl className="lr-spec">
+            {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+          <p className="lr-note">{t.example}</p>
           <Link href="/lab-results/" className="btn gold">{t.cta} <Arrow /></Link>
         </div>
       </div>
