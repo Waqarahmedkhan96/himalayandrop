@@ -1,6 +1,6 @@
 'use client';
 // "Himalayan Drop vs the market" comparison, one table per product family.
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { getKinds, getComparison, getBenefits } from '@/lib/benefits';
 import { useLang } from './LangProvider';
@@ -46,32 +46,6 @@ function MarketJar() {
 }
 
 // The earlier table design, kept as an alternative.
-function TableClassic({ kind, active, rows, title, t }) {
-  return (
-    <div className="cmp-panel" data-tab-panel={kind.key} hidden={!active}>
-      <div className="cmp-grid" role="table" aria-label={t.aria(title)}>
-        <div className="cmp-row cmp-head" role="row">
-          <span className="cmp-label" role="columnheader" />
-          <div className="cmp-ours" role="columnheader">
-            <img loading="lazy" decoding="async" src={kind.image} alt="" className="cmp-product" />
-            <strong>Himalayan Drop<br />{title}</strong>
-          </div>
-          <div className="cmp-market" role="columnheader">
-            <MarketJar />
-            <strong>{t.market[0]}<br />{t.market[1]}</strong>
-          </div>
-        </div>
-        {rows.map(([label, ours, market], i) => (
-          <div className={`cmp-row ${i === rows.length - 1 ? 'last' : ''}`} role="row" key={label}>
-            <span className="cmp-label" role="rowheader">{label}</span>
-            <div className="cmp-ours" role="cell"><Check /><span>{ours}</span></div>
-            <div className="cmp-market" role="cell"><Dash /><span>{market}</span></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 // One icon per row, in the order of the rows in lib/benefits.js.
 const ROW_ICONS = {
@@ -133,7 +107,7 @@ function Table({ kind, active, rows, title, t }) {
   );
 }
 
-export default function Comparison({ initial = 'resin', id = 'compare', variant = 'headtohead' }) {
+export default function Comparison({ initial = 'resin', id = 'compare' }) {
   const root = useRef(null);
   const lang = useLang();
   const t = T[lang];
@@ -142,11 +116,6 @@ export default function Comparison({ initial = 'resin', id = 'compare', variant 
   const comparison = himalayan ? localizeOrigin(getComparison(lang), lang) : getComparison(lang);
   const benefits = getBenefits(lang);
   const [active, setActive] = useState(initial);
-  // The head-to-head design is the default; ?compare=classic shows the earlier table.
-  const [look, setLook] = useState(variant);
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('compare') === 'classic') setLook('classic');
-  }, []);
 
   const animateIn = (key) => {
     if (prefersReducedMotion()) return;
@@ -184,12 +153,8 @@ export default function Comparison({ initial = 'resin', id = 'compare', variant 
           <p>{t.p}</p>
         </div>
         <KindTabs active={active} onChange={change} label={t.choose} />
-        <div className="hh-switch" role="group" aria-label={t.styleLabel}>
-          <button type="button" className={look === 'classic' ? '' : 'is-on'} aria-pressed={look !== 'classic'} onClick={() => setLook('headtohead')}>{t.styleNew}</button>
-          <button type="button" className={look === 'classic' ? 'is-on' : ''} aria-pressed={look === 'classic'} onClick={() => setLook('classic')}>{t.styleOld}</button>
-        </div>
         {kinds.map((k) => (
-          look === 'classic' ? <TableClassic key={k.key} kind={k} active={active === k.key} rows={comparison[k.key]} title={benefits[k.key].title} t={t} /> : <Table key={k.key} kind={k} active={active === k.key} rows={comparison[k.key]} title={benefits[k.key].title} t={t} />
+          <Table key={k.key} kind={k} active={active === k.key} rows={comparison[k.key]} title={benefits[k.key].title} t={t} />
         ))}
         <p className="cmp-note">{t.note}</p>
       </div>
