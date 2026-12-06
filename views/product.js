@@ -93,13 +93,13 @@ export default async function ProductPageView({ lang, handle }) {
       <ProductView product={product} />
       <ProofStrip />
       <LabSpotlight product={product} />
+      <CertTabs cream />
       <PdpBenefits product={product} kind={kind} />
       <HeavyMetals />
       {!isHimalayan(handle) && <Harvest />}
       <StoneComposition />
       <ProductChips product={product} kind={kind} />
       <MythDeck kind={kind} />
-      <CertTabs />
       <Guarantee product={product} kind={kind} />
       <Comparison initial={kind} />
       <ProductFaq product={product} kind={kind} />
