@@ -1,0 +1,37 @@
+{%- render 'hd-app', view_setting: section.settings.view -%}
+
+{% schema %}
+{
+  "name": "Himalayan Drop page",
+  "tag": "div",
+  "class": "hd-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "view",
+      "label": "Page design",
+      "default": "home",
+      "options": [
+        { "value": "home", "label": "Home" },
+        { "value": "shop", "label": "Shop" },
+        { "value": "bundles", "label": "Bundles" },
+        { "value": "about", "label": "About" },
+        { "value": "our-story", "label": "Our story" },
+        { "value": "our-shilajit", "label": "Our shilajit" },
+        { "value": "how-to-use", "label": "How to use" },
+        { "value": "certificates", "label": "Certificates" },
+        { "value": "faq", "label": "FAQ" },
+        { "value": "distributors", "label": "Distributors" },
+        { "value": "contact", "label": "Contact" },
+        { "value": "reviews", "label": "Reviews" },
+        { "value": "ingredients", "label": "Ingredients" },
+        { "value": "lab-results", "label": "Lab results" },
+        { "value": "process", "label": "Process" },
+        { "value": "rewards", "label": "Rewards" },
+        { "value": "blog", "label": "Journal" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Himalayan Drop page" }]
+}
+{% endschema %}

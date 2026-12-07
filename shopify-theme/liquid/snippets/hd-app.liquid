@@ -1,0 +1,94 @@
+{%- doc -%}
+  Renders a page of the Himalayan Drop site: the prerendered markup (first paint and search engines),
+  then the data the site's own code needs (language, page, products from Shopify).
+  @param {string} [view_setting] - view chosen in the template (used for pages Shopify has no own type for)
+  @param {string} [forced_view] - 'policy' or 'raw' (Shopify's own pages, shown inside the site's frame)
+{%- enddoc -%}
+{%- liquid
+  assign lang = request.locale.iso_code
+  if lang != 'da'
+    assign lang = 'en'
+  endif
+  assign view = view_setting | default: 'home'
+  assign path = '/'
+  assign props = '{}'
+  assign pre = ''
+
+  case template.name
+    when 'index'
+      assign view = 'home'
+    when 'product'
+      assign h = product.handle
+      if h == 'shilajit-premium-resin'
+        assign h = 'shilajit-silver-resin'
+      endif
+      assign view = 'product'
+      assign path = '/products/' | append: h | append: '/'
+      assign props = '{"handle":' | append: '"' | append: h | append: '"}'
+      assign pre = 'product-' | append: h | append: '-' | append: lang
+    when 'collection', 'list-collections', 'search', 'cart'
+      assign view = 'shop'
+      assign path = '/shop/'
+    when 'blog', 'article'
+      assign view = 'blog'
+      assign path = '/blog/'
+    when '404'
+      assign view = 'notfound'
+      assign path = request.path
+    when 'page'
+      case page.handle
+        when 'about-us', 'about'
+          assign view = 'about'
+        when 'certifications', 'certificates'
+          assign view = 'certificates'
+        when 'contact-us', 'contact'
+          assign view = 'contact'
+        when 'the-process', 'process'
+          assign view = 'process'
+        when 'journal', 'blog'
+          assign view = 'blog'
+        when 'faqs'
+          assign view = 'faq'
+        when 'our-story', 'our-shilajit', 'how-to-use', 'faq', 'distributors', 'reviews', 'ingredients', 'lab-results', 'rewards', 'bundles', 'policies'
+          assign view = page.handle
+        else
+          assign view = 'raw'
+      endcase
+      if view != 'raw'
+        assign path = '/' | append: view | append: '/'
+      endif
+  endcase
+
+  if forced_view == 'policy'
+    assign view = 'policy'
+    assign slug = request.path | split: '/' | last
+    assign path = '/policies/' | append: slug | append: '/'
+    assign props = '{"slug":"' | append: slug | append: '"}'
+  elsif forced_view == 'raw'
+    assign view = 'raw'
+  endif
+
+  if view == 'policies'
+    assign view = 'policy'
+  endif
+  if pre == '' and view != 'raw' and view != 'notfound' and view != 'policy'
+    assign pre = view | append: '-' | append: lang
+  endif
+  assign hd_base = 'hd-app.js' | asset_url | split: 'hd-app.js' | first
+-%}
+<div id="hd-root">{%- if pre != '' -%}{%- render 'hd-pre', hd_pre: pre -%}{%- endif -%}</div>
+<script>
+  window.HD = {
+    lang: {{ lang | json }},
+    view: {{ view | json }},
+    path: {{ path | json }},
+    props: {{ props }},
+    assetBase: {{ hd_base | json }},
+    shopifyPath: {{ request.path | json }},
+    products: [
+      {%- for p in collections.all.products limit: 50 -%}
+        {%- render 'hd-product-json', p: p -%}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  };
+</script>

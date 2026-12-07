@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "hd-route", "settings": { "view": "home" } }
+  },
+  "order": ["main"]
+}

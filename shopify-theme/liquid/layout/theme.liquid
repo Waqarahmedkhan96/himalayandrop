@@ -1,0 +1,45 @@
+{%- liquid
+  assign lang = request.locale.iso_code
+  if lang != 'da'
+    assign lang = 'en'
+  endif
+  assign site_page = false
+  case template.name
+    when 'index', 'product', 'collection', 'list-collections', 'search', 'cart', 'blog', 'article', '404', 'page'
+      assign site_page = true
+  endcase
+-%}
+<!doctype html>
+<html lang="{{ lang }}" dir="ltr" data-lang="{{ lang }}" data-cd="off">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#580f1b">
+    <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+    {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:site_name" content="{{ shop.name }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:image" content="https:{{ 'hd-og.jpg' | asset_url }}">
+    <link rel="icon" href="{{ 'hd-favicon.ico' | asset_url }}" sizes="any">
+    <link rel="icon" href="{{ 'hd-favicon.png' | asset_url }}" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="{{ 'hd-apple-touch-icon.png' | asset_url }}">
+    <link rel="preload" as="image" href="{{ 'i_hero__collection.webp' | asset_url }}" fetchpriority="high">
+    {{ 'hd.css' | asset_url | stylesheet_tag: preload: true }}
+    <link rel="modulepreload" href="{{ 'hd-app.js' | asset_url }}">
+    {{ content_for_header }}
+  </head>
+  <body>
+    {%- if site_page -%}
+      {{ content_for_layout }}
+    {%- else -%}
+      <template id="hd-raw">{{ content_for_layout }}</template>
+      {%- if request.page_type == 'policy' -%}
+        {%- render 'hd-app', forced_view: 'policy' -%}
+      {%- else -%}
+        {%- render 'hd-app', forced_view: 'raw' -%}
+      {%- endif -%}
+    {%- endif -%}
+    <script type="module" src="{{ 'hd-app.js' | asset_url }}"></script>
+  </body>
+</html>
