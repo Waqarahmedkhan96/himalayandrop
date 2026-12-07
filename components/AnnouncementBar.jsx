@@ -14,35 +14,6 @@ const T = {
   es: [['Envío gratis', 'en todo el país en pedidos desde 499 kr'], ['33 % de descuento', 'en toda la colección hasta el 31 de diciembre'], ['60 días', 'garantía de devolución']],
   ar: [['توصيل مجاني', 'للطلبات التي تزيد عن 499 كرونة'], ['خصم 33%', 'على المجموعة كاملة حتى 31 ديسمبر'], ['60 يومًا', 'ضمان استرداد الأموال']],
 };
-// Countdown to the end of the 33% offer: 31 December, 23:59:59 Copenhagen time (CET, UTC+1) = 22:59:59 UTC.
-// The offer must really end then; after that the countdown hides itself. Change or remove END to change it.
-const END = Date.UTC(2026, 11, 31, 22, 59, 59);
-const CD = {
-  en: ['Offer ends in', 'Days', 'Hrs', 'Mins', 'Secs'],
-  da: ['Tilbuddet slutter om', 'Dage', 'Timer', 'Min', 'Sek'],
-  de: ['Angebot endet in', 'Tage', 'Std', 'Min', 'Sek'],
-  fr: ["L'offre se termine dans", 'Jours', 'H', 'Min', 'Sec'],
-  es: ['La oferta termina en', 'Días', 'H', 'Min', 'Seg'],
-  ar: ['ينتهي العرض خلال', 'أيام', 'ساعة', 'دقيقة', 'ثانية'],
-};
-const pad = (n) => String(n).padStart(2, '0');
-
-function Countdown({ lang, left }) {
-  const c = CD[lang] || CD.en;
-  const t = left === null ? null : Math.max(0, Math.floor(left / 1000));
-  const parts = t === null ? ['--', '--', '--', '--'] : [pad(Math.floor(t / 86400)), pad(Math.floor((t % 86400) / 3600)), pad(Math.floor((t % 3600) / 60)), pad(t % 60)];
-  return (
-    <div className="abar-cd" dir="ltr">
-      <span className="abar-cd-lab" dir="auto">{c[0]}</span>
-      <span className="abar-cd-t" aria-hidden="true">
-        {parts.map((v, i) => (
-          <span key={i} className="abar-cd-u"><b>{v}</b><small>{c[i + 1]}</small></span>
-        ))}
-      </span>
-    </div>
-  );
-}
-
 const HREF = ['/policies/shipping-policy/', '/shop/', '/policies/refund-policy/'];
 const ICON = [
   <path key="a" d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 18h.01M17 18h.01" />,
@@ -53,27 +24,17 @@ const ICON = [
 export default function AnnouncementBar() {
   const lang = useLang();
   const items = T[lang] || T.en;
-  const [left, setLeft] = useState(null);
   const [cur, setCur] = useState(0);
   const [prev, setPrev] = useState(-1);
   const [paused, setPaused] = useState(false);
-  const over = left !== null && left <= 0;
-  useEffect(() => {
-    const tick = () => setLeft(END - Date.now());
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
   // The three messages share one line and take turns, sliding up (paused while hovered or focused).
   useEffect(() => {
     if (paused) return undefined;
     const id = setInterval(() => setCur((c) => { setPrev(c); return (c + 1) % items.length; }), 4200);
     return () => clearInterval(id);
   }, [items.length, paused]);
-  useEffect(() => {
-    const root = document.documentElement;
-    if (over) root.setAttribute('data-cd', 'off'); else root.removeAttribute('data-cd');
-  }, [over]);
+  // No countdown: the bar is one row (see :root[data-cd='off'] in app/announce.css).
+  useEffect(() => { document.documentElement.setAttribute('data-cd', 'off'); }, []);
   useEffect(() => {
     const root = document.documentElement;
     let raf = 0;
@@ -95,7 +56,6 @@ export default function AnnouncementBar() {
           </li>
         ))}
       </ul>
-      {!over && <Countdown lang={lang} left={left} />}
     </div>
   );
 }

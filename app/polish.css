@@ -392,8 +392,8 @@ html:root .abar strong { display: inline; }
 @media (max-width: 699.98px) { html:root .abar a { font-size: 12px; gap: 7px; } }
 @media (min-width: 700px) { html:root .abar a { font-size: 13px; } }
 @media (min-width: 1100px) {
-  html:root .abar ul { height: 100%; padding: 0; justify-content: start; }
-  html:root .abar li { justify-content: flex-start; }
+  html:root .abar { justify-content: center; }
+  html:root .abar ul { flex: 1; height: 100%; padding: 0; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:root .abar li, html:root .abar li.is-prev { transform: none; transition: opacity 0.4s linear; }
