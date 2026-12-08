@@ -108,20 +108,25 @@ export default function Header() {
                   <li><Icon name="star" size={14} /> {t.trust[1]}</li>
                 </ul>
                 <div className="mn-grid">
-                  {products.map((it, i) => (
-                    <Link key={it.href} href={it.href} onClick={close} tabIndex={tab} className="mn-card" style={{ '--i': i }}>
+                  {products.map((it, i) => {
+                    // Bundles is the offer card: burgundy, with its saving ("Save up to 33%") on a gold strip.
+                    const offer = it.href === '/bundles/';
+                    return (
+                    <Link key={it.href} href={it.href} onClick={close} tabIndex={tab} className={offer ? 'mn-card mn-offer' : 'mn-card'} style={{ '--i': i }}>
                       <span className="mn-img"><img src={it.img} alt="" loading="lazy" />{it.badge && <span className="mn-badge">{it.badge}</span>}</span>
                       <span className="mn-txt">
                         <strong>{it.label}</strong>
-                        {it.blurb?.includes('•') ? (
+                        {offer ? null : it.blurb?.includes('•') ? (
                           // Benefit words: each word keeps its dot, so lines never start with "•"
                           <em className="mn-benefits">
                             {it.blurb.split(' • ').map((w, j, a) => [j > 0 && ' ', <span key={w}>{w.charAt(0) + w.slice(1).toLocaleLowerCase()}{j < a.length - 1 ? '\u00a0•' : ''}</span>])}
                           </em>
                         ) : <em>{it.blurb}</em>}
                       </span>
+                      {offer && <span className="mn-save"><Icon name="tag" size={13} />{it.text}</span>}
                     </Link>
-                  ))}
+                    );
+                  })}
                 </div>
                 <Link href="/shop/" onClick={close} tabIndex={tab} className="btn gold block mn-cta">{t.viewAll} <Arrow /></Link>
               </section>
