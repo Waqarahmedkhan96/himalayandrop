@@ -205,7 +205,8 @@ export default function Header() {
                               <span className="nav-txt">
                                 <strong>{it.label}</strong>
                                 {/* Products show their benefit tags (like the phone menu); other items show their short description */}
-                                {!offer && <span>{it.blurb
+                                {/* Science and Discover (items without an image) show their titles only */}
+                                {!offer && it.img && <span>{it.blurb
                                   ? (it.blurb.includes('•') ? it.blurb.split(' • ').map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase()).join(' • ') : it.blurb)
                                   : it.text}</span>}
                               </span>
