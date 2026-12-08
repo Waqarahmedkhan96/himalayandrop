@@ -195,20 +195,25 @@ export default function Header() {
                   <div className="nav-panel">
                     <div className="nav-panel-card">
                       <ul className={`nav-links ${g.items.some((it) => it.img) ? 'with-img' : ''}`}>
-                        {g.items.map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => (
+                        {g.items.map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => {
+                          // Bundles is the offer card, as in the phone menu: burgundy, its saving on a gold strip.
+                          const offer = it.href === '/bundles/' && it.img;
+                          return (
                           <li key={it.href + it.label}>
-                            <Link href={it.href} className={it.img ? 'has-img' : undefined}>
+                            <Link href={it.href} className={offer ? 'has-img nav-offer' : it.img ? 'has-img' : undefined}>
                               {it.img && <span className={`nav-thumb ${it.href === '/shop/' ? 'all' : ''}`}><img src={it.href === '/shop/' ? '/images/collection-lineup.webp' : it.img} alt="" loading="lazy" /></span>}
                               <span className="nav-txt">
                                 <strong>{it.label}</strong>
                                 {/* Products show their benefit tags (like the phone menu); other items show their short description */}
-                                <span>{it.blurb
+                                {!offer && <span>{it.blurb
                                   ? (it.blurb.includes('•') ? it.blurb.split(' • ').map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase()).join(' • ') : it.blurb)
-                                  : it.text}</span>
+                                  : it.text}</span>}
                               </span>
+                              {offer && <span className="nav-save"><Icon name="tag" size={14} />{it.text}</span>}
                             </Link>
                           </li>
-                        ))}
+                          );
+                        })}
                       </ul>
                       {g.feature && (
                         <Link href={g.feature.href} className="nav-feature">
