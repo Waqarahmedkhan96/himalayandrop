@@ -1,0 +1,18 @@
+{%- doc -%}
+  A Shopify product in the shape the site's lib/shopify.js reads from the Storefront API.
+  @param {product} p
+{%- enddoc -%}
+{%- liquid
+  assign v = p.selected_or_first_available_variant
+  assign img = p.featured_image
+-%}
+{"id":"gid://shopify/Product/{{ p.id }}","handle":{{ p.handle | json }},"title":{{ p.title | json }},"description":{{ p.description | strip_html | strip | json }},"availableForSale":{{ p.available | json }},"featuredImage":{% if img %}{"url":{{ img | image_url: width: 2000 | prepend: 'https:' | json }},"altText":{{ img.alt | json }},"width":{{ img.width | json }},"height":{{ img.height | json }}}{% else %}null{% endif %},"priceRange":{"minVariantPrice":{"amount":{{ p.price_min | divided_by: 100.0 | json }},"currencyCode":{{ cart.currency.iso_code | json }}}},"variants":{"nodes":[{"id":"gid://shopify/ProductVariant/{{ v.id }}"}]},"requiresSellingPlan":{{ p.requires_selling_plan | json }},"sellingPlanGroups":{"nodes":[
+{%- for g in p.selling_plan_groups -%}
+{"name":{{ g.name | json }},"sellingPlans":{"nodes":[
+{%- for sp in g.selling_plans -%}
+{"id":"gid://shopify/SellingPlan/{{ sp.id }}","name":{{ sp.name | json }},"options":[{%- for o in sp.options -%}{"name":{{ o.name | json }},"value":{{ o.value | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],"priceAdjustments":[{%- for a in sp.price_adjustments -%}{"adjustmentValue":{% if a.value_type == 'percentage' %}{"adjustmentPercentage":{{ a.value | json }}}{% else %}{}{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]},"subtitle":{% if p.metafields.custom.subtitle != blank %}{"value":{{ p.metafields.custom.subtitle.value | json }}}{% else %}null{% endif %}}

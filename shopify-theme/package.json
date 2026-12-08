@@ -1,0 +1,11 @@
+{
+  "name": "himalayan-drop-shopify-theme",
+  "private": true,
+  "description": "Builds the Shopify theme from the Himalayan Drop site code (see README.md).",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
