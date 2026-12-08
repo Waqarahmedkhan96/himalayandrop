@@ -99,3 +99,14 @@
 @media (prefers-reduced-motion: reduce) {
   html:root .mobile-nav .mn-save::after { animation: none; display: none; }
 }
+
+/* Bundles in the desktop Shop menu: the same burgundy offer card with the gold strip as in the phone menu */
+html .nav .nav-panel .nav-links a.has-img.nav-offer { flex-wrap: wrap; row-gap: 6px; overflow: hidden; padding-bottom: 0; background: var(--burgundy); box-shadow: inset 0 0 0 1px rgba(204, 162, 94, 0.55); }
+html .nav .nav-panel .nav-links a.has-img.nav-offer:hover { background: var(--burgundy); box-shadow: inset 0 0 0 1px rgba(204, 162, 94, 0.9), 0 12px 22px -16px rgba(64, 1, 10, 0.6); }
+html .nav-links a.nav-offer .nav-txt { flex: 1; }
+html .nav-links a.nav-offer .nav-txt strong { color: var(--cream); }
+html .nav-links .nav-save { position: relative; overflow: hidden; flex: 0 0 calc(100% + 16px); margin: 0 -10px 0 -6px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; background: var(--gold-grad); color: var(--burgundy-ink); font: 600 12.5px var(--sans); letter-spacing: 0.02em; white-space: nowrap; }
+html .nav-links .nav-save::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); transform: translateX(-120%); animation: cv-sheen 3.2s ease-in-out infinite; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  html .nav-links .nav-save::after { animation: none; display: none; }
+}
