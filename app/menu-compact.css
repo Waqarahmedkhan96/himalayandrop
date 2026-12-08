@@ -110,3 +110,8 @@ html .nav-links .nav-save::after { content: ''; position: absolute; inset: 0; ba
 @media (prefers-reduced-motion: reduce) {
   html .nav-links .nav-save::after { animation: none; display: none; }
 }
+
+/* Science and Discover dropdowns: titles only, in a compact list beside the unchanged image card */
+html .nav .nav-panel .nav-links:not(.with-img) { gap: 0; padding: 2px; align-content: center; }
+html .nav .nav-panel .nav-links:not(.with-img) a { padding: 7px 12px; border-radius: 10px; }
+html .nav .nav-panel .nav-links:not(.with-img) strong { font-size: 16px; line-height: 1.25; }
