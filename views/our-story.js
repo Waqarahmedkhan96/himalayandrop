@@ -12,7 +12,7 @@ const T = {
     hero: { eyebrow: 'Our story', title: 'The Mountain', accent: 'within.', lead: 'A Danish brand with its roots high in the Himalayas.' },
     why: 'Why we began',
     manifesto: 'We started Himalayan Drop because we wanted shilajit we could trust. Not another unmarked tub with a story, but a resin with an origin, a process and a lab report behind it. So we went to the source: high mountain rock near Skardu, hand-collected stones, water, sun and time. Then we packed it the way something this old deserves.',
-    route: { eyebrow: 'Two places, one ritual', h: 'Sourced in the Himalayas.', hg: 'Designed in Denmark.', p: 'The resin comes from the mountains. The care, the design and the standards come from Scandinavia: simple, honest, built to last.' },
+    route: { eyebrow: 'One origin, one ritual', h: 'Sourced in the Himalayas.', hg: 'Crafted for your ritual.', p: 'The resin comes from the mountains. The care and the standards we hold it to are simple, honest and built to last.' },
     s: { eyebrow: 'What we stand for', title: 'Patience, proof', accent: 'and place.' },
     values: [
       { icon: 'clock', title: 'Patience', text: 'Shilajit forms over centuries. We give it the time it needs: up to 60 days in the sun, never rushed with heat.' },
@@ -30,7 +30,7 @@ const T = {
     hero: { eyebrow: 'Vores historie', title: 'The Mountain', accent: 'within.', lead: 'Et dansk brand med rødder højt oppe i bjergene.' },
     why: 'Hvorfor vi begyndte',
     manifesto: 'Vi startede Himalayan Drop, fordi vi ville have shilajit, vi kunne stole på. Ikke endnu en umærket bøtte med en historie, men en resin med en oprindelse, en proces og en laboratorierapport bag sig. Så vi tog til kilden: høje klipper ved Skardu, sten samlet med håndkraft, vand, sol og tid. Og så pakkede vi den, som noget så gammelt fortjener.',
-    route: { eyebrow: 'To steder, ét ritual', h: 'Hentet i bjergene.', hg: 'Designet i Danmark.', p: 'Resinen kommer fra bjergene. Omhuen, designet og standarderne kommer fra Skandinavien: enkelt, ærligt og bygget til at holde.' },
+    route: { eyebrow: 'Én oprindelse, ét ritual', h: 'Hentet i bjergene.', hg: 'Skabt til dit ritual.', p: 'Resinen kommer fra bjergene. Omhuen og standarderne, vi holder den til, er enkle, ærlige og bygget til at holde.' },
     s: { eyebrow: 'Det står vi for', title: 'Tålmodighed, bevis', accent: 'og sted.' },
     values: [
       { icon: 'clock', title: 'Tålmodighed', text: 'Shilajit dannes over århundreder. Vi giver den den tid, den behøver: op til 60 dage i solen, aldrig forceret med varme.' },
@@ -48,7 +48,7 @@ const T = {
     hero: { eyebrow: 'Unsere Geschichte', title: 'The Mountain', accent: 'within.', lead: 'Eine dänische Marke mit Wurzeln hoch im Himalaya.' },
     why: 'Warum wir begonnen haben',
     manifesto: 'Wir haben Himalayan Drop gegründet, weil wir Shilajit wollten, dem wir vertrauen können. Keine weitere namenlose Dose mit einer Geschichte, sondern ein Harz mit Herkunft, Verfahren und Laborbericht. Also sind wir zur Quelle gegangen: hohes Gebirgsgestein nahe Skardu, von Hand gesammelte Steine, Wasser, Sonne und Zeit. Dann haben wir es so verpackt, wie etwas so Altes es verdient.',
-    route: { eyebrow: 'Zwei Orte, ein Ritual', h: 'Gewonnen im Himalaya.', hg: 'Gestaltet in Dänemark.', p: 'Das Harz kommt aus den Bergen. Sorgfalt, Design und Standards kommen aus Skandinavien: schlicht, ehrlich, gemacht für die Dauer.' },
+    route: { eyebrow: 'Ein Ursprung, ein Ritual', h: 'Gewonnen im Himalaya.', hg: 'Gemacht für dein Ritual.', p: 'Das Harz kommt aus den Bergen. Unsere Sorgfalt und unsere Standards sind schlicht, ehrlich und für die Dauer gemacht.' },
     s: { eyebrow: 'Wofür wir stehen', title: 'Geduld, Beweis', accent: 'und Ort.' },
     values: [
       { icon: 'clock', title: 'Geduld', text: 'Shilajit entsteht über Jahrhunderte. Wir geben ihm die Zeit, die es braucht: bis zu 60 Tage in der Sonne, nie mit Hitze beschleunigt.' },
@@ -66,7 +66,7 @@ const T = {
     hero: { eyebrow: 'Notre histoire', title: 'The Mountain', accent: 'within.', lead: 'Une marque danoise aux racines plantées haut dans l’Himalaya.' },
     why: 'Pourquoi nous avons commencé',
     manifesto: 'Nous avons créé Himalayan Drop parce que nous voulions un shilajit digne de confiance. Pas un énième pot anonyme avec une belle histoire, mais une résine avec une origine, un procédé et un rapport de laboratoire. Alors nous sommes allés à la source : la roche de haute montagne près de Skardu, des pierres récoltées à la main, de l’eau, du soleil et du temps. Puis nous l’avons emballée comme le mérite une matière aussi ancienne.',
-    route: { eyebrow: 'Deux lieux, un rituel', h: 'Récolté dans l’Himalaya.', hg: 'Conçu au Danemark.', p: 'La résine vient des montagnes. Le soin, le design et les exigences viennent de Scandinavie : simples, honnêtes, faits pour durer.' },
+    route: { eyebrow: 'Une origine, un rituel', h: 'Récolté dans l’Himalaya.', hg: 'Pensé pour votre rituel.', p: 'La résine vient des montagnes. Notre soin et nos exigences sont simples, honnêtes et faits pour durer.' },
     s: { eyebrow: 'Nos valeurs', title: 'Patience, preuve', accent: 'et lieu.' },
     values: [
       { icon: 'clock', title: 'Patience', text: 'Le shilajit se forme au fil des siècles. Nous lui laissons le temps : jusqu’à 60 jours au soleil, jamais accéléré par la chaleur.' },
@@ -84,7 +84,7 @@ const T = {
     hero: { eyebrow: 'Nuestra historia', title: 'The Mountain', accent: 'within.', lead: 'Una marca danesa con raíces en lo alto del Himalaya.' },
     why: 'Por qué empezamos',
     manifesto: 'Creamos Himalayan Drop porque queríamos un shilajit en el que pudiéramos confiar. No otro bote sin marca con una historia, sino una resina con origen, proceso e informe de laboratorio. Así que fuimos a la fuente: roca de alta montaña cerca de Skardu, piedras recogidas a mano, agua, sol y tiempo. Después lo envasamos como merece algo tan antiguo.',
-    route: { eyebrow: 'Dos lugares, un ritual', h: 'Recolectado en el Himalaya.', hg: 'Diseñado en Dinamarca.', p: 'La resina viene de las montañas. El cuidado, el diseño y los estándares vienen de Escandinavia: sencillos, honestos, hechos para durar.' },
+    route: { eyebrow: 'Un origen, un ritual', h: 'Recolectado en el Himalaya.', hg: 'Pensado para tu ritual.', p: 'La resina viene de las montañas. Nuestro cuidado y nuestros estándares son sencillos, honestos y hechos para durar.' },
     s: { eyebrow: 'Lo que defendemos', title: 'Paciencia, pruebas', accent: 'y lugar.' },
     values: [
       { icon: 'clock', title: 'Paciencia', text: 'El shilajit se forma a lo largo de siglos. Le damos el tiempo que necesita: hasta 60 días al sol, nunca acelerado con calor.' },
@@ -102,7 +102,7 @@ const T = {
     hero: { eyebrow: 'قصتنا', title: 'The Mountain', accent: 'within.', lead: 'علامة دنماركية جذورها في أعالي الهيمالايا.' },
     why: 'لماذا بدأنا',
     manifesto: 'أسسنا Himalayan Drop لأننا أردنا شيلاجيت يمكننا الوثوق به. ليس عبوة أخرى بلا هوية تحمل قصة، بل راتنجاً له مصدر وطريقة إنتاج وتقرير مخبري. فذهبنا إلى المصدر: صخور الجبال العالية قرب سكردو، أحجار تُجمع باليد، ماء وشمس ووقت. ثم عبأناه بالطريقة التي يستحقها شيء بهذا القِدم.',
-    route: { eyebrow: 'مكانان وطقس واحد', h: 'يُجمع في الهيمالايا.', hg: 'يُصمم في الدنمارك.', p: 'الراتنج يأتي من الجبال. أما العناية والتصميم والمعايير فمن إسكندنافيا: بساطة وصدق وجودة تدوم.' },
+    route: { eyebrow: 'أصل واحد وطقس واحد', h: 'يُجمع في الهيمالايا.', hg: 'مصنوع لطقسك.', p: 'الراتنج يأتي من الجبال. أما عنايتنا ومعاييرنا فبساطة وصدق وجودة تدوم.' },
     s: { eyebrow: 'ما نؤمن به', title: 'الصبر والإثبات', accent: 'والمكان.' },
     values: [
       { icon: 'clock', title: 'الصبر', text: 'يتكوّن الشيلاجيت عبر قرون. نمنحه الوقت الذي يحتاجه: حتى 60 يوماً تحت الشمس، دون استعجال بالحرارة.' },

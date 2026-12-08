@@ -28,12 +28,12 @@ export function Manifesto({ text }) {
 }
 
 const MAP = {
-  en: { route: 'A route from the Himalayas to Denmark', sourced: 'SOURCED ABOVE 5,000 M', dk: 'Denmark', packed: 'DESIGNED & PACKED' },
-  da: { route: 'En rute fra bjergene til Danmark', sourced: 'HENTET OVER 5.000 M', dk: 'Danmark', packed: 'DESIGNET OG PAKKET' },
-  de: { route: 'Eine Route vom Himalaya nach Dänemark', sourced: 'GEWONNEN ÜBER 5.000 M', dk: 'Dänemark', packed: 'GESTALTET & ABGEFÜLLT' },
-  fr: { route: 'Une route de l’Himalaya au Danemark', sourced: 'RÉCOLTÉ AU-DESSUS DE 5 000 M', dk: 'Danemark', packed: 'CONÇU ET CONDITIONNÉ' },
-  es: { route: 'Una ruta del Himalaya a Dinamarca', sourced: 'RECOLECTADO A MÁS DE 5.000 M', dk: 'Dinamarca', packed: 'DISEÑADO Y ENVASADO' },
-  ar: { route: 'رحلة من الهيمالايا إلى الدنمارك', sourced: 'يُجمع فوق 5000 متر', dk: 'الدنمارك', packed: 'التصميم والتعبئة' },
+  en: { route: 'A route from the Himalayas to Denmark', sourced: 'SOURCED ABOVE 5,000 M', dk: 'Denmark', packed: 'HOME OF THE BRAND' },
+  da: { route: 'En rute fra bjergene til Danmark', sourced: 'HENTET OVER 5.000 M', dk: 'Danmark', packed: 'BRANDETS HJEM' },
+  de: { route: 'Eine Route vom Himalaya nach Dänemark', sourced: 'GEWONNEN ÜBER 5.000 M', dk: 'Dänemark', packed: 'HEIMAT DER MARKE' },
+  fr: { route: 'Une route de l’Himalaya au Danemark', sourced: 'RÉCOLTÉ AU-DESSUS DE 5 000 M', dk: 'Danemark', packed: 'BERCEAU DE LA MARQUE' },
+  es: { route: 'Una ruta del Himalaya a Dinamarca', sourced: 'RECOLECTADO A MÁS DE 5.000 M', dk: 'Dinamarca', packed: 'HOGAR DE LA MARCA' },
+  ar: { route: 'رحلة من الهيمالايا إلى الدنمارك', sourced: 'يُجمع فوق 5000 متر', dk: 'الدنمارك', packed: 'موطن العلامة' },
 };
 
 export function Route() {

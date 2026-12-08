@@ -15,7 +15,7 @@ const T = {
       { t: 'Lab reports', d: 'Ask for the certificate of analysis for your batch number.' },
       { t: 'Returns & guarantee', d: 'Our 60-day money-back guarantee, explained step by step.' },
     ],
-    dk: 'Designed in Denmark', dkText: 'Himalayan Drop is a Danish brand. We answer in English and Danish.',
+    dk: 'Personal replies', dkText: 'Himalayan Drop is a Danish brand. We answer in English and Danish.',
   },
   da: {
     eyebrow: 'Kontakt', title: 'Vi er her', accent: 'for at hjælpe.', lead: 'Spørgsmål om en ordre, et produkt eller en laboratorierapport. Send os en besked, så svarer vi på e-mail.',
@@ -25,7 +25,7 @@ const T = {
       { t: 'Laboratorierapporter', d: 'Bed om analysecertifikatet for dit batchnummer.' },
       { t: 'Returnering og garanti', d: 'Vores 60 dages penge-tilbage-garanti, forklaret trin for trin.' },
     ],
-    dk: 'Designet i Danmark', dkText: 'Himalayan Drop er et dansk brand. Vi svarer på dansk og engelsk.',
+    dk: 'Personlige svar', dkText: 'Himalayan Drop er et dansk brand. Vi svarer på dansk og engelsk.',
   },
   de: {
     eyebrow: 'Kontakt', title: 'Wir sind', accent: 'für dich da.', lead: 'Fragen zu einer Bestellung, einem Produkt oder einem Laborbericht? Schreib uns, wir antworten per E-Mail.',
@@ -35,7 +35,7 @@ const T = {
       { t: 'Laborberichte', d: 'Fordere das Analysezertifikat zu deiner Chargennummer an.' },
       { t: 'Rückgabe & Garantie', d: 'Unsere 60 Tage Geld-zurück-Garantie, Schritt für Schritt erklärt.' },
     ],
-    dk: 'Gestaltet in Dänemark', dkText: 'Himalayan Drop ist eine dänische Marke. Wir antworten auf Deutsch, Englisch und Dänisch.',
+    dk: 'Persönliche Antworten', dkText: 'Himalayan Drop ist eine dänische Marke. Wir antworten auf Deutsch, Englisch und Dänisch.',
   },
   fr: {
     eyebrow: 'Contact', title: 'Nous sommes là', accent: 'pour vous.', lead: 'Une question sur une commande, un produit ou un rapport de laboratoire ? Écrivez-nous, nous répondrons par e-mail.',
@@ -45,7 +45,7 @@ const T = {
       { t: 'Rapports de laboratoire', d: 'Demandez le certificat d’analyse de votre numéro de lot.' },
       { t: 'Retours et garantie', d: 'Notre garantie satisfait ou remboursé de 60 jours, expliquée étape par étape.' },
     ],
-    dk: 'Conçu au Danemark', dkText: 'Himalayan Drop est une marque danoise. Nous répondons en français, en anglais et en danois.',
+    dk: 'Des réponses personnelles', dkText: 'Himalayan Drop est une marque danoise. Nous répondons en français, en anglais et en danois.',
   },
   es: {
     eyebrow: 'Contacto', title: 'Estamos aquí', accent: 'para ayudarte.', lead: '¿Preguntas sobre un pedido, un producto o un informe de laboratorio? Escríbenos y te responderemos por correo.',
@@ -55,7 +55,7 @@ const T = {
       { t: 'Informes de laboratorio', d: 'Pide el certificado de análisis de tu número de lote.' },
       { t: 'Devoluciones y garantía', d: 'Nuestra garantía de devolución de 60 días, explicada paso a paso.' },
     ],
-    dk: 'Diseñado en Dinamarca', dkText: 'Himalayan Drop es una marca danesa. Respondemos en español, inglés y danés.',
+    dk: 'Respuestas personales', dkText: 'Himalayan Drop es una marca danesa. Respondemos en español, inglés y danés.',
   },
   ar: {
     eyebrow: 'اتصل بنا', title: 'نحن هنا', accent: 'لمساعدتك.', lead: 'لديك سؤال عن طلب أو منتج أو تقرير مخبري؟ راسلنا وسنرد عليك عبر البريد الإلكتروني.',
@@ -65,7 +65,7 @@ const T = {
       { t: 'التقارير المخبرية', d: 'اطلب شهادة التحليل لرقم دفعتك.' },
       { t: 'الإرجاع والضمان', d: 'ضمان استرداد المال لمدة 60 يوماً، مشروح خطوة بخطوة.' },
     ],
-    dk: 'مصمم في الدنمارك', dkText: 'Himalayan Drop علامة دنماركية. نرد بالعربية والإنجليزية.',
+    dk: 'ردود شخصية', dkText: 'Himalayan Drop علامة دنماركية. نرد بالعربية والإنجليزية.',
   },
 };
 
