@@ -115,3 +115,13 @@ html .nav-links .nav-save::after { content: ''; position: absolute; inset: 0; ba
 html .nav .nav-panel .nav-links:not(.with-img) { gap: 0; padding: 2px; align-content: center; }
 html .nav .nav-panel .nav-links:not(.with-img) a { padding: 7px 12px; border-radius: 10px; }
 html .nav .nav-panel .nav-links:not(.with-img) strong { font-size: 16px; line-height: 1.25; }
+
+/* Science and Discover dropdowns: the title column only as wide as its longest title, small titles, burgundy underline on hover */
+html .nav-panel-card:not(:has(.with-img)) { grid-template-columns: max-content 220px; gap: 6px; }
+html .nav .nav-panel .nav-links:not(.with-img) a { padding: 5px 14px 5px 10px; background: none; }
+html .nav .nav-panel .nav-links:not(.with-img) a:hover { background: none; }
+html .nav .nav-panel .nav-links:not(.with-img) strong { display: inline-block; align-self: flex-start; font-size: 15px; line-height: 1.3; padding-bottom: 2px; background: linear-gradient(var(--burgundy), var(--burgundy)) 0 100% / 0 1.5px no-repeat; transition: background-size 0.35s var(--ease), color 0.3s; }
+html .nav .nav-panel .nav-links:not(.with-img) a:hover strong, html .nav .nav-panel .nav-links:not(.with-img) a:focus-visible strong { background-size: 100% 1.5px; color: var(--burgundy); }
+
+/* Shop dropdown: a burgundy border around the whole product on hover */
+html .nav .nav-panel .nav-links.with-img a.has-img:not(.nav-offer):hover, html .nav .nav-panel .nav-links.with-img a.has-img:not(.nav-offer):focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px var(--burgundy); }
