@@ -21,6 +21,7 @@ import PurchaseBox from './PurchaseBox';
 import OfferBox from './OfferBox';
 import { OFFERS } from '@/lib/subscription';
 import { POINTS } from '@/lib/points';
+import { applyLabel } from '@/lib/labels';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
@@ -140,7 +141,7 @@ export default function ProductView({ product }) {
     { q: t.lab, a: t.labText },
   ].filter(Boolean);
 
-  const f = product.formula;
+  const f = applyLabel(product, lang).formula;
 
   // On the alcove layout the edition sits on its own line in gold italics,
   // e.g. "Shilajit Resin" / "Himalayan Gold Edition" (the edition is the first part of the subtitle).

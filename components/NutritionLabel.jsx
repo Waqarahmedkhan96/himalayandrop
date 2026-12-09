@@ -56,12 +56,13 @@ export default function NutritionLabel({ product, kind }) {
                 <span className="fl-brand">Himalayan Drop<sup>®</sup></span>
                 <h3>{isFormula ? f.title : t.resinH}</h3>
                 <p>{isFormula ? f.serving : product.subtitle}</p>
+                {isFormula && f.container && <p>{f.container}</p>}
               </div>
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">{isFormula ? t.perServing : t.resinServing}</th>
-                    <th scope="col">{t.amount}</th>
+                    <th scope="col">{isFormula ? f.colA || t.perServing : t.resinServing}</th>
+                    <th scope="col">{(isFormula && f.colB) || t.amount}</th>
                     {isFormula && <th scope="col">{t.nrv}</th>}
                   </tr>
                 </thead>
@@ -86,6 +87,7 @@ export default function NutritionLabel({ product, kind }) {
                       ))}
                 </tbody>
               </table>
+              {isFormula && f.ingredients && <p className="fl-ing"><strong>{f.ingLabel}</strong> {f.ingredients}</p>}
               <p className="fl-note">{isFormula ? t.nrvNote : `*${f?.note || ''}`}</p>
               {isFormula && f.note && <p className="fl-note">{f.note}</p>}
             </div>
