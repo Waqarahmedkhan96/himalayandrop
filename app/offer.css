@@ -70,3 +70,7 @@ html .pdp--alcove { padding-top: 104px; }
 }
 
 .sk-strip { display: none; }
+.pdp-crumb-m { display: none; }
+.pdp-info:has(.ob) > .price { display: none; }
+.ob-qtys { margin-bottom: 4px; }
+.ob-once .ob-price strong { font-size: 22px; }
