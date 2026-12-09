@@ -1,0 +1,48 @@
+/* Ingredient table (IM8 style): ingredient | Himalayan Drop | typical market.
+   Our column sits on a warm tint with burgundy ticks; the market column is
+   plain with taupe ticks, or a dash when the ingredient is rarely included. */
+.vm-panel { max-width: 1040px; margin: 0 auto; }
+.vm-panel[hidden] { display: none; }
+.vm-card { background: #fffdf9; border-radius: 22px; box-shadow: 0 0 0 1px rgba(122, 90, 28, 0.14), 0 24px 50px -36px rgba(64, 6, 15, 0.35); overflow: hidden; }
+.vm-row { display: grid; grid-template-columns: 0.82fr 1.2fr 1.1fr; align-items: stretch; }
+.vm-row + .vm-row { border-top: 1px solid rgba(122, 90, 28, 0.1); }
+.vm-hide { display: none; }
+.vm-k { display: flex; align-items: center; padding: 14px 8px 14px 14px; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--ink, #2a1a17); }
+.vm-us, .vm-th { display: flex; align-items: flex-start; gap: 8px; padding: 14px 10px; min-width: 0; }
+.vm-us { background: #f8efe7; }
+.vm-v { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vm-v b { font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--maroon, #5d1020); overflow-wrap: anywhere; }
+.vm-th .vm-v b { font-weight: 500; color: #6f6560; }
+.vm-v small { font-size: 11px; line-height: 1.35; color: var(--muted, #7d726c); }
+.vm-more { display: inline-block; background: none; border: 0; padding: 0; border-radius: 0; margin-inline-start: 6px; font: 700 9px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; font-style: normal; color: #a07a2c; vertical-align: 2px; }
+.vm-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #8a1628; color: #fff; margin-top: -1px; box-shadow: 0 2px 6px -2px rgba(138, 22, 40, 0.6); }
+.vm-th .vm-dot { background: #9c938a; box-shadow: none; }
+.vm-th .vm-dot--off { background: none; color: #b9afa5; box-shadow: inset 0 0 0 1.5px #d6ccc1; }
+
+.vm-head { align-items: end; }
+.vm-head .vm-k { align-items: flex-end; padding-bottom: 16px; }
+.vm-head .vm-k span { font: 700 9.5px/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted, #7d726c); }
+.vm-head .vm-us, .vm-head .vm-th { flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 4px; padding: 18px 8px 16px; }
+.vm-head strong { font: 700 10px/1.35 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--maroon, #5d1020); }
+.vm-head .vm-th strong { color: #8a7b74; }
+.vm-head small { font-size: 10.5px; color: var(--muted, #7d726c); }
+.vm-product { width: 84px; height: 72px; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(40, 4, 10, 0.25)); }
+.vm-head .cmp-jar { position: static; transform: none; width: 46px; height: 46px; margin: 14px 0 12px; opacity: 0.9; }
+
+.vm-all { display: flex; align-items: center; gap: 8px; margin: 22px auto 0; padding: 11px 22px; border-radius: 999px; background: #fffdf9; border: 1px solid rgba(122, 90, 28, 0.3); font: 600 13px/1 var(--sans); color: var(--maroon, #5d1020); cursor: pointer; transition: border-color .2s, background .2s; }
+.vm-all:hover { border-color: #8a1628; background: #fbf4ee; }
+
+@media (min-width: 768px) {
+  .vm-row { grid-template-columns: 1fr 1.35fr 1.25fr; }
+  .vm-k { padding: 20px 24px; font-size: 15px; }
+  .vm-us, .vm-th { gap: 12px; padding: 20px 22px; align-items: center; }
+  .vm-v b { font-size: 15px; }
+  .vm-v small { font-size: 12.5px; }
+  .vm-more { font-size: 10px; }
+  .vm-dot { width: 24px; height: 24px; }
+  .vm-head .vm-k span { font-size: 11px; }
+  .vm-head strong { font-size: 11.5px; }
+  .vm-head small { font-size: 12px; }
+  .vm-product { width: 120px; height: 96px; }
+  .vm-head .cmp-jar { width: 62px; height: 62px; margin: 18px 0 16px; }
+}

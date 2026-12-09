@@ -6,6 +6,7 @@ import { getKinds, getComparison, getBenefits } from '@/lib/benefits';
 import { useLang } from './LangProvider';
 import { useHandle } from './OriginContext';
 import { isHimalayan, localizeOrigin } from '@/lib/origin';
+import { getTable, TABLE_TEXT } from '@/lib/compare-table';
 
 const T = {
   en: { styleNew: 'New', styleOld: 'Classic', styleLabel: 'Comparison style', vs: 'VS', elsewhere: 'Elsewhere', ours: 'Our standard', eyebrow: 'Choose with confidence', h: 'Himalayan Drop', hg: 'vs. the market.', p: 'What goes into every jar, compared with what you often find elsewhere.', choose: 'Compare a product', market: ['Typical market', 'products'], note: 'The market column describes common practices, not any specific brand.', aria: (x) => `${x} compared with typical market products` },
@@ -107,6 +108,70 @@ function Table({ kind, active, rows, title, t }) {
   );
 }
 
+
+// IM8-style ingredient table: ingredient, our amount, the typical market amount.
+const SHOWN = 7;
+const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+function Tick({ off }) {
+  return (
+    <span className={off ? 'vm-dot vm-dot--off' : 'vm-dot'} aria-hidden="true">
+      {off ? (
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M7 12h10" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      )}
+    </span>
+  );
+}
+function IngTable({ kind, active, data, title, t, tt }) {
+  const [open, setOpen] = useState(false);
+  const rows = data.rows;
+  const extra = rows.length - SHOWN;
+  return (
+    <div className="vm-panel" data-tab-panel={kind.key} hidden={!active}>
+      <div className="vm-card" role="table" aria-label={t.aria(title)}>
+        <div className="vm-row vm-head" role="row">
+          <div className="vm-k" role="columnheader"><span>{tt.col}</span></div>
+          <div className="vm-us" role="columnheader">
+            <img loading="lazy" decoding="async" src={kind.image} alt="" className="vm-product" />
+            <strong>Himalayan Drop {title}</strong>
+            <small>{data.unit}</small>
+          </div>
+          <div className="vm-th" role="columnheader">
+            <MarketJar />
+            <strong>{data.market}</strong>
+            <small>{t.elsewhere}</small>
+          </div>
+        </div>
+        {rows.map(([name, ours, oursNote, market, marketNote, mark, more], i) => (
+          <div className={'vm-row' + (i >= SHOWN && !open ? ' vm-hide' : '')} role="row" key={name}>
+            <div className="vm-k" role="rowheader">{name}</div>
+            <div className="vm-us" role="cell">
+              <Tick />
+              <span className="vm-v">
+                <b>{cap(ours)}{more && <span className="vm-more">{tt.more}</span>}</b>
+                {oursNote && <small>{oursNote}</small>}
+              </span>
+            </div>
+            <div className="vm-th" role="cell">
+              <Tick off={mark !== 'yes'} />
+              <span className="vm-v">
+                <b>{market}</b>
+                {marketNote && <small>{marketNote}</small>}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+      {extra > 0 && (
+        <button type="button" className="vm-all" onClick={() => setOpen(!open)} aria-expanded={open}>
+          {open ? tt.less : tt.all(rows.length)} <span aria-hidden="true">{open ? '\u2191' : '\u2192'}</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Comparison({ initial = 'resin', id = 'compare' }) {
   const root = useRef(null);
   const lang = useLang();
@@ -115,14 +180,16 @@ export default function Comparison({ initial = 'resin', id = 'compare' }) {
   const himalayan = isHimalayan(useHandle());
   const comparison = himalayan ? localizeOrigin(getComparison(lang), lang) : getComparison(lang);
   const benefits = getBenefits(lang);
+  const table = himalayan ? localizeOrigin(getTable(lang), lang) : getTable(lang);
+  const tt = TABLE_TEXT[lang] || TABLE_TEXT.en;
   const [active, setActive] = useState(initial);
 
   const animateIn = (key) => {
     if (prefersReducedMotion()) return;
     const panel = root.current.querySelector(`[data-tab-panel="${key}"]`);
     gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .fromTo(panel.querySelector('.hh-product, .cmp-product'), { y: 30, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 1 })
-      .fromTo(panel.querySelectorAll('.hh-row, .cmp-row:not(.cmp-head)'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.8 }, 0.1);
+      .fromTo(panel.querySelector('.vm-product'), { y: 30, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 1 })
+      .fromTo(panel.querySelectorAll('.vm-row:not(.vm-head):not(.vm-hide)'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.8 }, 0.1);
   };
 
   useGSAP(
@@ -154,9 +221,9 @@ export default function Comparison({ initial = 'resin', id = 'compare' }) {
         </div>
         <KindTabs active={active} onChange={change} label={t.choose} />
         {kinds.map((k) => (
-          <Table key={k.key} kind={k} active={active === k.key} rows={comparison[k.key]} title={benefits[k.key].title} t={t} />
+          <IngTable key={k.key} kind={k} active={active === k.key} data={table[k.key]} title={benefits[k.key].title} t={t} tt={tt} />
         ))}
-        <p className="cmp-note">{t.note}</p>
+        <p className="cmp-note">{tt.note}</p>
       </div>
     </section>
   );
