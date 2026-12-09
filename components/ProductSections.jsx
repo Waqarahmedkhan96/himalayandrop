@@ -2,7 +2,7 @@
 // Product page sections, shown under the buy box on every product:
 // proof strip, lab spotlight, label, ingredients, reviews, myths,
 // guarantee, FAQ and a sticky buy bar. Text: lib/pdp.js. Lab data: lib/labdata.js.
-import { withDays } from '@/lib/subscription';
+import { withDays, guaranteeDays } from '@/lib/subscription';
 import { useEffect, useRef, useState } from 'react';
 import Link from './LLink';
 import Accordion from './Accordion';
@@ -245,49 +245,56 @@ export function MythFacts({ kind }) {
 }
 
 // ───────── 7. Guarantee banner ─────────
-export function Guarantee({ product, kind }) {
+const GU = {
+  en: { eyebrow: 'The Himalayan Drop promise', h: 'Your ritual,', hg: 'promise.', our: 'our', sub: (d) => `${d}-day money-back guarantee`, lead: 'Discover your daily ritual with confidence.', days: 'Days', terms: 'View guarantee terms' },
+  da: { eyebrow: 'Himalayan Drops løfte', h: 'Dit ritual,', hg: 'løfte.', our: 'vores', sub: (d) => `${d} dages penge-tilbage-garanti`, lead: 'Find dit daglige ritual med ro i maven.', days: 'Dage', terms: 'Se garantivilkår' },
+};
+
+// The guarantee: a large gold day count under a line-drawn mountain on the
+// left, the promise on the right. The number follows the product (30 or 60 days).
+export function Guarantee({ product }) {
   const lang = useLang();
   const g = usePdp(lang).guarantee;
   const t = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, withDays(v, product?.handle)]));
+  const c = GU[lang] || GU.en;
+  const days = guaranteeDays(product?.handle);
   const root = useRef(null);
-  const toBuy = (e) => {
-    const box = document.querySelector('.pdp-info');
-    if (!box) return;
-    e.preventDefault();
-    window.__lenis ? window.__lenis.scrollTo(box, { offset: -90 }) : box.scrollIntoView({ behavior: 'smooth' });
-  };
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
       gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 75%', once: true } })
-        .from('.gu-card', { clipPath: 'inset(10% 6% 10% 6% round 48px)', duration: 1.4, ease: 'expo.out' })
-        .from('.gu-copy > *', { y: 26, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out' }, 0.2)
-        .from('.gu-seal', { scale: 0.3, rotate: -140, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.3);
-      gsap.to('.gu-seal-ring', { rotation: 360, svgOrigin: '100 100', duration: 36, repeat: -1, ease: 'none' });
-      gsap.fromTo('.gu-bg', { yPercent: -6, scale: 1.12 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
+        .from('.gu2', { clipPath: 'inset(8% 4% 8% 4% round 40px)', duration: 1.4, ease: 'expo.out' })
+        .from('.gu2-ridge path', { strokeDashoffset: 900, duration: 2.2, ease: 'power2.out' }, 0.1)
+        .from('.gu2-num', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.3)
+        .from('.gu2-copy > *', { y: 24, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out' }, 0.35);
     },
     { scope: root }
   );
-  const ring = `${t.h} ${t.hg} · ${t.h} ${t.hg} · `;
   return (
     <section className="gu-section" ref={root}>
-      <div className="gu-card">
-        <img className="gu-bg" src={`${mediaDir(product.handle, kind)}/banner.webp`} alt="" loading="lazy" />
-        <div className="gu-copy">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h2>{t.h} <em className="gold-text">{t.hg}</em></h2>
-          <p>{t.p}</p>
-          <a href="#top" className="btn gold" onClick={toBuy}>{t.cta} <Arrow /></a>
-          <ul className="gu-points">{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="gu2">
+        <span className="gu2-light" aria-hidden="true" />
+        <div className="gu2-art" aria-hidden="true">
+          <svg className="gu2-ridge" viewBox="0 0 400 400">
+            <defs>
+              <linearGradient id="gu2-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6dc9c" /><stop offset=".5" stopColor="#d6a556" /><stop offset="1" stopColor="#a8742e" /></linearGradient>
+            </defs>
+            <path d="M200 12 A188 188 0 1 0 388 200" fill="none" stroke="url(#gu2-g)" strokeWidth="1.4" strokeDasharray="900" opacity=".8" />
+            <path d="M40 168 L110 120 L150 96 L196 54 L238 92 L262 82 L300 108 L346 134" fill="none" stroke="url(#gu2-g)" strokeWidth="2" strokeLinejoin="round" strokeDasharray="900" />
+            <path d="M196 54 L182 92 L170 118 M196 54 L214 96 L222 122 M262 82 L254 106" fill="none" stroke="url(#gu2-g)" strokeWidth="1" opacity=".55" strokeDasharray="900" />
+          </svg>
+          <span className="gu2-num">{days}</span>
+          <span className="gu2-days">{c.days}</span>
         </div>
-        <svg className="gu-seal" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="gu-circle" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0" /></defs>
-          <circle cx="100" cy="100" r="96" fill="rgba(42,1,7,.55)" stroke="#cca25e" strokeWidth="1.2" />
-          <circle cx="100" cy="100" r="58" fill="none" stroke="#cca25e" strokeWidth="1" strokeDasharray="2 4" />
-          <g className="gu-seal-ring"><text className="gu-seal-text"><textPath href="#gu-circle">{ring}</textPath></text></g>
-          <text x="100" y="104" textAnchor="middle" className="gu-seal-num">60</text>
-          <path d="M84 122 l10 9 l22 -22" fill="none" stroke="#e2c487" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <div className="gu2-copy">
+          <p className="gu2-eyebrow">{c.eyebrow}</p>
+          <h2>{c.h} <span>{c.our} <em>{c.hg}</em></span></h2>
+          <p className="gu2-sub">{c.sub(days)}</p>
+          <p className="gu2-lead">{c.lead}</p>
+          <p className="gu2-p">{t.p}</p>
+          <Link href="/policies/refund-policy/" className="gu2-btn">{c.terms} <span aria-hidden="true">→</span></Link>
+          <ul className="gu2-points">{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
+        </div>
       </div>
     </section>
   );
