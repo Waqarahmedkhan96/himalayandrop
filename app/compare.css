@@ -94,3 +94,9 @@ html .hh-ic.hh-photo img { width: 78%; height: 78%; object-fit: contain; filter:
   html .hh-ic.hh-photo { width: 58px; height: 58px; }
 }
 .real-icon.real-photo { object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40, 10, 5, 0.18)); }
+
+/* Temporary switch: cream or burgundy ingredient circles */
+.ic-switch { display: flex; justify-content: center; gap: 4px; width: max-content; margin: 14px auto 0; padding: 4px; border-radius: 999px; background: #fffdf9; box-shadow: 0 0 0 1px rgba(122, 90, 28, 0.2); }
+.ic-switch button { padding: 7px 16px; border: 0; border-radius: 999px; background: none; font: 600 12.5px/1 var(--sans); color: var(--maroon, #5d1020); cursor: pointer; }
+.ic-switch button.on { background: var(--maroon, #5d1020); color: #f7efe4; }
+html .cmp-section.ic-cream .hh-ic.hh-photo { background: radial-gradient(circle at 50% 40%, #fffdf8, #f1e6d6); box-shadow: inset 0 0 0 1.5px rgba(204, 162, 94, 0.55), 0 6px 14px -8px rgba(64, 6, 15, 0.45); }

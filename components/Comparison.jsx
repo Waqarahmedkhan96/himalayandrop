@@ -121,6 +121,7 @@ export default function Comparison({ initial = 'resin', id = 'compare' }) {
   const comparison = himalayan ? localizeOrigin(getComparison(lang), lang) : getComparison(lang);
   const benefits = getBenefits(lang);
   const [active, setActive] = useState(initial);
+  const [icStyle, setIcStyle] = useState('burgundy'); // temporary switch to compare circle styles
 
   const animateIn = (key) => {
     if (prefersReducedMotion()) return;
@@ -150,7 +151,7 @@ export default function Comparison({ initial = 'resin', id = 'compare' }) {
   };
 
   return (
-    <section id={id} className="section cmp-section" ref={root}>
+    <section id={id} className={'section cmp-section' + (icStyle === 'cream' ? ' ic-cream' : '')} ref={root}>
       <div className="container">
         <div className="section-head">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -158,6 +159,11 @@ export default function Comparison({ initial = 'resin', id = 'compare' }) {
           <p>{t.p}</p>
         </div>
         <KindTabs active={active} onChange={change} label={t.choose} />
+        <div className="ic-switch" role="group" aria-label="Icon style">
+          {[['cream', lang === 'da' ? 'Creme' : 'Cream'], ['burgundy', lang === 'da' ? 'Bordeaux' : 'Burgundy']].map(([k, l]) => (
+            <button key={k} type="button" className={icStyle === k ? 'on' : ''} onClick={() => setIcStyle(k)}>{l}</button>
+          ))}
+        </div>
         {kinds.map((k) => (
           <Table key={k.key} kind={k} active={active === k.key} rows={comparison[k.key]} title={benefits[k.key].title} t={t} />
         ))}
