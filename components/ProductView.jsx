@@ -20,6 +20,7 @@ import Accordion from './Accordion';
 import PurchaseBox from './PurchaseBox';
 import OfferBox from './OfferBox';
 import { OFFERS } from '@/lib/subscription';
+import { POINTS } from '@/lib/points';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
@@ -68,13 +69,6 @@ const GAL = {
   fr: { prev: 'Image précédente', next: 'Image suivante', zoom: 'Agrandir l’image', close: 'Fermer' },
   es: { prev: 'Imagen anterior', next: 'Imagen siguiente', zoom: 'Ampliar imagen', close: 'Cerrar' },
   ar: { prev: 'الصورة السابقة', next: 'الصورة التالية', zoom: 'تكبير الصورة', close: 'إغلاق' },
-};
-// Short check-mark points under the price (instead of the description), per product and language.
-const POINTS = {
-  'shilajit-gold-resin': {
-    en: ['Made for your daily wellness ritual', 'Naturally contains fulvic acid and trace minerals', 'A simple moment of care, every day'],
-    da: ['Skabt til dit daglige wellness-ritual', 'Indeholder naturligt fulvinsyre og sporstoffer', 'Et enkelt øjeblik af omsorg, hver dag'],
-  },
 };
 const GUIDE = { en: 'See the full guide', da: 'Se hele vejledningen', de: 'Zur ganzen Anleitung', fr: 'Voir le guide complet', es: 'Ver la guía completa', ar: 'عرض الدليل الكامل' };
 
