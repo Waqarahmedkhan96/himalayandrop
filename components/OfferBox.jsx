@@ -17,7 +17,7 @@ import { useLang } from './LangProvider';
 
 const T = {
   en: {
-    qty: 'Select Quantity', jars: (n) => (n === 1 ? '1 Jar' : `${n} Jars`), supply: '{s} · {d}-day supply', tierSave: 'Save {pct}%',
+    qty: 'Select Quantity', jars: (n) => (n === 1 ? '1 Jar' : `${n} Jars`), supply: '{s} · {d} servings', tierSave: 'Save {pct}%',
     type: 'Purchase Options',
     sub: 'Subscribe & Save', save: 'Save {pct}%', ships: 'Ships every {d} days', perServing: '{p} / serving', firstOrder: 'first order',
     perks: [
@@ -34,7 +34,7 @@ const T = {
     addShort: 'Add',
   },
   da: {
-    qty: 'Vælg mængde', jars: (n) => (n === 1 ? '1 krukke' : `${n} krukker`), supply: '{s} · rækker {d} dage', tierSave: 'Spar {pct} %',
+    qty: 'Vælg mængde', jars: (n) => (n === 1 ? '1 krukke' : `${n} krukker`), supply: '{s} · {d} portioner', tierSave: 'Spar {pct} %',
     type: 'Købsmuligheder',
     sub: 'Abonnér & Spar', save: 'Spar {pct} %', ships: 'Sendes hver {d}. dag', perServing: '{p} / portion', firstOrder: 'første ordre',
     perks: [
@@ -133,7 +133,7 @@ export default function OfferBox({ product, offer }) {
   const plan = plans.find((p) => p.days === days) || [...plans].sort((a, b) => Math.abs((a.days || 0) - days) - Math.abs((b.days || 0) - days))[0] || null;
 
   const add = () => addItem(product.variantId, qty, mode === 'sub' ? plan?.id || null : null);
-  const supplyOf = (n) => fill(t.supply, { s: grams(offer.size, n), d: offer.days * n });
+  const supplyOf = (n) => fill(t.supply, { s: grams(offer.size, n), d: offer.servings * n });
   const jarLine = `${t.jars(qty)} · ${supplyOf(qty)}`;
 
   return (

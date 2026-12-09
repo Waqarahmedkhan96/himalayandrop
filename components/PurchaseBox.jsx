@@ -16,7 +16,7 @@ import { useT } from './LangProvider';
 
 const T = {
   en: {
-    qty: 'Choose quantity', packs: (n) => (n === 1 ? '1 jar' : `${n} jars`), addShort: 'Add', chooseAria: 'Choose quantity and supply', supply: '{d}-day supply', each: '{p} per jar',
+    qty: 'Choose quantity', packs: (n) => (n === 1 ? '1 jar' : `${n} jars`), addShort: 'Add', chooseAria: 'Choose quantity and supply', supply: '{d} servings', each: '{p} per jar',
     saveTag: (p) => `Save ${p}%`, bestValue: 'Best value',
     type: 'Purchase option', banner: 'Best price: save {pct}% on every order',
     sub: 'Subscribe & Save', every: 'Delivered every', days: (d) => `${d} days`, rec: 'Recommended',
@@ -33,7 +33,7 @@ const T = {
     ],
   },
   da: {
-    qty: 'Vælg antal', packs: (n) => (n === 1 ? '1 krukke' : `${n} krukker`), addShort: 'Tilføj', chooseAria: 'Vælg antal og forsyning', supply: 'Rækker {d} dage', each: '{p} pr. krukke',
+    qty: 'Vælg antal', packs: (n) => (n === 1 ? '1 krukke' : `${n} krukker`), addShort: 'Tilføj', chooseAria: 'Vælg antal og forsyning', supply: '{d} portioner', each: '{p} pr. krukke',
     saveTag: (p) => `Spar ${p} %`, bestValue: 'Bedste pris',
     type: 'Købsmulighed', banner: 'Bedste pris: spar {pct} % på hver ordre',
     sub: 'Abonnér & Spar', every: 'Levering hver', days: (d) => `${d}. dag`, rec: 'Anbefalet',
@@ -50,7 +50,7 @@ const T = {
     ],
   },
   de: {
-    qty: 'Menge wählen', packs: (n) => (n === 1 ? '1 Glas' : `${n} Gläser`), addShort: 'Hinzufügen', chooseAria: 'Menge und Reichweite wählen', supply: 'Reicht {d} Tage', each: '{p} pro Glas',
+    qty: 'Menge wählen', packs: (n) => (n === 1 ? '1 Glas' : `${n} Gläser`), addShort: 'Hinzufügen', chooseAria: 'Menge und Reichweite wählen', supply: '{d} Portionen', each: '{p} pro Glas',
     saveTag: (p) => `${p} % sparen`, bestValue: 'Bester Preis',
     type: 'Kaufoption', banner: 'Bester Preis: {pct} % auf jede Bestellung',
     sub: 'Abo & Sparen', every: 'Lieferung alle', days: (d) => `${d} Tage`, rec: 'Empfohlen',
@@ -67,7 +67,7 @@ const T = {
     ],
   },
   fr: {
-    qty: 'Choisissez la quantité', packs: (n) => (n === 1 ? '1 pot' : `${n} pots`), addShort: 'Ajouter', chooseAria: 'Choisir la quantité et la durée', supply: 'Pour {d} jours', each: '{p} le pot',
+    qty: 'Choisissez la quantité', packs: (n) => (n === 1 ? '1 pot' : `${n} pots`), addShort: 'Ajouter', chooseAria: 'Choisir la quantité et la durée', supply: '{d} portions', each: '{p} le pot',
     saveTag: (p) => `-${p} %`, bestValue: 'Meilleur prix',
     type: 'Option d’achat', banner: 'Meilleur prix : -{pct} % sur chaque commande',
     sub: 'Abonnement', every: 'Livré tous les', days: (d) => `${d} jours`, rec: 'Recommandé',
@@ -84,7 +84,7 @@ const T = {
     ],
   },
   es: {
-    qty: 'Elige la cantidad', packs: (n) => (n === 1 ? '1 tarro' : `${n} tarros`), addShort: 'Añadir', chooseAria: 'Elegir cantidad y duración', supply: 'Para {d} días', each: '{p} por tarro',
+    qty: 'Elige la cantidad', packs: (n) => (n === 1 ? '1 tarro' : `${n} tarros`), addShort: 'Añadir', chooseAria: 'Elegir cantidad y duración', supply: '{d} porciones', each: '{p} por tarro',
     saveTag: (p) => `Ahorra ${p} %`, bestValue: 'Mejor precio',
     type: 'Opción de compra', banner: 'Mejor precio: ahorra {pct} % en cada pedido',
     sub: 'Suscríbete y ahorra', every: 'Entrega cada', days: (d) => `${d} días`, rec: 'Recomendado',
@@ -101,7 +101,7 @@ const T = {
     ],
   },
   ar: {
-    qty: 'اختر الكمية', packs: (n) => (n === 1 ? 'برطمان واحد' : n === 2 ? 'برطمانان' : `${n} برطمانات`), addShort: 'أضف', chooseAria: 'اختر الكمية والمدة', supply: 'تكفي {d} يوماً', each: '{p} للبرطمان',
+    qty: 'اختر الكمية', packs: (n) => (n === 1 ? 'برطمان واحد' : n === 2 ? 'برطمانان' : `${n} برطمانات`), addShort: 'أضف', chooseAria: 'اختر الكمية والمدة', supply: '{d} حصة', each: '{p} للبرطمان',
     saveTag: (p) => `وفّر ${p}%`, bestValue: 'أفضل سعر',
     type: 'خيار الشراء', banner: 'أفضل سعر: وفّر {pct}% على كل طلب',
     sub: 'اشترك ووفّر', every: 'التوصيل كل', days: (d) => `${d} يوماً`, rec: 'موصى به',
