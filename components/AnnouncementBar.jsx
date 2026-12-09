@@ -1,5 +1,5 @@
 'use client';
-// Thin bar above the floating header: free delivery, the 33% offer, the 60-day guarantee.
+// Thin bar above the floating header: free delivery, the 27% offer, the 60-day guarantee.
 // The header sits below it at the top of the page and slides up to its normal place as you scroll
 // (the scroll position is passed to the CSS in --sy; see .header in app/globals.css).
 import { useEffect, useState } from 'react';
@@ -7,12 +7,12 @@ import Link from './LLink';
 import { useLang } from './LangProvider';
 
 const T = {
-  en: [['Free delivery', 'nationwide on orders over 499 kr'], ['33% off', 'the entire collection until 31 December'], ['60-day', 'money-back guarantee']],
-  da: [['Gratis levering', 'i hele Danmark ved køb over 499 kr.'], ['33% rabat', 'på hele kollektionen til og med 31. december'], ['60 dages', 'pengene-tilbage-garanti']],
-  de: [['Kostenlose Lieferung', 'landesweit ab 499 kr Bestellwert'], ['33 % Rabatt', 'auf die gesamte Kollektion bis 31. Dezember'], ['60 Tage', 'Geld-zurück-Garantie']],
-  fr: [['Livraison offerte', 'dans tout le pays dès 499 kr d’achat'], ['-33 %', 'sur toute la collection jusqu’au 31 décembre'], ['60 jours', 'satisfait ou remboursé']],
-  es: [['Envío gratis', 'en todo el país en pedidos desde 499 kr'], ['33 % de descuento', 'en toda la colección hasta el 31 de diciembre'], ['60 días', 'garantía de devolución']],
-  ar: [['توصيل مجاني', 'للطلبات التي تزيد عن 499 كرونة'], ['خصم 33%', 'على المجموعة كاملة حتى 31 ديسمبر'], ['60 يومًا', 'ضمان استرداد الأموال']],
+  en: [['Free delivery', 'nationwide on orders over 499 kr'], ['27% off', 'the entire collection until 31 December'], ['60-day', 'money-back guarantee']],
+  da: [['Gratis levering', 'i hele Danmark ved køb over 499 kr.'], ['27% rabat', 'på hele kollektionen til og med 31. december'], ['60 dages', 'pengene-tilbage-garanti']],
+  de: [['Kostenlose Lieferung', 'landesweit ab 499 kr Bestellwert'], ['27 % Rabatt', 'auf die gesamte Kollektion bis 31. Dezember'], ['60 Tage', 'Geld-zurück-Garantie']],
+  fr: [['Livraison offerte', 'dans tout le pays dès 499 kr d’achat'], ['-27 %', 'sur toute la collection jusqu’au 31 décembre'], ['60 jours', 'satisfait ou remboursé']],
+  es: [['Envío gratis', 'en todo el país en pedidos desde 499 kr'], ['27 % de descuento', 'en toda la colección hasta el 31 de diciembre'], ['60 días', 'garantía de devolución']],
+  ar: [['توصيل مجاني', 'للطلبات التي تزيد عن 499 كرونة'], ['خصم 27%', 'على المجموعة كاملة حتى 31 ديسمبر'], ['60 يومًا', 'ضمان استرداد الأموال']],
 };
 const HREF = ['/policies/shipping-policy/', '/shop/', '/policies/refund-policy/'];
 const ICON = [
