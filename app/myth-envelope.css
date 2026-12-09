@@ -1,0 +1,61 @@
+/* Myth cards. The dashed ring behind the wheel is gone in both designs.
+   "Envelope" design (switch above the cards): each card is a coloured envelope
+   closed with an embossed wax seal; the flip shows the letter inside with the fact.
+   Wheel, swipe, timer and flip are the same as the classic cards. */
+html .md-section .md-ring { display: none; }
+
+/* Design switch */
+.md-look { display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 999px; background: #fffdf9; box-shadow: 0 0 0 1px rgba(122, 90, 28, 0.2); }
+.md-look button { padding: 7px 16px; border: 0; border-radius: 999px; background: none; font: 600 12.5px/1 var(--sans); color: var(--maroon, #5d1020); cursor: pointer; }
+.md-look button.on { background: var(--maroon, #5d1020); color: #f7efe4; }
+
+/* Colour sets: envelope, seal, letter, back seal, text colours */
+html .md-section.md-env .md-card.f-velvet { --env: url('/images/myth/env-red.webp'); --seal: url('/images/myth/seal-gold.webp'); --letter: url('/images/myth/letter-red.webp'); --seal2: url('/images/myth/seal-gold.webp'); --ink: #f6e6c8; --lab: #e2b766; --tip: 72%; }
+html .md-section.md-env .md-card.f-gold { --env: url('/images/myth/env-gold.webp'); --seal: url('/images/myth/seal-black.webp'); --letter: url('/images/myth/letter-gold.webp'); --seal2: url('/images/myth/seal-red.webp'); --ink: #4a0b16; --lab: #4a0b16; --tip: 79%; }
+html .md-section.md-env .md-card.f-paper { --env: url('/images/myth/env-pink.webp'); --seal: url('/images/myth/seal-red.webp'); --letter: url('/images/myth/letter-pink.webp'); --seal2: url('/images/myth/seal-pink.webp'); --ink: #5d1020; --lab: #5d1020; --tip: 74%; }
+html .md-section.md-env .md-card.f-ink { --env: url('/images/myth/env-black.webp'); --seal: url('/images/myth/seal-gold.webp'); --letter: url('/images/myth/letter-black.webp'); --seal2: url('/images/myth/seal-red.webp'); --ink: #f1e3c6; --lab: #d6a556; --tip: 79%; }
+html .md-section.md-env .md-card.f-rose { --env: url('/images/myth/env-cream.webp'); --seal: url('/images/myth/seal-red.webp'); --letter: url('/images/myth/letter-cream.webp'); --seal2: url('/images/myth/seal-black.webp'); --ink: #5d1020; --lab: #8a5a1c; --tip: 74%; }
+
+html .md-section.md-env .md-card .bd-card-in { border-radius: 3px; padding: 0; color: var(--ink); box-shadow: 0 22px 34px -22px rgba(30, 6, 4, 0.55), 0 6px 12px -8px rgba(30, 6, 4, 0.35); }
+html .md-section.md-env .md-card .bd-card-in::after, html .md-section.md-env .md-card .bd-card-in::before { content: none; }
+html .md-section.md-env .md-card .bd-top, html .md-section.md-env .md-card .md-q, html .md-section.md-env .md-card .bd-ridge, html .md-section.md-env .md-card .md-tag svg { display: none; }
+html .md-section.md-env .md-card .bd-card-in.md-front { display: block; background: var(--env) center / 100% 100% no-repeat; }
+html .md-section.md-env .md-card .bd-card-in.md-back { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 7% 10% 9%; background: var(--letter) center / cover no-repeat; }
+
+/* Front: label and myth on the flap, seal on the flap tip */
+html .md-section.md-env .md-card .md-front .md-body { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 8% 16% 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+html .md-section.md-env .md-card .md-tag { margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; align-self: center; font: 800 11px/1 var(--label, var(--sans)); letter-spacing: 0.3em; text-transform: uppercase; color: var(--lab); }
+html .md-section.md-env .md-card .md-front h3 { margin-top: 8px; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.15; color: var(--ink); }
+html .md-section.md-env .md-card .md-art { position: absolute; z-index: 2; left: 50%; top: var(--tip); width: 70px; height: 70px; margin: -35px 0 0 -35px; background: var(--seal) center / contain no-repeat; box-shadow: none; border-radius: 0; filter: drop-shadow(0 5px 5px rgba(20, 4, 4, 0.45)); display: block; }
+html .md-section.md-env .md-card .md-art > *, html .md-section.md-env .md-card .md-art::before, html .md-section.md-env .md-card .md-art::after { display: none; content: none; }
+html .md-section.md-env .md-card .md-timer { left: 36%; right: 36%; bottom: 4%; height: 2px; background: rgba(255, 255, 255, 0.25); }
+
+/* Back: the letter */
+html .md-section.md-env .md-card .md-back .md-body { order: 1; display: flex; flex-direction: column; align-items: center; }
+html .md-section.md-env .md-card .md-back .md-tag { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.26em; }
+html .md-section.md-env .md-card .md-back .md-fact { margin-top: 6px; font-family: var(--display); font-size: 16px; line-height: 1.3; color: var(--ink); }
+html .md-section.md-env .md-card .md-back .md-art { order: 2; position: relative; left: auto; top: auto; flex: none; width: 40px; height: 40px; margin: 10px 0 0; background-image: var(--seal2); }
+html .md-section.md-env .md-card .md-back .md-again { display: none; }
+
+/* Envelope proportions */
+html .md-section.md-env.is-wheel .md-card { aspect-ratio: 1.6; }
+@media (min-width: 1100px) {
+  html .md-section.md-env .md-card .md-front h3 { font-size: 26px; }
+  html .md-section.md-env .md-card .md-back .md-fact { font-size: 18px; }
+  html .md-section.md-env .md-card .md-front .md-art { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+  html .md-section.md-env .md-card .md-back .md-art { width: 48px; height: 48px; }
+}
+@media (max-width: 767.98px) {
+  html .md-section.md-env.is-wheel .md-card, html[dir='rtl'] html .md-section.md-env.is-wheel .md-card { aspect-ratio: 1.3; }
+  html .md-section.md-env .md-card .md-front h3 { font-size: 19px; }
+  html .md-section.md-env .md-card .md-front .md-art { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+  html .md-section.md-env .md-card .md-back .md-fact { font-size: 15px; }
+  html .md-section.md-env .md-card .bd-card-in.md-back { padding: 6% 9% 52px; }
+  html .md-section.md-env .md-card .md-back .md-art { display: none; }
+  html .md-section.md-env .md-cardnav button { background: rgba(255, 252, 246, 0.85); }
+}
+@media (max-width: 767.98px) {
+  html .md-section.md-env .md-cardnav { bottom: -62px; }
+  html .md-section.md-env .md-card .bd-card-in.md-back { padding: 7% 9%; }
+  html .md-section.md-env .md-cardnav button { background: #fffdf9; box-shadow: 0 0 0 1px rgba(122, 90, 28, 0.25); }
+}

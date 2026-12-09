@@ -52,6 +52,7 @@ export default function MythDeck({ kind }) {
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [auto, setAuto] = useState(true);
+  const [look, setLook] = useState('classic'); // temporary: compare the classic cards with the envelope design
   const wheel = true; // the wheel is used at every width; phones get a smaller one
   const [narrow, setNarrow] = useState(false);
   const root = useRef(null);
@@ -147,13 +148,19 @@ export default function MythDeck({ kind }) {
   };
 
   const cur = items[active];
+  const lookLabels = lang === 'da' ? ['Klassisk', 'Kuvert'] : ['Classic', 'Envelope'];
 
   return (
-    <section className={`bd-section md-section ${wheel ? 'is-wheel' : 'is-fan'}`} ref={root} aria-roledescription="carousel">
+    <section className={`bd-section md-section ${wheel ? 'is-wheel' : 'is-fan'}${look === 'envelope' ? ' md-env' : ''}`} ref={root} aria-roledescription="carousel">
       <div className="container bd-grid">
         <div className="bd-copy">
           <p className="eyebrow">{m.eyebrow}</p>
           <h2>{m.h} <em className="gold-text">{m.hg}</em></h2>
+          <div className="md-look" role="group" aria-label="Card design">
+            {['classic', 'envelope'].map((k, i) => (
+              <button key={k} type="button" className={look === k ? 'on' : ''} aria-pressed={look === k} onClick={() => setLook(k)}>{lookLabels[i]}</button>
+            ))}
+          </div>
           <div className="bd-detail" aria-live="polite" key={active}>
             <span className="bd-count"><b>{String(active + 1).padStart(2, '0')}</b> {t.of} {String(n).padStart(2, '0')}</span>
             <span className="md-tag is-myth"><Cross />{m.myth}</span>
