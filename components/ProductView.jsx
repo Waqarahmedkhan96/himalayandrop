@@ -18,7 +18,8 @@ import { useCart } from '@/lib/cart';
 import { formatMoney } from '@/lib/shopify';
 import Accordion from './Accordion';
 import PurchaseBox from './PurchaseBox';
-import { SUBSCRIBE_PCT } from '@/lib/subscription';
+import OfferBox from './OfferBox';
+import { OFFERS } from '@/lib/subscription';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
@@ -48,34 +49,6 @@ const STAGE = {
   'shilajit-drops': '/images/pdp/drops/stage.webp',
   'shilajit-capsules': '/images/pdp/capsules/stage.webp',
 };
-// Position in the collection, shown on the Skardu strip ("N° 01 / 05").
-const COLLECTION = ['shilajit-gold-resin', 'shilajit-silver-resin', 'shilajit-gummies', 'shilajit-drops', 'shilajit-capsules'];
-
-// Gold engraved ridge that runs along the bottom of the Skardu strip.
-function Ridge() {
-  return (
-    <svg className="sk-ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="skg" x1="0" x2="1">
-          <stop offset="0" stopColor="#cca25e" stopOpacity="0" />
-          <stop offset=".18" stopColor="#cca25e" />
-          <stop offset=".5" stopColor="#eed9a6" />
-          <stop offset=".82" stopColor="#cca25e" />
-          <stop offset="1" stopColor="#cca25e" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M0 74 L120 62 L190 68 L300 44 L360 54 L470 30 L540 46 L620 38 L700 14 L760 30 L830 22 L920 44 L1000 36 L1090 54 L1170 42 L1260 60 L1340 56 L1440 70" fill="none" stroke="url(#skg)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-      <path d="M0 80 L160 72 L260 76 L380 62 L470 68 L580 56 L690 64 L800 52 L910 62 L1020 58 L1130 68 L1250 66 L1440 78" fill="none" stroke="url(#skg)" strokeWidth=".8" strokeOpacity=".5" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-// Wrap the place name in the title so it can sit in gold italics.
-const markSkardu = (txt) => {
-  const m = txt.match(/(Skardu|Himalayan|Himalaya|الهيمالايا|سکردو|سكردو)/);
-  if (!m) return txt;
-  const i = m.index;
-  return <>{txt.slice(0, i)}<em>{m[0]}</em>{txt.slice(i + m[0].length)}</>;
-};
 const ALC = {
   en: { eyebrow: 'The Skardu Collection', withSub: '{p} with Subscribe & Save', guarantee: '60-day money-back guarantee', place: 'Skardu, Pakistan · above 5,000 m', view: 'View the collection' },
   da: { eyebrow: 'Skardu-kollektionen', withSub: '{p} med Abonnér & Spar', guarantee: '60 dages penge-tilbage-garanti', place: 'Skardu, Pakistan · over 5.000 m', view: 'Se kollektionen' },
@@ -95,6 +68,13 @@ const GAL = {
   fr: { prev: 'Image précédente', next: 'Image suivante', zoom: 'Agrandir l’image', close: 'Fermer' },
   es: { prev: 'Imagen anterior', next: 'Imagen siguiente', zoom: 'Ampliar imagen', close: 'Cerrar' },
   ar: { prev: 'الصورة السابقة', next: 'الصورة التالية', zoom: 'تكبير الصورة', close: 'إغلاق' },
+};
+// Short check-mark points under the price (instead of the description), per product and language.
+const POINTS = {
+  'shilajit-gold-resin': {
+    en: ['Made for your daily wellness ritual', 'Naturally contains fulvic acid and trace minerals', 'A simple moment of care, every day'],
+    da: ['Skabt til dit daglige wellness-ritual', 'Indeholder naturligt fulvinsyre og sporstoffer', 'Et enkelt øjeblik af omsorg, hver dag'],
+  },
 };
 const GUIDE = { en: 'See the full guide', da: 'Se hele vejledningen', de: 'Zur ganzen Anleitung', fr: 'Voir le guide complet', es: 'Ver la guía completa', ar: 'عرض الدليل الكامل' };
 
@@ -177,17 +157,6 @@ export default function ProductView({ product }) {
 
   return (
     <section className={`pdp${stage ? ' pdp--alcove' : ''}`} ref={root}>
-      {stage && (
-        <div className="sk-strip">
-          <span className="sk-no" dir="ltr">N° {String(COLLECTION.indexOf(product.handle) + 1).padStart(2, '0')}<i> / {String(COLLECTION.length).padStart(2, '0')}</i></span>
-          <div className="sk-mid">
-            <span className="sk-place">{a.place}</span>
-            <p className="sk-title">{markSkardu(a.eyebrow)}</p>
-          </div>
-          <span aria-hidden="true" />
-          <Ridge />
-        </div>
-      )}
       <div className="container pdp-grid">
         <div className="pdp-gallery">
           <div
@@ -258,11 +227,18 @@ export default function ProductView({ product }) {
           <p className="sub">{product.subtitle}</p>
           <p className="price">
             {product.amount != null ? formatMoney(product.amount, product.currency) : product.price || t.soon} <span className="vat">{t.vat}</span>
-            {stage && product.amount != null && <span className="pdp-subtag">{a.withSub.replace('{p}', formatMoney(Math.round(product.amount * (1 - SUBSCRIBE_PCT / 100) * 100) / 100, product.currency))}</span>}
           </p>
-          <p className="desc">{product.description}</p>
+          {POINTS[product.handle]?.[lang] ? (
+            <ul className="pdp-points">
+              {POINTS[product.handle][lang].map((x) => (
+                <li key={x}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{x}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="desc">{product.description}</p>
+          )}
           {product.amount != null ? (
-            <PurchaseBox product={product} />
+            OFFERS[product.handle] ? <OfferBox product={product} offer={OFFERS[product.handle]} /> : <PurchaseBox product={product} />
           ) : (
             <div className="pdp-actions">
               <button className="btn gold block" onClick={() => buyNow(product.variantId)} disabled={busy}>
