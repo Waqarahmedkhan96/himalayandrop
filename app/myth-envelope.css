@@ -11,10 +11,10 @@ html .md-section .md-ring { display: none; }
 
 /* Colour sets: envelope, seal, letter, back seal, text colours */
 html .md-section.md-env .md-card.f-velvet { --env: url('/images/myth/env-red.webp'); --seal: url('/images/myth/seal-gold.webp'); --letter: url('/images/myth/letter-red.webp'); --seal2: url('/images/myth/seal-gold.webp'); --ink: #f6e6c8; --lab: #e2b766; --tip: 72%; }
-html .md-section.md-env .md-card.f-gold { --env: url('/images/myth/env-gold.webp'); --seal: url('/images/myth/seal-red.webp'); --letter: url('/images/myth/letter-gold.webp'); --seal2: url('/images/myth/seal-black.webp'); --ink: #4a0b16; --lab: #4a0b16; --tip: 79%; }
+html .md-section.md-env .md-card.f-gold { --env: url('/images/myth/env-gold.webp'); --seal: url('/images/myth/seal-black.webp'); --letter: url('/images/myth/letter-gold.webp'); --seal2: url('/images/myth/seal-red.webp'); --ink: #4a0b16; --lab: #4a0b16; --tip: 79%; }
 html .md-section.md-env .md-card.f-paper { --env: url('/images/myth/env-pink.webp'); --seal: url('/images/myth/seal-red.webp'); --letter: url('/images/myth/letter-pink.webp'); --seal2: url('/images/myth/seal-pink.webp'); --ink: #5d1020; --lab: #5d1020; --tip: 74%; }
 html .md-section.md-env .md-card.f-ink { --env: url('/images/myth/env-black.webp'); --seal: url('/images/myth/seal-gold.webp'); --letter: url('/images/myth/letter-black.webp'); --seal2: url('/images/myth/seal-red.webp'); --ink: #f1e3c6; --lab: #d6a556; --tip: 79%; }
-html .md-section.md-env .md-card.f-rose { --env: url('/images/myth/env-red.webp'); --seal: url('/images/myth/seal-black.webp'); --letter: url('/images/myth/letter-red.webp'); --seal2: url('/images/myth/seal-gold.webp'); --ink: #f6e6c8; --lab: #e2b766; --tip: 72%; }
+html .md-section.md-env .md-card.f-rose { --env: url('/images/myth/env-cream.webp'); --seal: url('/images/myth/seal-red.webp'); --letter: url('/images/myth/letter-cream.webp'); --seal2: url('/images/myth/seal-black.webp'); --ink: #5d1020; --lab: #8a5a1c; --tip: 74%; }
 
 html .md-section.md-env .md-card .bd-card-in { border-radius: 3px; padding: 0; color: var(--ink); box-shadow: 0 22px 34px -22px rgba(30, 6, 4, 0.55), 0 6px 12px -8px rgba(30, 6, 4, 0.35); }
 html .md-section.md-env .md-card .bd-card-in::after, html .md-section.md-env .md-card .bd-card-in::before { content: none; }
