@@ -79,3 +79,32 @@ html .pdp--alcove { padding-top: 104px; }
 html.lenis .vr-row, html.lenis .pdpr-row { overscroll-behavior-y: auto; }
 
 .facts-label .fl-ing { margin-top: 10px; font-size: 12.5px; line-height: 1.5; }
+
+/* Product page rating row: stars, rating, reviews | customers, between two thin lines */
+html .pdr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 16px; padding: 12px 0; border-top: 1px solid rgba(88, 15, 27, .14); border-bottom: 1px solid rgba(88, 15, 27, .14); color: var(--maroon-ink); text-decoration: none; font: 400 14.5px/1.3 var(--sans); }
+html .pdr-stars { display: inline-flex; gap: 2px; color: var(--burgundy); }
+html .pdr strong { font: 700 15.5px/1 var(--sans); color: var(--ink); }
+html .pdr-count { color: var(--ink); }
+html .pdr-sep { width: 1px; height: 20px; background: rgba(88, 15, 27, .22); }
+html .pdr-cust { color: var(--ink); }
+html .pdr:hover .pdr-count { text-decoration: underline; text-underline-offset: 3px; }
+html .pdp-after .pdr { margin: 14px 0 0; font-size: 13.5px; }
+@media (max-width: 420px) { html .pdr { gap: 6px 8px; font-size: 13px; } html .pdr-stars svg { width: 15px; height: 15px; } }
+
+/* Lab card: light and creamy, a blue tick shows it is lab tested (so it never looks like the buy button) */
+html .pdp-lab { color: var(--ink); background: #fbf5ea; border: 1px solid rgba(88, 15, 27, .14); box-shadow: none; }
+html .pdp-lab-ic { width: 38px; height: 38px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%232f5bea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 26l9 9 4-4-9-9z M15 33 41 9l4 4-26 26z' fill='url(%23g)'/%3E%3Cpath d='M12 27l9 9 2-2-9-9z' fill='%239fb6ff' opacity='.7'/%3E%3C/svg%3E") center / 34px no-repeat; box-shadow: none; }
+html .pdp-lab-ic svg { display: none; }
+html .pdp-lab-tx strong { color: var(--ink); font-family: var(--sans); font-weight: 600; font-size: 16px; }
+html .pdp-lab-tx span { color: var(--muted); font-size: 13px; }
+html .pdp-lab-go { color: var(--burgundy); }
+
+/* Three promises under the lab card */
+.ob-trust { list-style: none; margin: 18px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.ob-trust li { display: grid; justify-items: center; gap: 10px; }
+.ob-trust-ic { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: var(--white); border: 1px solid rgba(88, 15, 27, .14); color: var(--burgundy); }
+.ob-trust-tx { font: 700 14px/1.25 var(--sans); color: var(--burgundy); }
+@media (max-width: 420px) { .ob-trust-ic { width: 48px; height: 48px; } .ob-trust-tx { font-size: 13px; } }
+@media (min-width: 768px) { html .pdr.pdp-rate-m { display: none; } }
+@media (max-width: 767.98px) { html .pdr.pdp-rate-top { display: none; } }
+html .pdr-sep { flex-basis: 100%; width: 0; height: 0; background: none; }

@@ -19,13 +19,13 @@ import { formatMoney } from '@/lib/shopify';
 import Accordion from './Accordion';
 import PurchaseBox from './PurchaseBox';
 import OfferBox from './OfferBox';
-import { OFFERS } from '@/lib/subscription';
+import { OFFERS, withDays } from '@/lib/subscription';
+import PdpRating from './PdpRating';
 import { POINTS } from '@/lib/points';
 import { applyLabel } from '@/lib/labels';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
-import RatingLine from './RatingLine';
 import PdpReviews, { LabBar } from './PdpReviews';
 import NutritionLabel from './NutritionLabel';
 import { FORMULA_KEYS } from '@/lib/labdata';
@@ -173,7 +173,7 @@ export default function ProductView({ product }) {
             {stage && (
               <span className="pdp-tag">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.8-2.6 6.6-6 7.9-3.4-1.3-6-4.1-6-7.9V5z" /><path d="m7.2 10 2 2 3.8-4" /></svg>
-                {a.guarantee}
+                {withDays(a.guarantee, product.handle)}
               </span>
             )}
           </div>
@@ -208,11 +208,11 @@ export default function ProductView({ product }) {
           )}
           <div className="pdp-after">
             <NutritionLabel product={product} kind={kind} />
-            <RatingLine className="pdp-rate-m" />
+            <PdpRating className="pdp-rate-m" />
           </div>
         </div>
         <div className="pdp-info">
-          <RatingLine className="pdp-rate-top" />
+          <PdpRating className="pdp-rate-top" />
           <h1>
             <span className="line"><span>{titleParts ? <>{titleParts[0]} <em>{titleParts[1]}</em></> : product.title}</span></span>
           </h1>

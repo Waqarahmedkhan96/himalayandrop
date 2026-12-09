@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useCart } from '@/lib/cart';
 import { formatMoney } from '@/lib/shopify';
-import { TIERS } from '@/lib/subscription';
+import { TIERS, FREE_SHIP, guaranteeDays } from '@/lib/subscription';
 import { useLang } from './LangProvider';
 
 const T = {
@@ -32,6 +32,7 @@ const T = {
     add: 'Add to cart', subAdd: 'Subscribe',
     terms: 'Your first order is {a}. After that, {b} every {d} days until you cancel. Pause, skip or cancel anytime in your account.',
     addShort: 'Add',
+    trust: { back: '{d}-Day Money Back', shipSub: 'Free Shipping', shipOnce: 'Free delivery over {kr}\u00a0kr', cancel: 'Cancel Anytime' },
   },
   da: {
     qty: 'Vælg mængde', units: { jar: ['krukke', 'krukker'], tin: ['dåse', 'dåser'], bottle: ['flaske', 'flasker'] }, supply: '{s} · {d} portioner', tierSave: 'Spar {pct} %',
@@ -49,6 +50,7 @@ const T = {
     add: 'Læg i kurv', subAdd: 'Abonnér',
     terms: 'Din første ordre koster {a}. Derefter {b} hver {d}. dag, indtil du opsiger. Sæt på pause, spring over eller opsig når som helst på din konto.',
     addShort: 'Tilføj',
+    trust: { back: '{d} dages pengene tilbage', shipSub: 'Fri fragt', shipOnce: 'Fri levering over {kr}\u00a0kr.', cancel: 'Opsig når som helst' },
   },
 };
 
@@ -70,6 +72,28 @@ function Check() {
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
+  );
+}
+
+// Three promises under the lab card: money back (days follow the servings), delivery, cancel anytime.
+// Rendered into the page right after the lab card (.pdp-lab), and it follows the chosen purchase option.
+const TRUST_ICONS = {
+  back: <path d="M12 3 19 6v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" />,
+  ship: <><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" /></>,
+  cancel: <><circle cx="12" cy="12" r="8.5" /><path d="M10 9v6M14 9v6" /></>,
+};
+function TrustRow({ items }) {
+  return (
+    <ul className="ob-trust">
+      {items.map(([k, label]) => (
+        <li key={k}>
+          <span className="ob-trust-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{TRUST_ICONS[k]}</svg>
+          </span>
+          <span className="ob-trust-tx">{label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -113,6 +137,16 @@ export default function OfferBox({ product, offer }) {
   const [mode, setMode] = useState(product.requiresPlan && canSub ? 'sub' : 'once');
   const [qty, setQty] = useState(1);
   const box = useRef(null);
+  const [trustHost, setTrustHost] = useState(null);
+  useEffect(() => {
+    const lab = document.querySelector('.pdp-lab');
+    if (!lab) return undefined;
+    const host = document.createElement('div');
+    host.className = 'ob-trust-host';
+    lab.after(host);
+    setTrustHost(host);
+    return () => host.remove();
+  }, []);
 
   const base = product.amount;
   if (base == null) return null;
@@ -140,8 +174,15 @@ export default function OfferBox({ product, offer }) {
   const supplyOf = (n) => fill(t.supply, { s: grams(size, n), d: offer.servings * n });
   const jarLine = `${packs(qty)} · ${supplyOf(qty)}`;
 
+  const trust = [
+    ['back', fill(t.trust.back, { d: guaranteeDays(product.handle) })],
+    ['ship', mode === 'sub' ? t.trust.shipSub : fill(t.trust.shipOnce, { kr: FREE_SHIP })],
+    ['cancel', t.trust.cancel],
+  ];
+
   return (
     <div className="bx ob" data-mode={mode} ref={box}>
+      {trustHost && createPortal(<TrustRow items={trust} />, trustHost)}
       <StickyBar line={jarLine} price={money(total)} label={t.addShort} onAdd={add} busy={busy} />
 
       <p className="bx-label" id="ob-qty">{t.qty}</p>

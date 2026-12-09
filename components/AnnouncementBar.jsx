@@ -7,12 +7,12 @@ import Link from './LLink';
 import { useLang } from './LangProvider';
 
 const T = {
-  en: [['Free delivery', 'nationwide on orders over 499 kr'], ['27% off', 'the entire collection until 31 December'], ['60-day', 'money-back guarantee']],
-  da: [['Gratis levering', 'i hele Danmark ved køb over 499 kr.'], ['27% rabat', 'på hele kollektionen til og med 31. december'], ['60 dages', 'pengene-tilbage-garanti']],
-  de: [['Kostenlose Lieferung', 'landesweit ab 499 kr Bestellwert'], ['27 % Rabatt', 'auf die gesamte Kollektion bis 31. Dezember'], ['60 Tage', 'Geld-zurück-Garantie']],
-  fr: [['Livraison offerte', 'dans tout le pays dès 499 kr d’achat'], ['-27 %', 'sur toute la collection jusqu’au 31 décembre'], ['60 jours', 'satisfait ou remboursé']],
-  es: [['Envío gratis', 'en todo el país en pedidos desde 499 kr'], ['27 % de descuento', 'en toda la colección hasta el 31 de diciembre'], ['60 días', 'garantía de devolución']],
-  ar: [['توصيل مجاني', 'للطلبات التي تزيد عن 499 كرونة'], ['خصم 27%', 'على المجموعة كاملة حتى 31 ديسمبر'], ['60 يومًا', 'ضمان استرداد الأموال']],
+  en: [['Free delivery', 'nationwide on orders over 599 kr'], ['27% off', 'the entire collection until 31 December'], ['60-day', 'money-back guarantee']],
+  da: [['Gratis levering', 'i hele Danmark ved køb over 599 kr.'], ['27% rabat', 'på hele kollektionen til og med 31. december'], ['60 dages', 'pengene-tilbage-garanti']],
+  de: [['Kostenlose Lieferung', 'landesweit ab 599 kr Bestellwert'], ['27 % Rabatt', 'auf die gesamte Kollektion bis 31. Dezember'], ['60 Tage', 'Geld-zurück-Garantie']],
+  fr: [['Livraison offerte', 'dans tout le pays dès 599 kr d’achat'], ['-27 %', 'sur toute la collection jusqu’au 31 décembre'], ['60 jours', 'satisfait ou remboursé']],
+  es: [['Envío gratis', 'en todo el país en pedidos desde 599 kr'], ['27 % de descuento', 'en toda la colección hasta el 31 de diciembre'], ['60 días', 'garantía de devolución']],
+  ar: [['توصيل مجاني', 'للطلبات التي تزيد عن 599 كرونة'], ['خصم 27%', 'على المجموعة كاملة حتى 31 ديسمبر'], ['60 يومًا', 'ضمان استرداد الأموال']],
 };
 const HREF = ['/policies/shipping-policy/', '/shop/', '/policies/refund-policy/'];
 const ICON = [
