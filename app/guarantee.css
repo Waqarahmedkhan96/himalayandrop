@@ -45,3 +45,29 @@
   .gu2-days { font-size: 22px; }
   .gu2-eyebrow { font-size: 13px; }
 }
+
+/* Compact version: a slim banner, number beside the text on every screen */
+.gu2 { grid-template-columns: 104px 1fr; align-items: center; gap: 16px; padding: 20px 18px; border-radius: 22px; min-height: 0; max-width: 920px; margin: 0 auto; }
+.gu2-art { width: 104px; max-width: none; margin: 0; }
+.gu2-num { margin-top: 16%; font-size: 52px; }
+.gu2-days { margin-top: -4%; font-size: 10px; gap: 6px; letter-spacing: 0.3em; }
+.gu2-days::before, .gu2-days::after { width: 14px; }
+.gu2-eyebrow { padding-bottom: 7px; font-size: 9.5px; letter-spacing: 0.2em; }
+.gu2-copy h2 { margin-top: 8px; font-size: 24px; line-height: 1.08; }
+.gu2-copy h2 span { display: inline; }
+.gu2-sub { margin-top: 6px; font-size: 15px; }
+.gu2-lead { display: none; }
+.gu2-p { display: none; }
+.gu2-btn { margin-top: 10px; padding: 8px 14px; font-size: 14px; }
+.gu2-points { display: none; }
+@media (min-width: 900px) {
+  .gu2 { grid-template-columns: 150px 1fr; gap: 32px; padding: 28px 40px; border-radius: 26px; min-height: 0; }
+  .gu2-art { width: 150px; }
+  .gu2-num { font-size: 76px; }
+  .gu2-days { font-size: 12px; }
+  .gu2-eyebrow { font-size: 11px; }
+  .gu2-copy h2 { font-size: 34px; }
+  .gu2-sub { font-size: 18px; }
+  .gu2-lead { display: block; margin-top: 4px; font-size: 17px; }
+  .gu2-btn { padding: 10px 18px; font-size: 15px; }
+}
