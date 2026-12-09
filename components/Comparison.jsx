@@ -17,6 +17,7 @@ const T = {
 };
 import KindTabs from './KindTabs';
 import { Icon } from './Icons';
+import { INGREDIENT_PHOTO } from '@/lib/ingredient-photos';
 
 export function Check() {
   return (
@@ -52,7 +53,7 @@ const ROW_ICONS = {
   resin: ['pin', 'jar', 'filter', 'sun', 'flask', 'box'],
   gummies: ['pin', 'scale', 'berry', 'flask', 'box'],
   drops: ['pin', 'scale', 'drop', 'box', 'flask'],
-  capsules: ['pin', 'scale', 'capsule', 'flask', 'shield'],
+  capsules: ['shilajit', 'fulvic', 'citrulline', 'ginseng', 'blackseed', 'seamoss', 'zinc', 'selenium'],
 };
 
 // Grey low hills on the market side, burgundy peaks on ours.
@@ -95,7 +96,11 @@ function Table({ kind, active, rows, title, t }) {
         {rows.map(([label, ours, market], i) => (
           <div className="hh-row" role="row" key={label}>
             <div className="hh-mid" role="rowheader">
-              <span className="hh-ic"><Icon name={icons[i] || 'shield'} size={22} /></span>
+              {INGREDIENT_PHOTO[icons[i]] ? (
+                <span className="hh-ic hh-photo"><img src={INGREDIENT_PHOTO[icons[i]]} alt="" loading="lazy" decoding="async" /></span>
+              ) : (
+                <span className="hh-ic"><Icon name={icons[i] || 'shield'} size={22} /></span>
+              )}
               <b>{label}</b>
             </div>
             <div className="hh-th" role="cell"><span>{market}</span><Dash /></div>
