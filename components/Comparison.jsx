@@ -52,7 +52,7 @@ const ROW_ICONS = {
   resin: ['pin', 'jar', 'filter', 'sun', 'flask', 'box'],
   gummies: ['pin', 'scale', 'berry', 'flask', 'box'],
   drops: ['pin', 'scale', 'drop', 'box', 'flask'],
-  capsules: ['pin', 'scale', 'capsule', 'flask', 'shield'],
+  capsules: ['capsule', 'flask', 'shield', 'leaf', 'bolt', 'crystal'],
 };
 
 // Grey low hills on the market side, burgundy peaks on ours.
