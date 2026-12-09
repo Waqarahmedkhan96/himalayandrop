@@ -367,6 +367,8 @@ const SHAPES = {
   ),
 };
 
+import { INGREDIENT_PHOTO } from '@/lib/ingredient-photos';
+
 const ALIAS = { drop: 'glass', box: 'tin', filter: 'shake', water: 'glass' };
 
 export default function RealIcon({ name, size = 40, className = '' }) {
@@ -374,6 +376,9 @@ export default function RealIcon({ name, size = 40, className = '' }) {
   const id = `ri${raw}`;
   const u = (k) => `url(#${id}${k})`;
   const key = ALIAS[name] || name;
+  if (INGREDIENT_PHOTO[key]) {
+    return <img className={`real-icon real-photo ${className}`} src={INGREDIENT_PHOTO[key]} width={size} height={size} alt="" loading="lazy" decoding="async" />;
+  }
   let body;
   if (key === 'zinc') body = SHAPES.element(u, 'Zn', 30, 'steel');
   else if (key === 'selenium') body = SHAPES.element(u, 'Se', 34, 'g');

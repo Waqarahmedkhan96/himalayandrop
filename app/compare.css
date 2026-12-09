@@ -86,3 +86,11 @@ html .hh-switch { display: flex; width: max-content; margin: 18px auto 18px; pad
 html .hh-switch button { appearance: none; border: 0; cursor: pointer; padding: 8px 18px; border-radius: 999px; background: transparent; color: var(--maroon); font: 700 12.5px/1 var(--sans); letter-spacing: 0.04em; }
 html .hh-switch button.is-on { background: var(--maroon); color: var(--gold-soft, #f2dca0); }
 html .hh-switch button:focus-visible { outline: 2px solid var(--gold, #c29a50); outline-offset: 2px; }
+
+/* Ingredient photos in the middle circles (capsules) */
+html .hh-ic.hh-photo { background: radial-gradient(circle at 50% 40%, #fffdf8, #f1e6d6); box-shadow: inset 0 0 0 1.5px rgba(204, 162, 94, 0.55), 0 6px 14px -8px rgba(64, 6, 15, 0.45); overflow: hidden; }
+html .hh-ic.hh-photo img { width: 82%; height: 82%; object-fit: contain; }
+@media (min-width: 900px) {
+  html .hh-ic.hh-photo { width: 58px; height: 58px; }
+}
+.real-icon.real-photo { object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40, 10, 5, 0.18)); }
