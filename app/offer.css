@@ -77,3 +77,5 @@ html .pdp--alcove { padding-top: 104px; }
 /* Swipe rows (video reviews, written reviews): sideways swipes stay in the row, but an up/down
    scroll over them still moves the page (Lenis sets overscroll-behavior: contain on these rows). */
 html.lenis .vr-row, html.lenis .pdpr-row { overscroll-behavior-y: auto; }
+
+.facts-label .fl-ing { margin-top: 10px; font-size: 12.5px; line-height: 1.5; }
