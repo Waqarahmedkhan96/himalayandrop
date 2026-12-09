@@ -2,6 +2,7 @@
 // Product page sections, shown under the buy box on every product:
 // proof strip, lab spotlight, label, ingredients, reviews, myths,
 // guarantee, FAQ and a sticky buy bar. Text: lib/pdp.js. Lab data: lib/labdata.js.
+import { withDays } from '@/lib/subscription';
 import { useEffect, useRef, useState } from 'react';
 import Link from './LLink';
 import Accordion from './Accordion';
@@ -65,7 +66,7 @@ function useDraw(scope, sel = '.draw path, .draw circle, .draw rect') {
 }
 
 // ───────── 1. Proof strip ─────────
-export function ProofStrip() {
+export function ProofStrip({ handle }) {
   const lang = useLang();
   const t = usePdp(lang);
   const root = useRef(null);
@@ -83,7 +84,7 @@ export function ProofStrip() {
         {t.proof.map((x, i) => (
           <li className="proof-item" key={x}>
             <svg className="draw" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">{PROOF_ICONS[i]}</svg>
-            <span>{x}</span>
+            <span>{withDays(x, handle)}</span>
           </li>
         ))}
       </ul>
@@ -246,7 +247,8 @@ export function MythFacts({ kind }) {
 // ───────── 7. Guarantee banner ─────────
 export function Guarantee({ product, kind }) {
   const lang = useLang();
-  const t = usePdp(lang).guarantee;
+  const g = usePdp(lang).guarantee;
+  const t = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, withDays(v, product?.handle)]));
   const root = useRef(null);
   const toBuy = (e) => {
     const box = document.querySelector('.pdp-info');

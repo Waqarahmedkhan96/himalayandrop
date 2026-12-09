@@ -90,7 +90,7 @@ export default async function ProductPageView({ lang, handle }) {
       <JsonLd data={faqLd} />
     <OriginProvider handle={handle}>
       <ProductView product={product} />
-      <ProofStrip />
+      <ProofStrip handle={product.handle} />
       <LabSpotlight product={product} />
       <CertTabs cream />
       <PdpBenefits product={product} kind={kind} />
