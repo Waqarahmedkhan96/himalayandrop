@@ -217,17 +217,14 @@ export default function ProductView({ product }) {
           </div>
         </div>
         <div className="pdp-info">
-          <p className="crumb pdp-crumb-m">
-            <Link href="/shop/">{t.shop}</Link> / {product.title}
-          </p>
           <RatingLine className="pdp-rate-top" />
           <h1>
             <span className="line"><span>{titleParts ? <>{titleParts[0]} <em>{titleParts[1]}</em></> : product.title}</span></span>
           </h1>
           <p className="sub">{product.subtitle}</p>
-          <p className="price">
+          {!OFFERS[product.handle] && <p className="price">
             {product.amount != null ? formatMoney(product.amount, product.currency) : product.price || t.soon} <span className="vat">{t.vat}</span>
-          </p>
+          </p>}
           {POINTS[product.handle]?.[lang] ? (
             <ul className="pdp-points">
               {POINTS[product.handle][lang].map((x) => (
