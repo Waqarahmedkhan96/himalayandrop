@@ -17,7 +17,7 @@ import { useLang } from './LangProvider';
 
 const T = {
   en: {
-    qty: 'Select Quantity', jars: (n) => (n === 1 ? '1 Jar' : `${n} Jars`), supply: '{s} · {d} servings', tierSave: 'Save {pct}%',
+    qty: 'Select Quantity', units: { jar: ['Jar', 'Jars'], tin: ['Tin', 'Tins'], bottle: ['Bottle', 'Bottles'] }, supply: '{s} · {d} servings', tierSave: 'Save {pct}%',
     type: 'Purchase Options',
     sub: 'Subscribe & Save', save: 'Save {pct}%', ships: 'Ships every {d} days', perServing: '{p} / serving', firstOrder: 'first order',
     perks: [
@@ -34,7 +34,7 @@ const T = {
     addShort: 'Add',
   },
   da: {
-    qty: 'Vælg mængde', jars: (n) => (n === 1 ? '1 krukke' : `${n} krukker`), supply: '{s} · {d} portioner', tierSave: 'Spar {pct} %',
+    qty: 'Vælg mængde', units: { jar: ['krukke', 'krukker'], tin: ['dåse', 'dåser'], bottle: ['flaske', 'flasker'] }, supply: '{s} · {d} portioner', tierSave: 'Spar {pct} %',
     type: 'Købsmuligheder',
     sub: 'Abonnér & Spar', save: 'Spar {pct} %', ships: 'Sendes hver {d}. dag', perServing: '{p} / portion', firstOrder: 'første ordre',
     perks: [
@@ -56,9 +56,9 @@ const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const round2 = (n) => Math.round(n * 100) / 100;
 const grams = (size, n) => { const m = String(size).match(/^([\d.,]+)\s*(.*)$/); return m ? `${Number(m[1].replace(',', '.')) * n} ${m[2]}`.trim() : size; };
 // 1, 2 or 3 copies of the jar, overlapping like jars on a shelf (styles shared with PurchaseBox).
-function Packs({ src, n }) {
+function Packs({ src, n, wide }) {
   return (
-    <span className={`bx-packs n${n}`} aria-hidden="true">
+    <span className={`bx-packs n${n}${wide ? ' is-wide' : ''}`} aria-hidden="true">
       {Array.from({ length: n }, (_, i) => <img key={i} src={src} alt="" loading="lazy" decoding="async" style={{ '--i': i }} />)}
     </span>
   );
@@ -129,12 +129,16 @@ export default function OfferBox({ product, offer }) {
   const servings = offer.servings * qty;
   const total = mode === 'sub' ? first : once;
   const img = JARS[product.handle] || product.image;
+  const wide = /pack-(drops|capsules)/.test(img || '');
+  const size = typeof offer.size === 'object' ? offer.size[lang] || offer.size.en : offer.size;
+  const unit = t.units[offer.unit] || t.units.jar;
+  const packs = (n) => `${n} ${n === 1 ? unit[0] : unit[1]}`;
   // The Shopify plan whose interval matches the supply; otherwise the closest one.
   const plan = plans.find((p) => p.days === days) || [...plans].sort((a, b) => Math.abs((a.days || 0) - days) - Math.abs((b.days || 0) - days))[0] || null;
 
   const add = () => addItem(product.variantId, qty, mode === 'sub' ? plan?.id || null : null);
-  const supplyOf = (n) => fill(t.supply, { s: grams(offer.size, n), d: offer.servings * n });
-  const jarLine = `${t.jars(qty)} · ${supplyOf(qty)}`;
+  const supplyOf = (n) => fill(t.supply, { s: grams(size, n), d: offer.servings * n });
+  const jarLine = `${packs(qty)} · ${supplyOf(qty)}`;
 
   return (
     <div className="bx ob" data-mode={mode} ref={box}>
@@ -145,8 +149,8 @@ export default function OfferBox({ product, offer }) {
         {TIERS.map(({ qty: n, pct }) => (
           <button type="button" role="radio" key={n} aria-checked={qty === n} className="bx-qty" onClick={() => setQty(n)}>
             {pct > 0 && <span className={`bx-tag${n === maxTier ? ' is-best' : ''}`}>{fill(t.tierSave, { pct })}</span>}
-            {img && <Packs src={img} n={n} />}
-            <span className="bx-qty-name">{t.jars(n)}</span>
+            {img && <Packs src={img} n={n} wide={wide} />}
+            <span className="bx-qty-name">{packs(n)}</span>
             <span className="bx-qty-supply">{supplyOf(n)}</span>
           </button>
         ))}
