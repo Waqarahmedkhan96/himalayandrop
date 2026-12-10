@@ -50,9 +50,9 @@ export function MarketJar() {
 
 // One icon per row, in the order of the rows in lib/benefits.js.
 const ROW_ICONS = {
-  resin: ['pin', 'jar', 'filter', 'sun', 'flask', 'box'],
-  gummies: ['pin', 'scale', 'berry', 'flask', 'box'],
-  drops: ['pin', 'scale', 'drop', 'box', 'flask'],
+  resin: ['pin', 'fulvic', 'shilajit', 'filter', 'sun', 'flask', 'box'],
+  gummies: ['shilajit', 'fulvic', 'citrulline', 'ginseng', 'blackseed', 'seamoss', 'zinc', 'selenium'],
+  drops: ['shilajit', 'fulvic', 'citrulline', 'ginseng', 'blackseed', 'seamoss', 'zinc', 'selenium'],
   capsules: ['shilajit', 'fulvic', 'citrulline', 'ginseng', 'blackseed', 'seamoss', 'zinc', 'selenium'],
 };
 
