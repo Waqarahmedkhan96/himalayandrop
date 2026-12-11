@@ -48,7 +48,7 @@ export default function VideoReels({ items, sample, play, prev = 'Previous', nex
   }, []);
   return (
     <div className="vr">
-      <ul className="vr-row" ref={row} data-lenis-prevent="">
+      <ul className="vr-row" ref={row} data-lenis-prevent-touch="">
         {items.map((item, i) => (
           <Card key={item.cap + i} item={item} sample={sample} play={play} active={on === i}
             onPlay={() => setOn(i)} onStop={() => setOn((c) => (c === i ? -1 : c))} />

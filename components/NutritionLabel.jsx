@@ -9,8 +9,8 @@ import { pdpText } from '@/lib/pdp';
 import { FORMULA_KEYS, nrvPct } from '@/lib/labdata';
 
 const BTN = {
-  en: { open: 'View nutrition label', close: 'Close' },
-  da: { open: 'Se næringsdeklaration', close: 'Luk' },
+  en: { open: 'View Supplement Facts', close: 'Close' },
+  da: { open: 'Se næringsindhold', close: 'Luk' },
   de: { open: 'Nährwertangaben ansehen', close: 'Schließen' },
   fr: { open: 'Voir les valeurs nutritionnelles', close: 'Fermer' },
   es: { open: 'Ver información nutricional', close: 'Cerrar' },
