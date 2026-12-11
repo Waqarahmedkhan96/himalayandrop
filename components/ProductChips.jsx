@@ -76,7 +76,7 @@ const FACTS = {
       ['2600', 'Process', 'Up to 60 days', 'Slow, careful process', 'Harvested, filtered, sun-dried, tested and packed in six patient steps.'],
     ] },
     gummies: { h: 'Inside every', hg: 'gummy.', p: 'Shilajit with six companion ingredients. Amounts are per serving of two gummies.', items: [
-      ['1f33f', 'Shilajit', '500 mg', 'Shilajit', '500 mg purified shilajit in every serving of two gummies.'],
+      ['1f33f', 'Shilajit', '250 mg', 'Shilajit', '250 mg purified shilajit in every serving of two gummies.'],
       ['1f9ea', 'Formula', '6 extras', 'Six companion ingredients', 'L-Citrulline 50 mg, Panax ginseng 20 mg, zinc 1 mg, selenium 5 µg, sea moss 20 mg and black seed 10 mg per serving.'],
       ['1f353', 'Flavour', 'Strawberry', 'Strawberry flavour', 'A soft gummy with a gentle earthy note from the shilajit.'],
       ['1f4e6', 'Serving', '60 gummies', 'One jar, one month', 'Two gummies a day: a jar of 60 lasts 30 days.'],
@@ -100,7 +100,7 @@ const FACTS = {
       ['2600', 'Proces', 'Op til 60 dage', 'Langsom, omhyggelig proces', 'Høstet, filtreret, soltørret, testet og pakket i seks tålmodige trin.'],
     ] },
     gummies: { h: 'Indeni hver', hg: 'vingummi.', p: 'Shilajit med seks følgeingredienser. Mængderne gælder pr. portion på to vingummi.', items: [
-      ['1f33f', 'Shilajit', '500 mg', 'Shilajit', '500 mg renset shilajit i hver portion på to vingummi.'],
+      ['1f33f', 'Shilajit', '250 mg', 'Shilajit', '250 mg renset shilajit i hver portion på to vingummi.'],
       ['1f9ea', 'Formel', '6 ekstra', 'Seks følgeingredienser', 'L-citrullin 50 mg, Panax ginseng 20 mg, zink 1 mg, selen 5 µg, havmos 20 mg og sortkommen 10 mg pr. portion.'],
       ['1f353', 'Smag', 'Jordbær', 'Jordbærsmag', 'En blød vingummi med en mild jordnær tone fra shilajit.'],
       ['1f4e6', 'Portion', '60 vingummi', 'Én krukke, én måned', 'To vingummi om dagen: en krukke med 60 rækker i 30 dage.'],
