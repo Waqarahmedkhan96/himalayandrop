@@ -10,7 +10,10 @@ import { Arrow } from './Arrow';
 import { Stars } from './Icons';
 import { pdpText, mediaDir } from '@/lib/pdp';
 
-const TABS = ['all', 'quality', 'packaging', 'lab', 'ease', 'delivery', 'gift'];
+const TABS = ['all', 'morning', 'busy', 'active', 'travel', 'taste', 'new', 'lab', 'quality', 'gift'];
+// 3D icon per topic (Microsoft Fluent Emoji, MIT licence)
+const TOPIC_IC = { morning: 'sun', busy: 'briefcase', active: 'running-shoe', travel: 'airplane', taste: 'face-savoring-food', new: 'seedling', lab: 'microscope', quality: 'gem-stone', gift: 'wrapped-gift' };
+const TopicIc = ({ k, size = 20 }) => (TOPIC_IC[k] ? <img className="rsp-ic" src={`/images/icons3d/${TOPIC_IC[k]}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" /> : null);
 const DUR = ['0:42', '1:05', '0:38', '0:51', '0:47', '0:56'];
 
 const T = {
@@ -19,52 +22,58 @@ const T = {
     title: 'Customer reviews', videos: 'Video reviews', more: 'Show more reviews', sample: 'Sample',
     note: 'Sample reviews shown for layout. Real customer reviews appear here after launch.', filter: 'Filter reviews', prev: 'Previous reviews', next: 'Next reviews',
     count: (n) => `${n} ${n === 1 ? 'review' : 'reviews'}`,
-    tabs: { all: 'All', quality: 'Quality', packaging: 'Packaging', lab: 'Lab report', ease: 'Easy to use', delivery: 'Delivery', gift: 'Gift' },
+    tabs: { all: 'All', morning: 'Morning ritual', busy: 'Busy days', active: 'Active days', travel: 'On the go', taste: 'Taste', new: 'New to shilajit', lab: 'Lab-tested', quality: 'Quality', gift: 'Gift' },
     extra: [
-      ['Arrived in two days, packed so carefully that nothing could move.', ['delivery', 'packaging']],
-      ['The lab report for my batch was easy to find and easy to read.', ['lab', 'quality']],
-      ['Beautiful presentation. I bought one for myself and one as a gift.', ['gift', 'packaging']],
-      ['Clear instructions on the label. It was part of my routine from day one.', ['ease']],
-      ['You can tell it is made with care. The quality shows in every detail.', ['quality']],
-      ['Fast shipping and clear tracking from order to door.', ['delivery']],
-      ['I like that the label says exactly where it comes from.', ['quality', 'lab']],
-      ['A gift my partner actually used. Elegant box, no fuss.', ['gift']],
-      ['Simple to use every day, and it looks great on the counter.', ['ease', 'packaging']],
+      ['Two minutes in the morning, right after my coffee. It is the one habit I have kept all year.', ['morning']],
+      ['Long office days, and this is the one small ritual I never skip before I leave the house.', ['busy', 'morning']],
+      ['I take it before my morning run. Easy to fit into a routine that is already packed.', ['active', 'morning']],
+      ['Small enough to throw in my gym bag. No mess, no measuring.', ['active', 'travel']],
+      ['Came with me on a two-week trip. Nothing leaked, nothing melted.', ['travel']],
+      ['Tastes better than I expected. I actually look forward to it.', ['taste']],
+      ['I looked up the lab report for my batch before I opened it. Everything was there.', ['lab', 'quality']],
+      ['I had never tried shilajit before. The label told me exactly how much and when.', ['new']],
+      ['Bought it as a gift for my father. He has already asked for a second one.', ['gift']],
+      ['You can see the care in every detail, from the jar to the label.', ['quality']],
+      ['First time trying it, and the guide made the first week easy.', ['new', 'morning']],
+      ['Fits my workday: one serving at my desk and I am done.', ['busy']],
     ],
-    own: [['quality', 'ease'], ['packaging', 'lab'], ['ease', 'quality']],
+    own: [['morning', 'taste'], ['quality', 'gift'], ['lab', 'new']],
     prefix: 'Sample review. ',
     vPill: 'Video reviews', vH: 'Real rituals,', vH2: 'filmed at home.', vP: 'Short clips of how Himalayan Drop fits into a morning, a workday or a gift. Sample videos until our first customer clips arrive.', sampleVideo: 'Sample video', mute: 'Sound on or off', play: 'Play video', pause: 'Pause video',
     sEyebrow: 'Customer reviews', sH: 'Every batch is lab-tested.', sH2: 'Here’s what that actually', sHem: 'feels like.',
     sP: ['Real words from real rituals.', ' Filter by what you care about: each topic shows what customers noticed most.'],
     trust: [['box', 'Reviews from real orders', 'Only customers who bought from us can leave a review.'], ['coin', 'Never paid for a review', 'We never pay for reviews or change what customers write.'], ['shield', 'Shown as written', 'Every approved review is published in full, good or bad.']],
     learn: 'Learn more', readMore: 'Read full review', readLess: 'Show less',
-    heads: { quality: 'Quality you can see', packaging: 'Beautifully packed', lab: 'A lab report I could read', ease: 'Easy to make a habit', delivery: 'Quick, careful delivery', gift: 'A gift that gets used' },
+    heads: { morning: 'Part of my morning', busy: 'Made for busy days', active: 'Fits an active routine', travel: 'Easy to take anywhere', taste: 'Better than I expected', new: 'An easy first step', lab: 'A lab report I could read', quality: 'Quality you can see', gift: 'A gift that gets used' },
   },
   da: {
     lab: 'Laboratorieverificeret', labSub: 'Uafhængige tungmetaltest, rapport for hver batch', labLink: 'Se rapport',
     title: 'Kundeanmeldelser', videos: 'Videoanmeldelser', more: 'Vis flere anmeldelser', sample: 'Eksempel',
     note: 'Eksempler på anmeldelser vist til layout. Rigtige kundeanmeldelser vises her efter lanceringen.', filter: 'Filtrer anmeldelser', prev: 'Forrige anmeldelser', next: 'Næste anmeldelser',
     count: (n) => `${n} ${n === 1 ? 'anmeldelse' : 'anmeldelser'}`,
-    tabs: { all: 'Alle', quality: 'Kvalitet', packaging: 'Emballage', lab: 'Laboratorierapport', ease: 'Nem at bruge', delivery: 'Levering', gift: 'Gave' },
+    tabs: { all: 'Alle', morning: 'Morgenritual', busy: 'Travle dage', active: 'Aktive dage', travel: 'På farten', taste: 'Smag', new: 'Ny med shilajit', lab: 'Laboratorietestet', quality: 'Kvalitet', gift: 'Gave' },
     extra: [
-      ['Kom på to dage, pakket så omhyggeligt, at intet kunne flytte sig.', ['delivery', 'packaging']],
-      ['Laboratorierapporten for min batch var nem at finde og nem at læse.', ['lab', 'quality']],
-      ['Smuk præsentation. Jeg købte en til mig selv og en som gave.', ['gift', 'packaging']],
-      ['Tydelig vejledning på etiketten. Den var en del af min rutine fra første dag.', ['ease']],
-      ['Man kan mærke, at den er lavet med omhu. Kvaliteten ses i hver detalje.', ['quality']],
-      ['Hurtig forsendelse og tydelig sporing fra bestilling til dør.', ['delivery']],
-      ['Jeg kan godt lide, at etiketten fortæller præcis, hvor den kommer fra.', ['quality', 'lab']],
-      ['En gave, min partner faktisk brugte. Elegant æske, uden besvær.', ['gift']],
-      ['Nem at bruge hver dag, og den ser godt ud på bordet.', ['ease', 'packaging']],
+      ['To minutter om morgenen, lige efter kaffen. Det er den ene vane, jeg har holdt hele året.', ['morning']],
+      ['Lange kontordage, og det her er det lille ritual, jeg aldrig springer over, før jeg går hjemmefra.', ['busy', 'morning']],
+      ['Jeg tager den før min morgenløbetur. Nem at passe ind i en rutine, der allerede er fyldt.', ['active', 'morning']],
+      ['Lille nok til at ligge i træningstasken. Intet rod, ingen afmåling.', ['active', 'travel']],
+      ['Var med på en tur på to uger. Intet lækkede, intet smeltede.', ['travel']],
+      ['Smager bedre, end jeg havde forventet. Jeg glæder mig faktisk til den.', ['taste']],
+      ['Jeg slog rapporten for min batch op, før jeg åbnede den. Alt var der.', ['lab', 'quality']],
+      ['Jeg havde aldrig prøvet shilajit før. Etiketten fortalte præcis hvor meget og hvornår.', ['new']],
+      ['Købt som gave til min far. Han har allerede spurgt efter en til.', ['gift']],
+      ['Man kan se omhuen i hver detalje, fra krukken til etiketten.', ['quality']],
+      ['Første gang jeg prøvede det, og vejledningen gjorde den første uge nem.', ['new', 'morning']],
+      ['Passer til min arbejdsdag: én portion ved skrivebordet, og så er jeg færdig.', ['busy']],
     ],
-    own: [['quality', 'ease'], ['packaging', 'lab'], ['ease', 'quality']],
+    own: [['morning', 'taste'], ['quality', 'gift'], ['lab', 'new']],
     prefix: 'Eksempel på anmeldelse. ',
     vPill: 'Videoanmeldelser', vH: 'Ægte ritualer,', vH2: 'filmet derhjemme.', vP: 'Korte klip af, hvordan Himalayan Drop passer ind i en morgen, en arbejdsdag eller en gave. Eksempelvideoer, indtil de første kundeklip kommer.', sampleVideo: 'Eksempelvideo', mute: 'Lyd til eller fra', play: 'Afspil video', pause: 'Sæt video på pause',
     sEyebrow: 'Kundeanmeldelser', sH: 'Hver batch er laboratorietestet.', sH2: 'Sådan føles det', sHem: 'i virkeligheden.',
     sP: ['Ægte ord fra ægte ritualer.', ' Filtrer efter det, du går op i: hvert emne viser, hvad kunderne lagde mest mærke til.'],
     trust: [['box', 'Anmeldelser fra rigtige ordrer', 'Kun kunder, der har købt hos os, kan skrive en anmeldelse.'], ['coin', 'Aldrig betalt for en anmeldelse', 'Vi betaler aldrig for anmeldelser og ændrer ikke, hvad kunderne skriver.'], ['shield', 'Vist som skrevet', 'Alle godkendte anmeldelser vises i fuld længde, gode som dårlige.']],
     learn: 'Læs mere', readMore: 'Læs hele anmeldelsen', readLess: 'Vis mindre',
-    heads: { quality: 'Kvalitet, man kan se', packaging: 'Smukt pakket', lab: 'En rapport, jeg kunne læse', ease: 'Nem at gøre til en vane', delivery: 'Hurtig og omhyggelig levering', gift: 'En gave, der bliver brugt' },
+    heads: { morning: 'En del af min morgen', busy: 'Lavet til travle dage', active: 'Passer til en aktiv rutine', travel: 'Nem at have med overalt', taste: 'Bedre end forventet', new: 'En nem første gang', lab: 'En rapport, jeg kunne læse', quality: 'Kvalitet, man kan se', gift: 'En gave, der bliver brugt' },
   },
 };
 const PLACES = { en: ['Copenhagen', 'London', 'Aarhus', 'Odense', 'Aalborg', 'Esbjerg', 'Vejle', 'Roskilde', 'Kolding', 'Herning', 'Horsens', 'Silkeborg'], da: ['København', 'London', 'Aarhus', 'Odense', 'Aalborg', 'Esbjerg', 'Vejle', 'Roskilde', 'Kolding', 'Herning', 'Horsens', 'Silkeborg'] };
@@ -88,7 +97,6 @@ const TRUST_IC = {
   coin: <><circle cx="12" cy="12" r="8.5" /><path d="M14.6 9.2c-.6-.8-1.6-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.7 2 2.7.8 2.7 2-1.1 2-2.7 2c-1.1 0-2.1-.4-2.7-1.2M12 6.5V8M12 16v1.5" /><path d="M4.5 19.5 19.5 4.5" /></>,
   shield: <><path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6z" /><path d="M8.7 12.2l2.3 2.3 4.4-4.6" /></>,
 };
-const TOPIC_DOT = { quality: '#b8862f', packaging: '#7a2c3a', lab: '#2f6f73', ease: '#5d7a3a', delivery: '#3d5a8c', gift: '#a8475d' };
 
 // One portrait video: tap to play or pause, the speaker button toggles sound.
 function Clip({ c, t }) {
@@ -156,7 +164,7 @@ function SpotCard({ x, t }) {
           <strong>{x.r.name} <em>{t.sample}</em></strong>
           <span>{x.r.place}</span>
         </span>
-        <span className="rsp-topic"><i style={{ background: TOPIC_DOT[main] }} />{t.tabs[main]}</span>
+        <span className="rsp-topic"><TopicIc k={main} size={16} />{t.tabs[main]}</span>
       </header>
       <Stars rating={x.r.rating} />
       <h3>{t.heads[main]}</h3>
@@ -216,7 +224,7 @@ export default function ReviewSpotlight({ product, kind }) {
         <div className="rsp-tabs" role="group" aria-label={t.filter}>
           {TABS.map((k) => (
             <button key={k} type="button" aria-pressed={f === k} onClick={() => pick(k)}>
-              {k !== 'all' && <i style={{ background: TOPIC_DOT[k] }} aria-hidden="true" />}
+              {k !== 'all' && <TopicIc k={k} />}
               {t.tabs[k]} <span>{counts[k]}</span>
             </button>
           ))}

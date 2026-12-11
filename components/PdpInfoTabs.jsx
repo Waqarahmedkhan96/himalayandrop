@@ -53,17 +53,15 @@ const T = {
   },
 };
 
-const ICON = {
-  how: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
-  caution: <><path d="M12 4 21 19.5H3z" /><path d="M12 10v4.5M12 17.2v.1" /></>,
-  faq: <><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.6v.1" /></>,
-};
+// 3D icons (Microsoft Fluent Emoji, MIT licence)
+const ICON = { how: 'hot-beverage', caution: 'warning', faq: 'light-bulb' };
 
 export default function PdpInfoTabs({ product, kind, steps }) {
   const lang = useLang();
   const t = T[lang] || T.en;
   const fq = pdpText(lang).faq;
   const [tab, setTab] = useState('how');
+  const [open, setOpen] = useState(-1);
 
   const rows = {
     how: [
@@ -89,7 +87,7 @@ export default function PdpInfoTabs({ product, kind, steps }) {
   return (
     <section className="ptabs" aria-label={t.tabs.map((x) => x[1]).join(', ')}>
       <div className="ptabs-bar" role="tablist">
-        {t.tabs.map(([k, name, sub]) => (
+        {t.tabs.map(([k, name]) => (
           <button
             key={k}
             type="button"
@@ -100,21 +98,36 @@ export default function PdpInfoTabs({ product, kind, steps }) {
             className={tab === k ? 'on' : ''}
             onClick={() => setTab(k)}
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[k]}</svg>
+            <img src={`/images/icons3d/${ICON[k]}.webp`} alt="" width="30" height="30" decoding="async" />
             <span className="ptabs-name">{name}</span>
-            <span className="ptabs-sub">{sub}</span>
           </button>
         ))}
       </div>
       <div className="ptabs-panel" role="tabpanel" id={`ptab-p-${tab}`} aria-labelledby={`ptab-${tab}`}>
-        <dl className="ptabs-list">
-          {rows[tab].filter(Boolean).map((r) => (
-            <div key={r.q} className="ptabs-row">
-              <dt>{r.n && <i aria-hidden="true">{r.n}</i>}{r.q}</dt>
-              <dd>{r.a}</dd>
-            </div>
-          ))}
-        </dl>
+        {tab === 'faq' ? (
+          <div className="ptabs-list">
+            {rows.faq.filter(Boolean).map((r, i) => (
+              <div key={r.q} className={`ptabs-row ptabs-acc${open === i ? ' open' : ''}`}>
+                <h3>
+                  <button type="button" aria-expanded={open === i} aria-controls={`pfaq-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
+                    {r.q}
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </h3>
+                <div className="ptabs-ans" id={`pfaq-${i}`} role="region" hidden={open !== i}><p>{r.a}</p></div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <dl className="ptabs-list">
+            {rows[tab].filter(Boolean).map((r) => (
+              <div key={r.q} className="ptabs-row">
+                <dt>{r.n && <i aria-hidden="true">{r.n}</i>}{r.q}</dt>
+                <dd>{r.a}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {tab === 'how' && <Link href={`/how-to-use/#${kind}`} className="ptabs-more">{t.guide} <Arrow size={14} /></Link>}
       </div>
     </section>

@@ -19,6 +19,16 @@ const T = {
     },
     more: (n) => `Read the full ${n} analysis`,
     perServing: 'per serving',
+    why: 'Why it’s here',
+    benefit: {
+      shilajit: 'Naturally rich in fulvic acid and trace minerals.',
+      citrulline: 'An amino acid widely used in sports nutrition.',
+      zinc: 'Contributes to the normal function of the immune system.',
+      selenium: 'Contributes to the protection of cells from oxidative stress.',
+      blackseed: 'A seed valued in traditional herbal practice for over 2,000 years.',
+      seamoss: 'A North Atlantic red seaweed with a long culinary tradition.',
+      ginseng: 'Standardised to 5 % ginsenosides, the root’s key compounds.',
+    },
     names: { shilajit: 'Shilajit', fulvic: 'Fulvic acid', citrulline: 'L-citrulline', zinc: 'Zinc', selenium: 'Selenium', blackseed: 'Black seed', seamoss: 'Sea moss', ginseng: 'Panax ginseng' },
     text: {
       shilajit: 'Shilajit is a dark, mineral-rich resin that slowly seeps from high mountain rock in the Himalayas. Ours is harvested above 5,000 m near Skardu, purified with spring water and sun-dried for up to 60 days. It has been part of Ayurvedic daily rituals for centuries. One serving contains {dose}, and every batch is tested for fulvic acid and heavy metals.',
@@ -38,6 +48,16 @@ const T = {
     },
     more: (n) => `Læs hele analysen af ${n.toLowerCase()}`,
     perServing: 'pr. portion',
+    why: 'Derfor er den med',
+    benefit: {
+      shilajit: 'Naturligt rig på fulvinsyre og sporstoffer.',
+      citrulline: 'En aminosyre, der er meget brugt i sportsernæring.',
+      zinc: 'Bidrager til immunsystemets normale funktion.',
+      selenium: 'Bidrager til at beskytte cellerne mod oxidativ stress.',
+      blackseed: 'Et frø, der er værdsat i traditionel urtepraksis i over 2.000 år.',
+      seamoss: 'En nordatlantisk rødalge med en lang tradition i køkkenet.',
+      ginseng: 'Standardiseret til 5 % ginsenosider, rodens vigtigste stoffer.',
+    },
     names: { shilajit: 'Shilajit', fulvic: 'Fulvinsyre', citrulline: 'L-citrullin', zinc: 'Zink', selenium: 'Selen', blackseed: 'Sortkommen', seamoss: 'Sea moss', ginseng: 'Panax ginseng' },
     text: {
       shilajit: 'Shilajit er en mørk, mineralrig resin, der langsomt siver ud af høje bjergklipper i Himalaya. Vores høstes over 5.000 m ved Skardu, renses med kildevand og soltørres i op til 60 dage. Den har været en del af ayurvediske daglige ritualer i århundreder. Én portion indeholder {dose}, og hver batch testes for fulvinsyre og tungmetaller.',
@@ -72,7 +92,7 @@ export default function FormulaCard({ formula, kind }) {
   return (
     <div className="fcard">
       <div className="fcard-head">
-        <span className="fcard-ico" aria-hidden="true"><Photo k="shilajit" size={30} /></span>
+        <span className="fcard-ico" aria-hidden="true"><img src="/images/icons3d/clipboard.webp" alt="" width="34" height="34" decoding="async" /></span>
         <h2>{formula.title}</h2>
         {formula.serving && <span className="fcard-serving">{formula.serving}</span>}
       </div>
@@ -93,7 +113,7 @@ export default function FormulaCard({ formula, kind }) {
                 <li key={n}>
                   <button type="button" onClick={() => setTab(keys[i] || 'full')}>
                     <span className="fcard-ph"><Photo k={keys[i] || 'shilajit'} size={30} /></span>
-                    <span className="fcard-n">{n}</span>
+                    <span className="fcard-n">{n}{t.benefit[keys[i]] && <small>{t.benefit[keys[i]]}</small>}</span>
                     <b><bdi>{a}</bdi></b>
                   </button>
                 </li>
@@ -110,6 +130,7 @@ export default function FormulaCard({ formula, kind }) {
                 {dose[cur] && <span className="fcard-dose"><bdi>{dose[cur]}</bdi> {t.perServing}</span>}
               </div>
             </div>
+            {t.benefit[cur] && <p className="fcard-why"><img src="/images/icons3d/gem-stone.webp" alt="" width="22" height="22" /><span><strong>{t.why}</strong>{t.benefit[cur]}</span></p>}
             <p className="fcard-text">{fill(t.text[cur], dose[cur])}</p>
             <Link href={`/ingredients/#${cur}`} className="fcard-more">{t.more(t.names[cur])} <Arrow size={14} /></Link>
           </div>
