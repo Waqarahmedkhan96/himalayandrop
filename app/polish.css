@@ -446,6 +446,12 @@ html:root .abar strong { display: inline; }
   html .ob-sbar .bx-sbar-list b { font: 700 14.5px/1 var(--sans); white-space: nowrap; }
   body.sbar-on main:has(.pdp) { padding-bottom: 96px; }
 }
+/* Buy bar drop-down: purchase option and quantity groups */
+html .ob-sbar .bx-sbar-list li.ob-sbar-head { padding: 10px 14px 4px; border-top: 0; font: 700 10.5px/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+html .ob-sbar .bx-sbar-list li.ob-sbar-head + li { border-top: 0; }
+html .ob-sbar .bx-sbar-list li + li.ob-sbar-head { margin-top: 4px; border-top: 1px solid rgba(88, 15, 27, 0.14); padding-top: 12px; }
+html .ob-sbar .bx-sbar-list button:disabled { opacity: 0.55; cursor: not-allowed; }
+
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   html .ob-sbar .ob-sbar-prod { min-width: 220px; }
   html .ob-sbar .ob-sbar-pickwrap { flex-basis: 320px; }
