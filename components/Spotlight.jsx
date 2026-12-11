@@ -9,13 +9,13 @@ import { Arrow } from './Arrow';
 const T = {
   en: {
     ingredients: ['Shilajit', 'L-Citrulline', 'Panax ginseng', 'Zinc', 'Selenium', 'Sea moss', 'Black seed'],
-    alt: 'Himalayan Drop Shilajit Gummies Gold Edition tin, strawberry flavour', eyebrow: 'Gold Edition · Strawberry',
+    alt: 'Himalayan Drop Shilajit Gummies Gold Edition jar, strawberry flavour', eyebrow: 'Gold Edition · Strawberry',
     p: '500 mg of our shilajit in every serving, in a soft strawberry gummy with six companion ingredients. An easy way to keep the ritual when you are on the move.',
     facts: [['60', 'Gummies'], ['30', 'Servings'], ['2', 'Per serving']], aria: 'Ingredients', cta: 'Discover gummies',
   },
   da: {
     ingredients: ['Shilajit', 'L-citrullin', 'Panax ginseng', 'Zink', 'Selen', 'Sea moss', 'Sortkommen'],
-    alt: 'Himalayan Drop Shilajit Gummies Gold Edition dåse med jordbærsmag', eyebrow: 'Gold Edition · Jordbær',
+    alt: 'Himalayan Drop Shilajit Gummies Gold Edition krukke med jordbærsmag', eyebrow: 'Gold Edition · Jordbær',
     p: '500 mg af vores shilajit i hver portion, i en blød vingummi med jordbærsmag og seks aktive ingredienser. En nem måde at holde fast i ritualet, når du er på farten.',
     facts: [['60', 'Vingummi'], ['30', 'Portioner'], ['2', 'Pr. portion']], aria: 'Ingredienser', cta: 'Se shilajit vingummi',
   },

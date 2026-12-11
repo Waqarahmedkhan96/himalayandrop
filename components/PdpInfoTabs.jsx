@@ -96,7 +96,7 @@ export default function PdpInfoTabs({ product, kind, steps }) {
             aria-selected={tab === k}
             aria-controls={`ptab-p-${k}`}
             className={tab === k ? 'on' : ''}
-            onClick={() => setTab(k)}
+            onClick={() => { setTab(k); setOpen(-1); }}
           >
             <img src={`/images/icons3d/${ICON[k]}.webp`} alt="" width="30" height="30" decoding="async" />
             <span className="ptabs-name">{name}</span>
@@ -104,9 +104,9 @@ export default function PdpInfoTabs({ product, kind, steps }) {
         ))}
       </div>
       <div className="ptabs-panel" role="tabpanel" id={`ptab-p-${tab}`} aria-labelledby={`ptab-${tab}`}>
-        {tab === 'faq' ? (
+        {tab !== 'how' ? (
           <div className="ptabs-list">
-            {rows.faq.filter(Boolean).map((r, i) => (
+            {rows[tab].filter(Boolean).map((r, i) => (
               <div key={r.q} className={`ptabs-row ptabs-acc${open === i ? ' open' : ''}`}>
                 <h3>
                   <button type="button" aria-expanded={open === i} aria-controls={`pfaq-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>

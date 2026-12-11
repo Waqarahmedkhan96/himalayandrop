@@ -19,7 +19,7 @@ const guidesEn = {
       ['berry', 'Take two', 'Adults: chew 2 gummies daily. Two gummies make one serving.'],
       ['clock', 'Same time daily', 'With breakfast or your morning tea is easiest to remember.'],
       ['leaf', 'Chew well', 'Strawberry flavour with six companion ingredients. No water needed.'],
-      ['box', 'Close the tin', 'Keep it tightly closed, dry and below 25 °C, away from sunlight.'],
+      ['box', 'Close the jar', 'Keep it tightly closed, dry and below 25 °C, away from sunlight.'],
     ],
   },
   Drops: {
@@ -58,7 +58,7 @@ const guidesDa = {
       ['berry', 'Tag to', 'Voksne: tyg 2 vingummi dagligt. To vingummi er én portion.'],
       ['clock', 'Samme tid hver dag', 'Til morgenmaden eller din første kop te er nemmest at huske.'],
       ['leaf', 'Tyg grundigt', 'Jordbærsmag med seks aktive ingredienser. Intet vand nødvendigt.'],
-      ['box', 'Luk dåsen', 'Luk den godt, og opbevar den tørt under 25 °C, væk fra sollys.'],
+      ['box', 'Luk krukken', 'Luk den godt, og opbevar den tørt under 25 °C, væk fra sollys.'],
     ],
   },
   Dråber: {
