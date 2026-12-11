@@ -28,6 +28,7 @@ import { Icon } from './Icons';
 import RealIcon from './RealIcon';
 import { LabBar, PdpVideoCard } from './PdpReviews';
 import FormulaCard from './FormulaCard';
+import PdpInfoTabs from './PdpInfoTabs';
 import NutritionLabel from './NutritionLabel';
 import { howToSteps } from './HowToTabs';
 import { kindOf } from '@/lib/benefits';
@@ -135,11 +136,6 @@ export default function ProductView({ product }) {
     );
   };
 
-  const details = [
-    product.storage && { q: t.storage, a: product.storage, icon: 'storage' },
-    product.caution && { q: t.caution, a: product.caution, icon: 'caution' },
-  ].filter(Boolean);
-
   const f = applyLabel(product, lang).formula;
 
   // On the alcove layout the edition sits on its own line in gold italics,
@@ -243,27 +239,7 @@ export default function ProductView({ product }) {
           <LabBar />
           <PdpVideoCard product={product} kind={kind} />
           {f && <FormulaCard formula={f} kind={kind} />}
-          {steps && (
-            <div className="pdp-band pdp-how">
-              <div className="band-head">
-                <span className="band-ico"><RealIcon name="clock" size={26} /></span>
-                <h2>{t.how}</h2>
-              </div>
-              <ol className="band-steps">
-                {steps.map(([icon, title, text], i) => (
-                  <li key={title}>
-                    <span className="bs-ico"><RealIcon name={STEP_ICON[icon] || icon} size={32} /><i>{i + 1}</i></span>
-                    <span className="bs-txt"><strong>{title}</strong><span>{text}</span></span>
-                  </li>
-                ))}
-              </ol>
-              {product.directions && <p className="band-note how-dir"><Icon name="shield" size={14} /> {product.directions}</p>}
-              <div className="how-more"><Link href={`/how-to-use/#${kind}`} className="btn outline">{GUIDE[lang] || GUIDE.en} <Arrow /></Link></div>
-            </div>
-          )}
-          <div className="faq-list">
-            <Accordion items={details} idPrefix="pdp" />
-          </div>
+          <PdpInfoTabs product={product} kind={kind} steps={steps} />
         </div>
       </div>
       {zoom && <ImageLightbox slides={slides} index={index} onIndex={setIndex} onClose={() => setZoom(false)} labels={g} />}

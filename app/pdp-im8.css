@@ -120,3 +120,25 @@
 /* ── Accordion icons (Storage, Caution) ── */
 .faq-q-tx { display: inline-flex; align-items: center; gap: 12px; }
 .faq-ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(88, 15, 27, 0.07); color: var(--burgundy); }
+
+/* ── Tabbed card: How to use / Caution / FAQs ── */
+.ptabs { margin-top: 22px; border-radius: 20px; overflow: hidden; background: #fffdf9; box-shadow: 0 0 0 1px rgba(88, 15, 27, 0.22), 0 18px 40px -34px rgba(64, 1, 10, 0.5); min-width: 0; }
+.ptabs-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ptabs-bar button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 78px; padding: 12px 8px; border: 0; background: #fffdf9; color: var(--burgundy-ink, #3a0912); cursor: pointer; text-align: center; transition: background 0.25s; }
+.ptabs-bar button + button { box-shadow: inset 1px 0 0 var(--line); }
+.ptabs-bar button svg { color: var(--burgundy); opacity: 0.7; }
+.ptabs-name { font: 700 15.5px/1.2 var(--sans); }
+.ptabs-sub { font: 700 10.5px/1.2 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: #a07a2c; }
+.ptabs-bar button:hover { background: #fbf4e9; }
+.ptabs-bar button.on { background: #f4ebdd; box-shadow: none; }
+.ptabs-bar button.on svg { opacity: 1; }
+.ptabs-panel { background: #f4ebdd; padding: 8px 22px 20px; }
+.ptabs-list { margin: 0; }
+.ptabs-row { padding: 18px 0; }
+.ptabs-row + .ptabs-row { border-top: 1px solid rgba(88, 15, 27, 0.16); }
+.ptabs-row dt { display: flex; align-items: center; gap: 10px; font: 700 16.5px/1.35 var(--sans); color: var(--burgundy-ink, #3a0912); }
+.ptabs-row dt i { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--burgundy); color: var(--gold-soft, #e8d2a0); font: 700 12px/1 var(--sans); font-style: normal; }
+.ptabs-row dd { margin: 8px 0 0; font-size: 15.5px; line-height: 1.65; color: #5b4a4e; }
+.ptabs-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--burgundy); font: 700 15px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+@media (max-width: 420px) { .ptabs-bar button svg { display: none; } .ptabs-name { font-size: 14px; } .ptabs-sub { font-size: 9.5px; letter-spacing: 0.1em; } .ptabs-panel { padding: 4px 18px 18px; } }
+@media (min-width: 640px) { .ptabs-panel { padding: 10px 30px 24px; } }
