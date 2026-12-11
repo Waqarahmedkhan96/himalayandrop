@@ -398,3 +398,56 @@ html:root .abar strong { display: inline; }
 @media (prefers-reduced-motion: reduce) {
   html:root .abar li, html:root .abar li.is-prev { transform: none; transition: opacity 0.4s linear; }
 }
+
+/* ───────── Product page: wide first section, centre divider and the desktop buy bar ───────── */
+/* Buy bar inner layout (phone keeps the picker + Add) */
+.ob-sbar-in { display: flex; align-items: center; gap: 10px; width: 100%; }
+.ob-sbar-prod { display: none; }
+.ob-sbar-pickwrap { flex: 1; min-width: 0; display: flex; }
+.ob-sbar-pickwrap .bx-sbar-pick { flex: 1; }
+.ob-sbar-long { display: none; }
+@media (min-width: 1024px) {
+  /* Wider first section: almost edge to edge, two equal halves */
+  html .pdp > .container.pdp-grid { max-width: 1680px; padding-inline: 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px; position: relative; }
+  html .pdp--alcove .pdp-gallery { max-width: none; }
+  /* Thin line between the image and the text */
+  html .pdp > .container.pdp-grid::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(88, 15, 27, 0.13); pointer-events: none; }
+  html .pdp-info { max-width: 760px; }
+
+  /* The old small dark bar makes way for the full buy bar */
+  body:has(.ob-sbar) .sticky-buy { display: none; }
+  html .ob-sbar { display: block; position: fixed; z-index: 60; inset-inline: 0; bottom: 0; padding: 14px 48px; background: rgba(255, 250, 242, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(88, 15, 27, 0.14); box-shadow: 0 -16px 34px -22px rgba(42, 1, 7, 0.45); transform: translateY(110%); transition: transform 0.5s var(--ease); }
+  html .ob-sbar.on { transform: none; }
+  html .ob-sbar .ob-sbar-in { max-width: 1584px; margin: 0 auto; gap: 18px; }
+  html .ob-sbar .ob-sbar-prod { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+  html .ob-sbar .ob-sbar-prod img { width: 64px; height: 64px; flex: none; object-fit: contain; border-radius: 14px; background: var(--cream-2, #f1e7da); padding: 4px; box-shadow: inset 0 0 0 1px rgba(184, 143, 77, 0.3); }
+  html .ob-sbar .ob-sbar-prod span { display: grid; gap: 3px; min-width: 0; }
+  html .ob-sbar .ob-sbar-prod strong { font: 600 18px/1.25 var(--sans); color: var(--ink, #21161a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html .ob-sbar .ob-sbar-prod em { font: 600 15px/1.2 var(--sans); font-style: normal; color: var(--burgundy); }
+  html .ob-sbar .ob-sbar-pickwrap { flex: 0 1 400px; position: relative; }
+  html .ob-sbar .bx-sbar-pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 20px; text-align: start; border: 1.5px solid rgba(88, 15, 27, 0.55); border-radius: 18px; background: #fffaf2; color: var(--burgundy); cursor: pointer; }
+  html .ob-sbar .bx-sbar-txt { min-width: 0; display: grid; gap: 3px; }
+  html .ob-sbar .bx-sbar-txt strong { font: 700 15px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html .ob-sbar .bx-sbar-txt small { font: 500 13.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+  html .ob-sbar .bx-sbar-pick svg { flex: none; transition: transform 0.25s var(--ease); }
+  html .ob-sbar .bx-sbar-pick[aria-expanded='true'] svg { transform: rotate(180deg); }
+  html .ob-sbar .bx-sbar-add { flex: 0 1 440px; min-height: 60px; padding: 0 28px; border: 0; border-radius: 18px; background: var(--burgundy); color: #fff; font: 800 16px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.25s; }
+  html .ob-sbar .bx-sbar-add:hover { background: var(--maroon-ink, #2a0107); }
+  html .ob-sbar .bx-sbar-add:disabled { opacity: 0.7; cursor: progress; }
+  html .ob-sbar .ob-sbar-short { display: none; }
+  html .ob-sbar .ob-sbar-long { display: inline; }
+  html .ob-sbar .bx-sbar-list { position: absolute; inset-inline: 0; bottom: calc(100% + 10px); margin: 0; padding: 6px; list-style: none; border: 1.5px solid rgba(88, 15, 27, 0.4); border-radius: 18px; background: #fffaf2; box-shadow: 0 -20px 40px -20px rgba(42, 1, 7, 0.5); }
+  html .ob-sbar .bx-sbar-list li + li { border-top: 1px solid rgba(88, 15, 27, 0.1); }
+  html .ob-sbar .bx-sbar-list button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border: 0; border-radius: 12px; background: none; color: var(--burgundy); text-align: start; cursor: pointer; }
+  html .ob-sbar .bx-sbar-list li[aria-selected='true'] button, html .ob-sbar .bx-sbar-list button:hover { background: rgba(88, 15, 27, 0.07); }
+  html .ob-sbar .bx-sbar-list span { display: grid; gap: 3px; }
+  html .ob-sbar .bx-sbar-list strong { font: 700 14.5px/1.2 var(--sans); }
+  html .ob-sbar .bx-sbar-list em { font: 700 11px/1 var(--label); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: #7d5a22; }
+  html .ob-sbar .bx-sbar-list b { font: 700 14.5px/1 var(--sans); white-space: nowrap; }
+  body.sbar-on main:has(.pdp) { padding-bottom: 96px; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  html .ob-sbar .ob-sbar-prod { min-width: 220px; }
+  html .ob-sbar .ob-sbar-pickwrap { flex-basis: 320px; }
+  html .ob-sbar .bx-sbar-add { flex-basis: 280px; }
+}

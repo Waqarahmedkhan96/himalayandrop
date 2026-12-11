@@ -97,32 +97,75 @@ function TrustRow({ items }) {
   );
 }
 
-// Phone-only bar at the bottom while the real button is off screen.
-function StickyBar({ line, price, label, onAdd, busy }) {
+// Buy bar at the bottom of the screen.
+// Phone: shows while the real Add to cart button is off screen.
+// Computer (1024 px and up): always there, like a shop counter, until the footer.
+// Left: the product; right: the quantity drop-down and Add to cart.
+function StickyBar({ product, mode, t, qty, setQty, options, onAdd, busy }) {
   const [show, setShow] = useState(false);
+  const [open, setOpen] = useState(false);
   const [host, setHost] = useState(null);
+  const bar = useRef(null);
   useEffect(() => setHost(document.body), []);
   useEffect(() => {
     const cta = document.querySelector('.bx-cta');
     const foot = document.querySelector('footer');
-    if (!cta) return;
+    if (!cta) return undefined;
+    const wide = window.matchMedia('(min-width: 1024px)');
     let ctaIn = false;
     let atFoot = false;
-    const update = () => setShow(!ctaIn && !atFoot);
+    const update = () => setShow(!atFoot && (wide.matches || !ctaIn));
     const a = new IntersectionObserver(([e]) => { ctaIn = e.isIntersecting; update(); });
     a.observe(cta);
     const b = foot && new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; update(); });
     if (foot) b.observe(foot);
-    return () => { a.disconnect(); b?.disconnect(); };
+    wide.addEventListener('change', update);
+    return () => { a.disconnect(); b?.disconnect(); wide.removeEventListener('change', update); };
   }, []);
-  useEffect(() => { document.body.classList.toggle('sbar-on', show); return () => document.body.classList.remove('sbar-on'); }, [show]);
+  useEffect(() => { if (!show) setOpen(false); document.body.classList.toggle('sbar-on', show); return () => document.body.classList.remove('sbar-on'); }, [show]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const away = (e) => { if (bar.current && !bar.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
   if (!host) return null;
+  const cur = options.find((o) => o.n === qty) || options[0];
   return createPortal(
-    <div className={`bx-sbar ob-sbar${show ? ' on' : ''}`} aria-hidden={!show} inert={!show}>
-      <button type="button" className="bx-sbar-pick" onClick={() => document.querySelector('.ob')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-        <span className="bx-sbar-txt"><strong>{line}</strong><small>{price}</small></span>
-      </button>
-      <button type="button" className="bx-sbar-add" onClick={onAdd} disabled={busy}>{label}</button>
+    <div className={`bx-sbar ob-sbar${show ? ' on' : ''}`} aria-hidden={!show} inert={!show} ref={bar}>
+      <div className="ob-sbar-in">
+        <div className="ob-sbar-prod">
+          {product.image && <img src={product.image} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+          <span>
+            <strong>{product.title}</strong>
+            <em>{mode === 'sub' ? t.sub : t.once}</em>
+          </span>
+        </div>
+        <div className="ob-sbar-pickwrap">
+          {open && (
+            <ul className="bx-sbar-list" role="listbox" aria-label={t.qty}>
+              {options.map((o) => (
+                <li key={o.n} role="option" aria-selected={o.n === qty}>
+                  <button type="button" onClick={() => { setQty(o.n); setOpen(false); }}>
+                    <span><strong>{o.line}</strong>{o.tag && <em>{o.tag}</em>}</span>
+                    <b>{o.price}</b>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className="bx-sbar-pick" aria-haspopup="listbox" aria-expanded={open} aria-label={t.qty} onClick={() => setOpen((x) => !x)}>
+            <span className="bx-sbar-txt"><strong>{cur.line}</strong><small>{cur.sub}</small></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+          </button>
+        </div>
+        <button type="button" className="bx-sbar-add" onClick={onAdd} disabled={busy}>
+          <span className="ob-sbar-short">{t.addShort}</span>
+          <span className="ob-sbar-long">{mode === 'sub' ? t.subAdd : t.add}</span>
+        </button>
+      </div>
     </div>,
     host,
   );
@@ -172,7 +215,18 @@ export default function OfferBox({ product, offer }) {
 
   const add = () => addItem(product.variantId, qty, mode === 'sub' ? plan?.id || null : null);
   const supplyOf = (n) => fill(t.supply, { s: grams(size, n), d: offer.servings * n });
-  const jarLine = `${packs(qty)} · ${supplyOf(qty)}`;
+  // Choices for the buy bar: each quantity with its price for the chosen purchase option.
+  const priceFor = (n) => {
+    const o = base * n * (1 - tierPct(n) / 100);
+    return mode === 'sub' ? o * (1 - offer.firstPct / 100) : o;
+  };
+  const barOptions = TIERS.map(({ qty: n, pct }) => ({
+    n,
+    line: `${packs(n)} · ${supplyOf(n)}`,
+    sub: `${money(priceFor(n))} · ${fill(t.perServing, { p: money(priceFor(n) / (offer.servings * n)) })}`,
+    price: money(priceFor(n)),
+    tag: pct > 0 ? fill(t.tierSave, { pct }) : '',
+  }));
 
   const trust = [
     ['back', fill(t.trust.back, { d: guaranteeDays(product.handle) })],
@@ -183,7 +237,7 @@ export default function OfferBox({ product, offer }) {
   return (
     <div className="bx ob" data-mode={mode} ref={box}>
       {trustHost && createPortal(<TrustRow items={trust} />, trustHost)}
-      <StickyBar line={jarLine} price={money(total)} label={t.addShort} onAdd={add} busy={busy} />
+      <StickyBar product={product} mode={mode} t={t} qty={qty} setQty={setQty} options={barOptions} onAdd={add} busy={busy} />
 
       <p className="bx-label" id="ob-qty">{t.qty}</p>
       <div className="bx-qtys ob-qtys" role="radiogroup" aria-labelledby="ob-qty">
