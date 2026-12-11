@@ -80,8 +80,8 @@ function SocialIcon({ name }) {
     );
   }
   return (
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
-      <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z" />
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <path d="M16.6 3c.3 2.3 1.6 3.8 3.9 4v2.6a6.8 6.8 0 0 1-3.8-1.2v5.9c0 3.6-2.6 6.2-6.1 6.2a6 6 0 0 1-6.1-6c0-3.6 3-6.3 6.8-5.9v2.8c-1.9-.3-3.9.8-3.9 3.1 0 1.8 1.4 3.1 3.1 3.1 1.9 0 3.2-1.3 3.2-3.6V3Z" />
     </svg>
   );
 }
@@ -166,6 +166,8 @@ export default function Footer() {
 
           <p className="footer-fda">{t.fda}</p>
           <p className="disclaimer">{t.disclaimer}</p>
+          {/* Payment icons: on the Shopify store the theme lists the enabled payment methods in #hd-pay. */}
+          <div className="footer-pay" aria-label="Payment methods" ref={(el) => { const src = typeof document !== 'undefined' && document.getElementById('hd-pay'); if (el && src && !el.firstChild) el.innerHTML = src.innerHTML; }} />
           <div className="footer-bottom">
             <span suppressHydrationWarning><bdi dir="ltr">© 2019 Himalayan Drop.</bdi> {t.rights}</span>
             <span className="legal-links">{legal.map(([l, h]) => <Link key={l} href={h}>{l}</Link>)}<CookieSettingsLink /></span>

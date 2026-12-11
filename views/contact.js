@@ -1,6 +1,7 @@
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import Reveal from '@/components/Reveal';
+import { ReachAside, QuickAnswers } from '@/components/ContactReach';
 import { pageMeta } from '@/lib/seo';
 import { tr } from '@/lib/i18n';
 
@@ -81,27 +82,10 @@ export default function ContactView({ lang }) {
             <p className="muted">{t.req}</p>
             <ContactForm />
           </div>
-          <aside className="contact-aside" data-reveal="stagger">
-            {t.topics.map((x) => (
-              <div className="topic" key={x.t}>
-                <span className="topic-peak" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 19 9.5 8l3.5 6 2.5-4L21 19Z" /></svg>
-                </span>
-                <div>
-                  <h3>{x.t}</h3>
-                  <p>{x.d}</p>
-                </div>
-              </div>
-            ))}
-            <div className="topic dark">
-              <div>
-                <h3>{t.dk}</h3>
-                <p>{t.dkText}</p>
-              </div>
-            </div>
-          </aside>
+          <ReachAside />
         </div>
       </Reveal>
+      <QuickAnswers />
     </>
   );
 }
