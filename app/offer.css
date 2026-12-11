@@ -108,3 +108,12 @@ html .pdp-lab-go { color: var(--burgundy); }
 @media (min-width: 768px) { html .pdr.pdp-rate-m { display: none; } }
 @media (max-width: 767.98px) { html .pdr.pdp-rate-top { display: none; } }
 html .pdr-sep { flex-basis: 100%; width: 0; height: 0; background: none; }
+/* Desktop: the review line on one row */
+@media (min-width: 1100px) {
+  html .pdr.pdp-rate-top { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: 12.5px; }
+  html .pdr.pdp-rate-top strong { font-size: 13.5px; }
+  html .pdr.pdp-rate-top .pdr-stars { gap: 1px; }
+  html .pdr.pdp-rate-top .pdr-stars svg { width: 14px; height: 14px; }
+  html .pdr.pdp-rate-top .pdr-sep { flex: none; width: 1px; height: 15px; margin: 0 2px; background: rgba(88, 15, 27, .22); }
+  html .pdr.pdp-rate-top .rl-sample { font-size: 10.5px; }
+}
