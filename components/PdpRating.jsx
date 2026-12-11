@@ -16,6 +16,18 @@ function Star() {
   );
 }
 
+// On narrow screens the line stays on one row by hiding the soft words ("from", "Satisfied").
+function wrapFirst(text) {
+  const w = text.split(' ');
+  if (w.length < 3) return text;
+  return [<span className="pdr-x" key="x">{w[0]} </span>, w.slice(1).join(' ')];
+}
+function wrapMiddle(text) {
+  const w = text.split(' ');
+  if (w.length < 3) return text;
+  return [w[0] + ' ', <span className="pdr-x" key="x">{w.slice(1, -1).join(' ')} </span>, w[w.length - 1]];
+}
+
 export default function PdpRating({ className = '', lang: forced }) {
   const ctx = useLang();
   const lang = forced || ctx;
@@ -27,9 +39,9 @@ export default function PdpRating({ className = '', lang: forced }) {
     <Link href="/reviews/" className={`pdr ${className}`}>
       <span className="pdr-stars" aria-label={`${value} / 5`}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span>
       <strong>{value}</strong>
-      <span className="pdr-count">{(c.from || '{n} reviews').replace('{n}', RATING.count)}</span>
+      <span className="pdr-count">{wrapFirst((c.from || '{n} reviews').replace('{n}', RATING.count))}</span>
       <span className="pdr-sep" aria-hidden="true" />
-      <span className="pdr-cust">{(c.customers || '{n} customers').replace('{n}', customers)}</span>
+      <span className="pdr-cust">{wrapMiddle((c.customers || '{n} customers').replace('{n}', customers))}</span>
       {!RATING.verified && <em className="rl-sample">{c.sample}</em>}
     </Link>
   );
