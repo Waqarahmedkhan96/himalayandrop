@@ -17,7 +17,7 @@ import { useLang } from './LangProvider';
 
 const T = {
   en: {
-    qty: 'Select Quantity', units: { jar: ['Jar', 'Jars'], tin: ['Tin', 'Tins'], bottle: ['Bottle', 'Bottles'] }, supply: '{s} · {d} servings', tierSave: 'Save {pct}%',
+    qty: 'Select Quantity', units: { jar: ['Jar', 'Jars'], tin: ['Tin', 'Tins'], bottle: ['Bottle', 'Bottles'] }, supply: '{d} servings', tierSave: 'Save {pct}%',
     type: 'Purchase Options',
     sub: 'Subscribe & Save', save: 'Save {pct}%', ships: 'Ships every {d} days', perServing: '{p} / serving', firstOrder: 'first order',
     perks: [
@@ -35,7 +35,7 @@ const T = {
     trust: { back: '{d}-Day Money Back', shipSub: 'Free Shipping', shipOnce: 'Free delivery over {kr}\u00a0kr', cancel: 'Cancel Anytime' },
   },
   da: {
-    qty: 'Vælg mængde', units: { jar: ['krukke', 'krukker'], tin: ['dåse', 'dåser'], bottle: ['flaske', 'flasker'] }, supply: '{s} · {d} portioner', tierSave: 'Spar {pct} %',
+    qty: 'Vælg mængde', units: { jar: ['krukke', 'krukker'], tin: ['dåse', 'dåser'], bottle: ['flaske', 'flasker'] }, supply: '{d} portioner', tierSave: 'Spar {pct} %',
     type: 'Købsmuligheder',
     sub: 'Abonnér & Spar', save: 'Spar {pct} %', ships: 'Sendes hver {d}. dag', perServing: '{p} / portion', firstOrder: 'første ordre',
     perks: [
