@@ -26,9 +26,10 @@ import { applyLabel } from '@/lib/labels';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import RealIcon from './RealIcon';
-import PdpReviews, { LabBar } from './PdpReviews';
+import { LabBar, PdpVideoCard } from './PdpReviews';
+import FormulaCard from './FormulaCard';
+import PdpInfoTabs from './PdpInfoTabs';
 import NutritionLabel from './NutritionLabel';
-import { FORMULA_KEYS } from '@/lib/labdata';
 import { howToSteps } from './HowToTabs';
 import { kindOf } from '@/lib/benefits';
 import { useLang } from './LangProvider';
@@ -135,12 +136,6 @@ export default function ProductView({ product }) {
     );
   };
 
-  const details = [
-    product.storage && { q: t.storage, a: product.storage },
-    product.caution && { q: t.caution, a: product.caution },
-    { q: t.lab, a: t.labText },
-  ].filter(Boolean);
-
   const f = applyLabel(product, lang).formula;
 
   // On the alcove layout the edition sits on its own line in gold italics,
@@ -242,59 +237,9 @@ export default function ProductView({ product }) {
             </div>
           )}
           <LabBar />
-          <PdpReviews product={product} kind={kind} />
-          {f && (
-            <div className={`pdp-band pdp-ing ${f.rows.length === 1 ? 'single' : ''}`}>
-              <div className="band-head">
-                <span className="band-ico"><RealIcon name="leaf" size={26} /></span>
-                <h2>{f.title}</h2>
-                <span className="band-tag">{f.serving}</span>
-              </div>
-              {f.rows.length === 1 ? (
-                <div className="ing-single">
-                  <span className="ing-jar"><RealIcon name="jar" size={40} /></span>
-                  <div>
-                    <strong>{f.rows[0][0]}</strong>
-                    <span>{t.nothing}</span>
-                  </div>
-                  <b><bdi>{f.rows[0][1]}</bdi></b>
-                </div>
-              ) : (
-                <ul className="ing-list" aria-label={`${t.ingredient} / ${t.amount}`}>
-                  {f.rows.map(([n, a], i) => (
-                    <li key={n}>
-                      <span className="ing-ico"><RealIcon name={(FORMULA_KEYS[kind] || [])[i] || 'leaf'} size={26} /></span>
-                      <span className="ing-name">{n}</span>
-                      <span className="ing-dots" aria-hidden="true" />
-                      <b><bdi>{a}</bdi></b>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {f.note && <p className="band-note">*{f.note}</p>}
-            </div>
-          )}
-          {steps && (
-            <div className="pdp-band pdp-how">
-              <div className="band-head">
-                <span className="band-ico"><RealIcon name="clock" size={26} /></span>
-                <h2>{t.how}</h2>
-              </div>
-              <ol className="band-steps">
-                {steps.map(([icon, title, text], i) => (
-                  <li key={title}>
-                    <span className="bs-ico"><RealIcon name={STEP_ICON[icon] || icon} size={32} /><i>{i + 1}</i></span>
-                    <span className="bs-txt"><strong>{title}</strong><span>{text}</span></span>
-                  </li>
-                ))}
-              </ol>
-              {product.directions && <p className="band-note how-dir"><Icon name="shield" size={14} /> {product.directions}</p>}
-              <div className="how-more"><Link href={`/how-to-use/#${kind}`} className="btn outline">{GUIDE[lang] || GUIDE.en} <Arrow /></Link></div>
-            </div>
-          )}
-          <div className="faq-list">
-            <Accordion items={details} idPrefix="pdp" />
-          </div>
+          <PdpVideoCard product={product} kind={kind} />
+          {f && <FormulaCard formula={f} kind={kind} />}
+          <PdpInfoTabs product={product} kind={kind} steps={steps} />
         </div>
       </div>
       {zoom && <ImageLightbox slides={slides} index={index} onIndex={setIndex} onClose={() => setZoom(false)} labels={g} />}

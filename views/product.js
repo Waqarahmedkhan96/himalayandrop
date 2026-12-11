@@ -10,6 +10,7 @@ import PdpBenefits from '@/components/PdpBenefits';
 import HarvestPhoto from '@/components/HarvestPhoto';
 import JsonLd from '@/components/JsonLd';
 import { OriginProvider } from '@/components/OriginContext';
+import ReviewSpotlight from '@/components/PdpReviews';
 import { ProofStrip, ProductReviews, Guarantee, ProductFaq, StickyBuy, RefreshOnLoad } from '@/components/ProductSections';
 import { faqItems } from '@/lib/pdp';
 import { getProduct, getProducts, isShopifyConnected } from '@/lib/shopify';
@@ -90,6 +91,7 @@ export default async function ProductPageView({ lang, handle }) {
       <JsonLd data={faqLd} />
     <OriginProvider handle={handle}>
       <ProductView product={product} />
+      <ReviewSpotlight product={product} kind={kind} />
       <ProofStrip handle={product.handle} />
       <LabSpotlight product={product} />
       <CertTabs cream />

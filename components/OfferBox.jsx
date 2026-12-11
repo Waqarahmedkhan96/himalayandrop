@@ -101,7 +101,7 @@ function TrustRow({ items }) {
 // Phone: shows while the real Add to cart button is off screen.
 // Computer (1024 px and up): always there, like a shop counter, until the footer.
 // Left: the product; right: the quantity drop-down and Add to cart.
-function StickyBar({ product, mode, t, qty, setQty, options, onAdd, busy }) {
+function StickyBar({ product, mode, setMode, canSub, subTag, modePrice, t, qty, setQty, options, onAdd, busy }) {
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(false);
   const [host, setHost] = useState(null);
@@ -145,7 +145,17 @@ function StickyBar({ product, mode, t, qty, setQty, options, onAdd, busy }) {
         </div>
         <div className="ob-sbar-pickwrap">
           {open && (
-            <ul className="bx-sbar-list" role="listbox" aria-label={t.qty}>
+            <ul className="bx-sbar-list" aria-label={t.type}>
+              <li className="ob-sbar-head" aria-hidden="true">{t.type}</li>
+              {[['sub', t.sub, canSub ? subTag : t.soon], ...(product.requiresPlan ? [] : [['once', t.once, '']])].map(([m, name, tag]) => (
+                <li key={m} role="option" aria-selected={mode === m} aria-disabled={m === 'sub' && !canSub}>
+                  <button type="button" disabled={m === 'sub' && !canSub} onClick={() => { setMode(m); setOpen(false); }}>
+                    <span><strong>{name}</strong>{tag && <em>{tag}</em>}</span>
+                    <b>{modePrice(m)}</b>
+                  </button>
+                </li>
+              ))}
+              <li className="ob-sbar-head" aria-hidden="true">{t.qty}</li>
               {options.map((o) => (
                 <li key={o.n} role="option" aria-selected={o.n === qty}>
                   <button type="button" onClick={() => { setQty(o.n); setOpen(false); }}>
@@ -157,7 +167,7 @@ function StickyBar({ product, mode, t, qty, setQty, options, onAdd, busy }) {
             </ul>
           )}
           <button type="button" className="bx-sbar-pick" aria-haspopup="listbox" aria-expanded={open} aria-label={t.qty} onClick={() => setOpen((x) => !x)}>
-            <span className="bx-sbar-txt"><strong>{cur.line}</strong><small>{cur.sub}</small></span>
+            <span className="bx-sbar-txt"><strong>{mode === 'sub' ? t.sub : t.once}</strong><small>{cur.line} · {cur.price}</small></span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
           </button>
         </div>
@@ -237,7 +247,7 @@ export default function OfferBox({ product, offer }) {
   return (
     <div className="bx ob" data-mode={mode} ref={box}>
       {trustHost && createPortal(<TrustRow items={trust} />, trustHost)}
-      <StickyBar product={product} mode={mode} t={t} qty={qty} setQty={setQty} options={barOptions} onAdd={add} busy={busy} />
+      <StickyBar product={product} mode={mode} setMode={setMode} canSub={canSub} subTag={fill(t.save, { pct: offer.firstPct })} modePrice={(m) => money(m === 'sub' ? first : once)} t={t} qty={qty} setQty={setQty} options={barOptions} onAdd={add} busy={busy} />
 
       <p className="bx-label" id="ob-qty">{t.qty}</p>
       <div className="bx-qtys ob-qtys" role="radiogroup" aria-labelledby="ob-qty">
