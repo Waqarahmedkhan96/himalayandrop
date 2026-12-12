@@ -2429,12 +2429,16 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
 .cg-scene { position: relative; display: block; aspect-ratio: 900 / 1140; overflow: hidden; }
 .cg-niche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
 /* Stone slab under the resin jars only; the other packs stand on the niche floor */
-.cg-plinth { position: absolute; left: 50%; bottom: 17.5%; width: 55.5%; height: auto; transform: translateX(-50%); display: block; user-select: none; }
-.cg-pshadow { position: absolute; left: 50%; bottom: 16.2%; width: 62%; height: 2.8%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(60, 34, 16, .45), rgba(60, 34, 16, 0)); }
-.cg-shadow { position: absolute; left: 50%; bottom: 22.6%; width: calc(var(--pw) * 1.08); height: 2.6%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(30, 14, 8, .5), rgba(30, 14, 8, 0)); }
-.cg-pack { position: absolute; left: 50%; bottom: 23.4%; width: var(--pw); height: auto; transform: translateX(-50%); display: block; user-select: none; filter: drop-shadow(0 2px 3px rgba(40, 22, 10, .28)); }
-.cg-scene.no-base .cg-pack { bottom: 19.6%; }
-.cg-scene.no-base .cg-shadow { bottom: 18.9%; }
+.cg-plinth { position: absolute; left: 50%; bottom: 20.9%; width: 62%; height: auto; transform: translateX(-50%); display: block; user-select: none; }
+.cg-pshadow { position: absolute; left: 50%; bottom: 20.2%; width: 68%; height: 2.8%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(60, 34, 16, .45), rgba(60, 34, 16, 0)); }
+.cg-shadow { position: absolute; left: 50%; bottom: 30.3%; width: calc(var(--pw) * 1.08); height: 2.6%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(30, 14, 8, .5), rgba(30, 14, 8, 0)); }
+.cg-pack { position: absolute; left: 50%; bottom: 30.7%; width: var(--pw); height: auto; transform: translateX(-50%); display: block; user-select: none; filter: drop-shadow(0 2px 3px rgba(40, 22, 10, .28)); }
+.cg-scene.no-base .cg-pack { bottom: 23%; }
+.cg-scene.no-base .cg-shadow { bottom: 22.5%; }
+/* soft shadow the pack casts on the back wall (light from upper left) */
+.cg-wshadow { position: absolute; left: 50%; bottom: 31%; width: calc(var(--pw) * 1.05); height: 30%; transform: translateX(-34%); background: radial-gradient(closest-side, rgba(70, 40, 18, .17), rgba(70, 40, 18, 0)); filter: blur(4px); pointer-events: none; }
+.cg-scene.no-base .cg-wshadow { bottom: 23.5%; }
+.cg-scene.is-wine .cg-wshadow { background: radial-gradient(closest-side, rgba(25, 0, 4, .35), rgba(25, 0, 4, 0)); }
 
 .cg-info { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 12px 0; }
 .cg-info h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: var(--burgundy); white-space: nowrap; }
