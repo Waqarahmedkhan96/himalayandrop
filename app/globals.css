@@ -2426,13 +2426,15 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
 .cg-track::-webkit-scrollbar { display: none; }
 .cg-track.is-drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .cg-card { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
-.cg-scene { position: relative; display: block; aspect-ratio: 1236 / 1280; overflow: hidden; }
+.cg-scene { position: relative; display: block; aspect-ratio: 900 / 1140; overflow: hidden; }
 .cg-niche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
-/* Round plinth standing on the travertine ledge; the pack stands on the plinth */
-.cg-plinth { position: absolute; left: 50%; bottom: 9.8%; width: 48%; height: auto; transform: translateX(-50%); display: block; user-select: none; }
-.cg-pshadow { position: absolute; left: 50%; bottom: 7.9%; width: 56%; height: 5.5%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(60, 34, 16, .38), rgba(60, 34, 16, 0)); }
-.cg-shadow { position: absolute; left: 50%; bottom: 21.2%; width: calc(var(--pw) * 1.06); height: 3.4%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(30, 14, 8, .5), rgba(30, 14, 8, 0)); }
-.cg-pack { position: absolute; left: 50%; bottom: 22.5%; width: var(--pw); height: auto; transform: translateX(-50%); display: block; user-select: none; filter: drop-shadow(0 2px 3px rgba(40, 22, 10, .28)); }
+/* Stone slab under the resin jars only; the other packs stand on the niche floor */
+.cg-plinth { position: absolute; left: 50%; bottom: 17.5%; width: 55.5%; height: auto; transform: translateX(-50%); display: block; user-select: none; }
+.cg-pshadow { position: absolute; left: 50%; bottom: 16.2%; width: 62%; height: 2.8%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(60, 34, 16, .45), rgba(60, 34, 16, 0)); }
+.cg-shadow { position: absolute; left: 50%; bottom: 22.6%; width: calc(var(--pw) * 1.08); height: 2.6%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(30, 14, 8, .5), rgba(30, 14, 8, 0)); }
+.cg-pack { position: absolute; left: 50%; bottom: 23.4%; width: var(--pw); height: auto; transform: translateX(-50%); display: block; user-select: none; filter: drop-shadow(0 2px 3px rgba(40, 22, 10, .28)); }
+.cg-scene.no-base .cg-pack { bottom: 19.6%; }
+.cg-scene.no-base .cg-shadow { bottom: 18.9%; }
 
 .cg-info { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 12px 0; }
 .cg-info h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: var(--burgundy); white-space: nowrap; }

@@ -42,15 +42,15 @@ const T = {
 // on it at a shared baseline. w = pack width as a share of the alcove plate,
 // chosen so the packs read at matched heights.
 const NICHE = { wine: '/images/shelf/niche-wine.webp', ivory: '/images/shelf/niche-ivory.webp' };
-// Burgundy alcove gets a travertine plinth, ivory alcoves a burgundy-marble one.
-const PLINTH = { wine: '/images/shelf/plinth-stone.webp', ivory: '/images/shelf/plinth-wine.webp' };
+// Only the resin jars get a stone slab: burgundy slab in the burgundy alcove, travertine in the ivory one.
+const SLAB = { wine: '/images/shelf/slab-wine.webp', stone: '/images/shelf/slab-stone.webp' };
 // w = pack width as a share of the alcove plate (packs read at matched heights).
 const SCENE = {
-  'shilajit-gold-resin': { niche: 'wine', pack: '/images/shelf/gold.webp', w: 43, ar: '1006 / 872' },
-  'shilajit-silver-resin': { niche: 'ivory', pack: '/images/shelf/silver.webp', w: 43, ar: '1002 / 864' },
-  'shilajit-gummies': { niche: 'ivory', pack: '/images/shelf/gummies.webp', w: 25.5, ar: '514 / 900' },
+  'shilajit-gold-resin': { niche: 'wine', base: 'wine', pack: '/images/shelf/gold.webp', w: 41, ar: '1006 / 872' },
+  'shilajit-silver-resin': { niche: 'ivory', base: 'stone', pack: '/images/shelf/silver.webp', w: 41, ar: '1002 / 864' },
+  'shilajit-gummies': { niche: 'ivory', pack: '/images/shelf/gummies.webp', w: 26.5, ar: '514 / 900' },
   'shilajit-drops': { niche: 'ivory', pack: '/images/shelf/drops.webp', w: 18, ar: '497 / 1454' },
-  'shilajit-capsules': { niche: 'ivory', pack: '/images/shelf/capsules.webp', w: 22.5, ar: '414 / 847' },
+  'shilajit-capsules': { niche: 'ivory', pack: '/images/shelf/capsules.webp', w: 22, ar: '414 / 847' },
 };
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -179,10 +179,10 @@ export default function CollectionGallery({ products }) {
             const price = p.amount != null ? formatMoney(p.amount, p.currency) : p.price;
             return (
               <article className={`cg-card${p.i >= view.first && p.i < view.first + view.per ? ' is-on' : ''}`} key={p.handle} aria-labelledby={`cg-${p.handle}`}>
-                <Link href={href} className={`cg-scene${s.niche === 'wine' ? ' is-wine' : ''}`} tabIndex={-1} aria-hidden="true" style={{ '--pw': `${s.w}%` }}>
-                  <img className="cg-niche" src={NICHE[s.niche] || NICHE.ivory} alt="" width="1236" height="1280" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
-                  <span className="cg-pshadow" />
-                  <img className="cg-plinth" src={PLINTH[s.niche] || PLINTH.ivory} alt="" width="1000" height="384" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                <Link href={href} className={`cg-scene${s.niche === 'wine' ? ' is-wine' : ''}${s.base ? '' : ' no-base'}`} tabIndex={-1} aria-hidden="true" style={{ '--pw': `${s.w}%` }}>
+                  <img className="cg-niche" src={NICHE[s.niche] || NICHE.ivory} alt="" width="900" height="1140" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                  {s.base && <span className="cg-pshadow" />}
+                  {s.base && <img className="cg-plinth" src={SLAB[s.base]} alt="" width="600" height="104" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />}
                   <span className="cg-shadow" />
                   <img className="cg-pack" src={s.pack} alt="" style={{ aspectRatio: s.ar }} loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
                 </Link>
