@@ -4,7 +4,7 @@ import Hero from '@/components/Hero';
 import ProofThread from '@/components/ProofThread';
 import CertRidge from '@/components/CertRidge';
 import TopSection from '@/components/TopSection';
-import HomeProductsSwitch from '@/components/HomeProductsSwitch';
+import CollectionGallery from '@/components/CollectionGallery';
 import BrandCompare from '@/components/BrandCompare';
 import HomeReviews from '@/components/HomeReviews';
 import CertTabs from '@/components/CertTabs';
@@ -49,7 +49,7 @@ export default async function HomeView({ lang }) {
           <CertRidge />
         </div>
       </TopSection>
-      <HomeProductsSwitch products={products} />
+      <CollectionGallery products={products} />
       <HomeBundlesMD bundles={top3} />
       <HomeReviews />
       <BenefitsExplorer />

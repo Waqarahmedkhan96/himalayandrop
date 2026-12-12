@@ -187,8 +187,3 @@ html .hr-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--frame, 20px); 
 .cg-details { margin-top: 8px; width: 100%; max-width: 300px; height: 46px; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(33, 22, 26, 0.28); color: var(--burgundy-ink); font: 700 13px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
 .cg-details:hover { background: rgba(255, 255, 255, 0.55); }
 .cg-details:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-@media (min-width: 1001px) {
-  html .cg-in { height: calc(1100 * var(--u)); }
-  html .cg-progress { top: calc(1062 * var(--u)); }
-  html .cg-details { margin-top: calc(10 * var(--u)); max-width: none; width: calc(307 * var(--u)); height: calc(50 * var(--u)); font-size: calc(15 * var(--u)); }
-}

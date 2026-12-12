@@ -2406,8 +2406,8 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
 /* ───────── Home collection gallery: the reference alcoves on a travertine shelf ─────────
    Desktop is laid out on the reference's own 1536 px grid (--u = 1 reference px),
    so the plates, type and controls keep their exact proportions at any width. */
-.cg { container-type: inline-size; position: relative; overflow: hidden; background: var(--cream-2); }
-.cg-in { --u: calc(100cqw / 1536); position: relative; isolation: isolate; background: var(--cream-2); }
+.cg { container-type: inline-size; position: relative; overflow: hidden; background: #f0dbc5; }
+.cg-in { position: relative; isolation: isolate; background: #f0dbc5; }
 .cg-head { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 16px; padding: 44px var(--gutter) 6px; pointer-events: none; }
 .cg-head > * { pointer-events: auto; }
 .cg-eyebrow { display: block; font-family: var(--label); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-shadow); }
@@ -2426,12 +2426,13 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
 .cg-track::-webkit-scrollbar { display: none; }
 .cg-track.is-drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .cg-card { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
-.cg-scene { position: relative; display: block; aspect-ratio: 1024 / 1200;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8%); mask-image: linear-gradient(180deg, transparent 0, #000 8%); }
-.cg-scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
-.cg-num { position: absolute; left: var(--nx); top: var(--ny); font-family: var(--display); font-size: 17px; line-height: 1; letter-spacing: .04em; color: var(--gold-shadow); direction: ltr; }
-.cg-num::after { content: ''; display: block; width: 1.25em; height: 1px; margin-top: .55em; background: currentColor; }
-.cg-scene.is-wine .cg-num { color: var(--gold); }
+.cg-scene { position: relative; display: block; aspect-ratio: 1242 / 1254; overflow: hidden; }
+.cg-niche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+/* One travertine shelf: the tile repeats seamlessly, so neighbouring cards join into one slab */
+.cg-slab { position: absolute; left: 0; right: 0; top: 82.5%; height: 14%; background: url(/images/shelf/slab.webp) 0 0 / 100% 100% no-repeat; }
+.cg-slab::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 26%; background: linear-gradient(180deg, rgba(92, 62, 36, .24), rgba(92, 62, 36, 0)); }
+.cg-shadow { position: absolute; left: 50%; bottom: 12.4%; width: calc(var(--pw) * 1.08); height: 3.6%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(48, 28, 14, .42), rgba(48, 28, 14, 0)); }
+.cg-pack { position: absolute; left: 50%; bottom: 13.6%; width: var(--pw); height: auto; transform: translateX(-50%); display: block; user-select: none; filter: drop-shadow(0 1px 1.5px rgba(40, 24, 12, .3)); }
 
 .cg-info { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 12px 0; }
 .cg-info h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: var(--burgundy); white-space: nowrap; }
@@ -2474,32 +2475,23 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
   .cg-count { margin-inline-end: 12px; }
 }
 
-/* Desktop: the reference grid, 3 alcoves across, one reference px = var(--u) */
+/* Laptop: three alcoves across. Wide screens: the whole shelf, all five at once. */
 @media (min-width: 1001px) {
-  .cg-in { height: calc(1024 * var(--u)); padding: 0; }
-  .cg-head { position: absolute; inset: 0 0 auto 0; height: 0; padding: 0; display: block; }
-  .cg-titles { position: absolute; left: calc(105 * var(--u)); top: calc(44 * var(--u)); }
-  [dir='rtl'] .cg-titles { left: auto; right: calc(105 * var(--u)); }
-  .cg-eyebrow { font-size: calc(15.5 * var(--u)); letter-spacing: .16em; line-height: 1.2; }
-  .cg-head h2 { margin-top: calc(6 * var(--u)); font-size: calc(88 * var(--u)); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
-  .cg-head p { margin-top: calc(6 * var(--u)); font-size: calc(24.5 * var(--u)); line-height: 1.2; letter-spacing: -.005em; }
-  .cg-controls { position: absolute; right: calc(72 * var(--u)); top: calc(80 * var(--u)); margin: 0; gap: calc(12 * var(--u)); }
-  [dir='rtl'] .cg-controls { right: auto; left: calc(72 * var(--u)); }
-  .cg-count { margin-inline-end: calc(18 * var(--u)); font-size: calc(14.5 * var(--u)); letter-spacing: .1em; }
-  .cg-arrow { width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-width: calc(1.5 * var(--u)); }
-  .cg-track { position: absolute; left: 0; right: 0; top: calc(140 * var(--u)); }
-  .cg-in { background: url(/images/collection/wall-top.webp) 0 0 / 100% auto no-repeat, url(/images/collection/wall-bottom.webp) 0 calc(740 * var(--u)) / 100% auto no-repeat, #f1e7da; }
-  .cg-card { flex-basis: calc(512 * var(--u)); }
-  .cg-scene { height: calc(600 * var(--u)); aspect-ratio: auto;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(36 * var(--u))); mask-image: linear-gradient(180deg, transparent 0, #000 calc(36 * var(--u))); }
-  .cg-num { font-size: calc(21 * var(--u)); }
-  .cg-info { padding: calc(10 * var(--u)) 0 0; transform: translateX(calc(var(--dx) * var(--u))); }
-  .cg-info h3 { font-size: calc(38 * var(--u)); line-height: 1.08; }
-  .cg-info p { margin-top: calc(4 * var(--u)); font-size: calc(18.5 * var(--u)); }
-  .cg-price { margin-top: calc(10 * var(--u)); font-size: calc(36.5 * var(--u)); line-height: 1.05; }
-  .cg-shop { margin-top: calc(15 * var(--u)); max-width: none; width: calc(307 * var(--u)); height: calc(56 * var(--u)); font-size: calc(19.5 * var(--u)); }
-  .cg-progress { position: absolute; left: 50%; top: calc(980 * var(--u)); width: calc(397 * var(--u)); height: calc(3 * var(--u)); margin: 0; transform: translateX(-50%); }
+  .cg-head { padding: 56px 48px 18px; align-items: flex-end; }
+  .cg-head h2 { font-size: 56px; }
+  .cg-controls { margin-top: 0; }
+  .cg-card { flex-basis: calc(100% / 3); }
+  .cg-info { transform: none; }
+  .cg-in { padding-bottom: 48px; }
 }
+@media (min-width: 1400px) {
+  .cg-card { flex-basis: 20%; }
+  .cg-info h3, .cg-price { font-size: 28px; }
+  .cg-info p { font-size: 14px; }
+}
+/* Everything fits: no arrows, counter or progress bar */
+.cg.is-all .cg-controls, .cg.is-all .cg-progress { display: none; }
+.cg.is-all .cg-track { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .cg-shop, .cg-shop svg, .cg-progress span { transition: none; } }
 
 /* ───────── Product page on the alcove stage (Gold Resin) ───────── */

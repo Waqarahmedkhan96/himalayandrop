@@ -37,15 +37,17 @@ const T = {
     detail: ['إصدار الهيمالايا الذهبي · 30 غ', 'سكردو الفاخر · 30 غ', 'فراولة · 60 علكة', 'بيلسان · 30 مل', 'تركيبة يومية · 60 كبسولة'] },
 };
 
-// Each product's display plate: one third of the reference artwork (alcove,
-// shelf and props) at 1:1, with the real pack standing on the same footprint.
-// x/y place the alcove number on the back wall, as a share of the plate.
+// One alcove design repeated (burgundy for the flagship resin, ivory for the
+// rest), one continuous travertine shelf, and the real pack cut-outs standing
+// on it at a shared baseline. w = pack width as a share of the alcove plate,
+// chosen so the packs read at matched heights.
+const NICHE = { wine: '/images/shelf/niche-wine.webp', ivory: '/images/shelf/niche-ivory.webp' };
 const SCENE = {
-  'shilajit-gold-resin': { img: '/images/collection/gold.webp', x: 30.3, y: 24.6, dx: 18, wine: true },
-  'shilajit-silver-resin': { img: '/images/collection/silver.webp', x: 21.3, y: 24.6, dx: 1 },
-  'shilajit-gummies': { img: '/images/collection/gummies.webp', x: 14.9, y: 24.6, dx: -10 },
-  'shilajit-drops': { img: '/images/collection/drops.webp', x: 13.4, y: 24.6, dx: -10 },
-  'shilajit-capsules': { img: '/images/collection/capsules.webp', x: 12.6, y: 24.6, dx: -10 },
+  'shilajit-gold-resin': { niche: 'wine', pack: '/images/shelf/gold.webp', w: 64, ar: '1438 / 815' },
+  'shilajit-silver-resin': { niche: 'ivory', pack: '/images/shelf/silver.webp', w: 64, ar: '1416 / 813' },
+  'shilajit-gummies': { niche: 'ivory', pack: '/images/shelf/gummies.webp', w: 28.5, ar: '514 / 900' },
+  'shilajit-drops': { niche: 'ivory', pack: '/images/shelf/drops.webp', w: 35.5, ar: '668 / 935' },
+  'shilajit-capsules': { niche: 'ivory', pack: '/images/shelf/capsules.webp', w: 37, ar: '723 / 940' },
 };
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -137,7 +139,7 @@ export default function CollectionGallery({ products }) {
   const status = t.status.replace('{a}', view.first + 1).replace('{b}', last).replace('{n}', n);
 
   return (
-    <section id="collection" className="cg" aria-labelledby="cg-title">
+    <section id="collection" className={`cg${atStart && atEnd ? ' is-all' : ''}`} aria-labelledby="cg-title">
       <div className="cg-in">
         <header className="cg-head">
           <div className="cg-titles">
@@ -174,11 +176,13 @@ export default function CollectionGallery({ products }) {
             const price = p.amount != null ? formatMoney(p.amount, p.currency) : p.price;
             return (
               <article className={`cg-card${p.i >= view.first && p.i < view.first + view.per ? ' is-on' : ''}`} key={p.handle} aria-labelledby={`cg-${p.handle}`}>
-                <Link href={href} className={`cg-scene${s.wine ? ' is-wine' : ''}`} tabIndex={-1} aria-hidden="true" style={{ '--nx': `${s.x}%`, '--ny': `${s.y}%` }}>
-                  <img src={s.img} alt="" width="1024" height="1200" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
-                  <span className="cg-num">{pad(p.i + 1)}</span>
+                <Link href={href} className={`cg-scene${s.niche === 'wine' ? ' is-wine' : ''}`} tabIndex={-1} aria-hidden="true" style={{ '--pw': `${s.w}%` }}>
+                  <img className="cg-niche" src={NICHE[s.niche] || NICHE.ivory} alt="" width="1242" height="1254" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                  <span className="cg-slab" />
+                  <span className="cg-shadow" />
+                  <img className="cg-pack" src={s.pack} alt="" style={{ aspectRatio: s.ar }} loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
                 </Link>
-                <div className="cg-info" dir={rtl ? 'rtl' : undefined} style={{ '--dx': s.dx || 0 }}>
+                <div className="cg-info" dir={rtl ? 'rtl' : undefined}>
                   <h3 id={`cg-${p.handle}`}>{t.names[p.i]}</h3>
                   <p>{t.detail[p.i]}</p>
                   <b className="cg-price">{t.from ? `${t.from} ${price}` : price}</b>
