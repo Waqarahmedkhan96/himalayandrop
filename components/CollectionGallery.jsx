@@ -45,12 +45,19 @@ const NICHE = { wine: '/images/shelf/niche-wine.webp', ivory: '/images/shelf/nic
 // Only the resin jars get a stone slab: burgundy slab in the burgundy alcove, travertine in the ivory one.
 const SLAB = { wine: '/images/shelf/slab-wine.webp', stone: '/images/shelf/slab-stone.webp' };
 // w = pack width as a share of the alcove plate (packs read at matched heights).
+// Props that belong to each product, standing on the shelf in front: [image, centre x %, width %, bottom %]
+const P = (n) => `/images/shelf/p-${n}.webp`;
 const SCENE = {
-  'shilajit-gold-resin': { niche: 'wine', base: 'wine', pack: '/images/shelf/gold.webp', w: 41, ar: '1006 / 872' },
-  'shilajit-silver-resin': { niche: 'ivory', base: 'stone', pack: '/images/shelf/silver.webp', w: 41, ar: '1002 / 864' },
-  'shilajit-gummies': { niche: 'ivory', pack: '/images/shelf/gummies.webp', w: 26.5, ar: '514 / 900' },
-  'shilajit-drops': { niche: 'ivory', pack: '/images/shelf/drops.webp', w: 18, ar: '497 / 1454' },
-  'shilajit-capsules': { niche: 'ivory', pack: '/images/shelf/capsules.webp', w: 22, ar: '414 / 847' },
+  'shilajit-gold-resin': { niche: 'wine', base: 'wine', pack: '/images/shelf/gold.webp', w: 41, ar: '1006 / 872',
+    props: [[P('rock'), 15, 27, 16.8], [P('bowl'), 85, 20, 17]] },
+  'shilajit-silver-resin': { niche: 'ivory', base: 'stone', pack: '/images/shelf/silver.webp', w: 41, ar: '1002 / 864',
+    props: [[P('blob'), 15, 21, 16.9], [P('rock2'), 85, 22, 16.8]] },
+  'shilajit-gummies': { niche: 'ivory', pack: '/images/shelf/gummies.webp', w: 26.5, ar: '514 / 900',
+    props: [[P('straw2'), 25, 14, 18], [P('straw'), 76, 18, 16.8]] },
+  'shilajit-drops': { niche: 'ivory', pack: '/images/shelf/drops.webp', w: 18, ar: '497 / 1454',
+    props: [[P('elder2'), 26, 21, 18], [P('elder'), 76, 31, 16.8]] },
+  'shilajit-capsules': { niche: 'ivory', pack: '/images/shelf/capsules.webp', w: 22, ar: '414 / 847',
+    props: [[P('caps'), 76, 40, 16.8]] },
 };
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -180,11 +187,14 @@ export default function CollectionGallery({ products }) {
             return (
               <article className={`cg-card${p.i >= view.first && p.i < view.first + view.per ? ' is-on' : ''}`} key={p.handle} aria-labelledby={`cg-${p.handle}`}>
                 <Link href={href} className={`cg-scene${s.niche === 'wine' ? ' is-wine' : ''}${s.base ? '' : ' no-base'}`} tabIndex={-1} aria-hidden="true" style={{ '--pw': `${s.w}%` }}>
-                  <img className="cg-niche" src={NICHE[s.niche] || NICHE.ivory} alt="" width="900" height="1140" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                  <img className="cg-niche" src={NICHE[s.niche] || NICHE.ivory} alt="" width="1800" height="2280" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
                   {s.base && <span className="cg-pshadow" />}
                   {s.base && <img className="cg-plinth" src={SLAB[s.base]} alt="" width="600" height="104" loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />}
                   <span className="cg-shadow" />
                   <img className="cg-pack" src={s.pack} alt="" style={{ aspectRatio: s.ar }} loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                  {(s.props || []).map(([src, x, w, b]) => (
+                    <img key={src} className="cg-prop" src={src} alt="" style={{ left: `${x}%`, width: `${w}%`, bottom: `${b}%` }} loading={p.i < 3 ? 'eager' : 'lazy'} draggable="false" />
+                  ))}
                 </Link>
                 <div className="cg-info" dir={rtl ? 'rtl' : undefined}>
                   <h3 id={`cg-${p.handle}`}>{t.names[p.i]}</h3>
