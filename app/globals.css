@@ -3597,3 +3597,4 @@ html, body { overflow-x: clip; }
 .fq .fq-cta, .fq a.fq-cta { background: #f7ecd9; color: #2a0409; box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.6); }
 .fq .fq-cta:hover, .fq a.fq-cta:hover { background: #fff; color: #2a0409; }
 @media (max-width: 767px) { .fq .fq-why { justify-items: start; max-width: 330px; margin-inline: auto; } }
+.fq .fq-cta::before { display: none; }
