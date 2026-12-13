@@ -3521,3 +3521,13 @@ html, body { overflow-x: clip; }
 .hero.is-skardu .hs-rate span:not(.stars) { color: #f7efe4; text-decoration: none; }
 .hero.is-skardu .hs-rate svg { width: 1.15em; height: 1.15em; }
 .hero.is-skardu .hs-rate .rl-sample { font-size: 0.85em; box-shadow: none; }
+/* Hero style switch (Classic default / Skardu) */
+.hero-switch { position: absolute; z-index: 5; top: 122px; right: clamp(16px, 2.4vw, 40px); display: flex; padding: 4px; border-radius: 999px; background: rgba(28, 2, 6, 0.55); box-shadow: inset 0 0 0 1px rgba(226, 196, 135, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+[dir='rtl'] .hero-switch { right: auto; left: clamp(16px, 2.4vw, 40px); }
+.hero-switch button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: 700 11.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #f7efe4; cursor: pointer; }
+.hero-switch button[aria-pressed='true'] { background: #f7ecd9; color: #2a0409; }
+@media (max-width: 767px) {
+  .hero .hero-card > .hero-switch { position: relative; top: auto; right: auto; left: auto; order: 0; align-self: center; margin: 0 auto 14px; width: fit-content; }
+  .hero.is-skardu .hero-card > .hero-switch { order: 0; margin: 96px auto 0; }
+  .hero.is-skardu .hs-copy { padding-top: 18px; }
+}
