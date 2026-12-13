@@ -3479,7 +3479,7 @@ html, body { overflow-x: clip; }
 .hero.is-skardu:has(+ .pt) .hs-card { padding-bottom: calc(var(--pth, 150px) + 40px); }
 .hs-art { position: relative; display: block; z-index: 0; }
 .hs-art img { display: block; width: 100%; height: min(44.45vw, 88vh); min-height: 560px; object-fit: cover; object-position: right top;
-  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(180deg, #000 96%, transparent 100%); mask-image: linear-gradient(180deg, #000 96%, transparent 100%); }
 .hs-copy { position: absolute; z-index: 2; top: 0; height: max(min(44.45vw, 88vh), 560px); left: clamp(32px, 5.85vw, 112px); width: 42%;
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #f7efe4; padding-top: 3.2vw; }
 .hero.is-skardu .hs-rate { color: #f7efe4; font-size: clamp(13px, 1.17vw, 22px); gap: 0.6em; margin: 0; }
@@ -3510,7 +3510,7 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 767px) {
   .hs-copy { padding: 100px 22px 0; }
-  .hs-art img { aspect-ratio: 1000 / 746; }
+  .hs-art img { aspect-ratio: 1101 / 836; }
   .hero.is-skardu h1.hs-title { font-size: clamp(32px, 10vw, 44px); }
   .hs-lead { font-size: 13px; letter-spacing: 0.16em; }
   .hs-lead2 { font-size: 14px; }
