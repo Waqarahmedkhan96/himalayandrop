@@ -5,7 +5,6 @@ import ProofThread from '@/components/ProofThread';
 import CertRidge from '@/components/CertRidge';
 import TopSection from '@/components/TopSection';
 import HomeProductsSwitch from '@/components/HomeProductsSwitch';
-import FormatQuiz from '@/components/FormatQuiz';
 import BrandCompare from '@/components/BrandCompare';
 import HomeReviews from '@/components/HomeReviews';
 import CertTabs from '@/components/CertTabs';
@@ -51,7 +50,6 @@ export default async function HomeView({ lang }) {
         </div>
       </TopSection>
       <HomeProductsSwitch products={products} />
-      <FormatQuiz />
       <HomeBundlesMD bundles={top3} />
       <HomeReviews />
       <BenefitsExplorer />

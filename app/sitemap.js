@@ -15,6 +15,7 @@ const STATIC = [
   ['/our-shilajit/', 0.8, 'monthly'],
   ['/process/', 0.7, 'monthly'],
   ['/ingredients/', 0.7, 'monthly'],
+  ['/quiz/', 0.5, 'monthly'],
   ['/lab-results/', 0.8, 'monthly'],
   ['/how-to-use/', 0.7, 'monthly'],
   ['/faq/', 0.7, 'monthly'],

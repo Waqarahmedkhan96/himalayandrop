@@ -92,7 +92,7 @@ export default function OfferPopup() {
   const card = useRef(null);
   const lastFocus = useRef(null);
 
-  const blocked = /\/account\//.test(pathname);
+  const blocked = /\/(account|quiz)\//.test(pathname);
 
   useEffect(() => {
     if (blocked) return;
