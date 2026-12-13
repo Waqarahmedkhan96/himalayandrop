@@ -7,8 +7,8 @@ import { useLang } from './LangProvider';
 import { tr } from '@/lib/i18n';
 
 const HEAD = {
-  en: { eyebrow: 'Composition', title: 'The Composition of', titleEm: 'Himalayan Shilajit.', lead: 'Genuine resin is not one compound. It is six parts of the same mountain material, formed together over centuries. Nothing is added.', open: 'Read more', close: 'Close', foot: 'Fulvic acid measured by Analytice, an independent laboratory in Strasbourg, with HPLC-UV (report R/26/32391). Heavy metals are tested for every batch and published by LOT number.' },
-  da: { eyebrow: 'Sammensætning', title: 'Sammensætningen af', titleEm: 'Himalaya-shilajit.', lead: 'Ægte resin er ikke ét stof. Den består af seks dele af det samme bjergmateriale, dannet sammen over århundreder. Intet er tilsat.', open: 'Læs mere', close: 'Luk', foot: 'Fulvosyre målt af Analytice, et uafhængigt laboratorium i Strasbourg, med HPLC-UV (rapport R/26/32391). Tungmetaller testes for hvert parti og offentliggøres efter LOT-nummer.' },
+  en: { title: 'The Composition of Himalayan Shilajit.', lead: 'Genuine resin is not one compound. Cut through it and you find six parts of the same mountain material, formed together over centuries. Tap a layer to see what it is.', cap: 'Illustration of one resin sample, not to scale.', core: 'Layers of the resin', foot: 'Fulvic acid measured by Analytice, an independent laboratory in Strasbourg, with HPLC-UV (report R/26/32391). Heavy metals are tested for every batch and published by LOT number.' },
+  da: { title: 'Sammensætningen af Himalaya-shilajit.', lead: 'Ægte resin er ikke ét stof. Skærer man igennem den, finder man seks dele af det samme bjergmateriale, dannet sammen over århundreder. Tryk på et lag for at se, hvad det er.', cap: 'Illustration af én resinprøve, ikke i skala.', core: 'Resinens lag', foot: 'Fulvosyre målt af Analytice, et uafhængigt laboratorium i Strasbourg, med HPLC-UV (rapport R/26/32391). Tungmetaller testes for hvert parti og offentliggøres efter LOT-nummer.' },
 };
 
 // [figure, figure label, title, one line, note]
@@ -76,54 +76,44 @@ function PartIcon({ k }) {
   return <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">{d}</svg>;
 }
 
+// Relative band heights in the core (illustration only).
+const WEIGHT = { resin: 1.35, minerals: 1, fulvic: 1.3, amino: 0.8, dbp: 0.85, humic: 1.15 };
+
 export default function ShilajitComposition() {
   const lang = useLang();
   const head = tr(HEAD, lang);
-  const [cur, setCur] = useState(0);
+  const [cur, setCur] = useState(2);
   const parts = PARTS.map((x) => ({ k: x.k, t: tr(x, lang) }));
-  const act = parts[cur].t;
+  const act = parts[cur];
   return (
-    <section className="section cp-section" aria-labelledby="cp-title">
-      <div className="cp-panel">
-        <header className="cp-head">
-          <p className="cp-eyebrow">{head.eyebrow}</p>
-          <h2 id="cp-title">{head.title} <em>{head.titleEm}</em></h2>
-          <p className="cp-lead">{head.lead}</p>
-        </header>
-        <div className="cp-body">
-          <div className="cp-orbit">
-            <div className="cp-ring" aria-hidden="true" />
-            <div className="cp-ring cp-ring-2" aria-hidden="true" />
-            <div className="cp-core" aria-live="polite">
-              <span className="cp-core-n">{act[0]}</span>
-              <span className="cp-core-l">{act[1]}</span>
-            </div>
+    <section className="section cx-section" aria-labelledby="cx-title">
+      <div className="cx-wrap">
+        <div className="cx-copy">
+          <h2 id="cx-title">{head.title}</h2>
+          <p className="cx-lead">{head.lead}</p>
+          <div className="cx-detail" key={act.k} aria-live="polite">
+            <p className="cx-fig">{act.t[0]}<span>{act.t[1]}</span></p>
+            <h3>{act.t[2]}</h3>
+            <p className="cx-one">{act.t[3]}</p>
+            <p className="cx-body">{act.t[4]}</p>
+          </div>
+        </div>
+        <figure className="cx-figure">
+          <div className="cx-core" role="group" aria-label={head.core}>
             {parts.map(({ k, t }, i) => (
-              <button key={k} type="button" className={`cp-node${i === cur ? ' is-on' : ''}`} style={{ '--a': `${i * 60 - 90}deg` }}
-                aria-label={t[2]} aria-pressed={i === cur} onClick={() => setCur(i)}>
-                <span className="cp-node-in"><PartIcon k={k} /></span>
+              <button key={k} type="button" className={`cx-layer cx-${k}${i === cur ? ' is-on' : ''}`} style={{ flexGrow: WEIGHT[k] }}
+                aria-pressed={i === cur} onClick={() => setCur(i)}>
+                <span className="cx-band" aria-hidden="true" />
+                <span className="cx-lead-line" aria-hidden="true" />
+                <span className="cx-label">
+                  <span className="cx-ico"><PartIcon k={k} /></span>
+                  <span className="cx-name">{t[2]}{k !== 'humic' && <small>{t[0]}</small>}</span>
+                </span>
               </button>
             ))}
           </div>
-          <ol className="cp-list">
-            {parts.map(({ k, t }, i) => {
-              const on = i === cur;
-              return (
-                <li key={k} className={`cp-item${on ? ' is-on' : ''}`}>
-                  <button type="button" className="cp-row" aria-expanded={on} aria-controls={`cp-n${i}`} onClick={() => setCur(i)}>
-                    <span className="cp-num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="cp-ico"><PartIcon k={k} /></span>
-                    <span className="cp-txt"><strong>{t[2]}</strong><span>{t[3]}</span></span>
-                  </button>
-                  <div className="cp-note" id={`cp-n${i}`} role="region" aria-label={t[2]}>
-                    <div><p>{t[4]}</p></div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-        <p className="cp-foot">{head.foot}</p>
+          <figcaption>{head.cap}</figcaption>
+        </figure>
       </div>
     </section>
   );
