@@ -1,5 +1,5 @@
 'use client';
-// Hero: "The Skardu Collection" — the full range on stepped sandstone in a burgundy studio,
+// Hero: "The Skardu Collection" — the full range on a stepped sandstone podium in a burgundy studio,
 // with a carved wave relief on the right. Copy sits on the left; the shop button sits
 // directly under it.
 import '@fontsource/cinzel/latin-500.css';
@@ -11,7 +11,7 @@ import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { Arrow } from './Arrow';
 
 export const T_NEW = {
-  en: { eyebrow: 'The Skardu Collection', a1: 'Feel the', b1: 'Energy', a2: 'Live the', b2: 'Difference', lead: 'Authentic Himalayan Shilajit', lead2: 'Hand-harvested at 5,000 m · 100% Natural', shop: 'Shop Premium Shilajit', alt: 'Himalayan Drop shilajit collection: capsules, gummies, drops and two resin jars on stepped sandstone' },
+  en: { eyebrow: 'The Skardu Collection', a1: 'Feel the', b1: 'Energy', a2: 'Live the', b2: 'Difference', lead: 'Authentic Himalayan Shilajit', lead2: 'Hand-harvested at 5,000 m · 100% Natural', shop: 'Shop Premium Shilajit', alt: 'Himalayan Drop shilajit collection: capsules, gummies, drops and two resin jars on a stepped sandstone podium' },
   da: { eyebrow: 'Skardu-kollektionen', a1: 'Mærk', b1: 'energien', a2: 'Lev', b2: 'forskellen', lead: 'Autentisk Himalaya-shilajit', lead2: 'Håndhøstet i 5.000 m højde · 100% naturlig', shop: 'Shop premium shilajit', alt: 'Himalayan Drop shilajit kollektion: kapsler, vingummi, dråber og to krukker resin på trappede sandsten' },
   de: { eyebrow: 'Die Skardu-Kollektion', a1: 'Spüre die', b1: 'Energie', a2: 'Lebe den', b2: 'Unterschied', lead: 'Authentisches Himalaya-Shilajit', lead2: 'Handgeerntet auf 5.000 m · 100 % natürlich', shop: 'Premium-Shilajit shoppen', alt: 'Himalayan Drop Shilajit-Kollektion: Kapseln, Gummies, Tropfen und zwei Harzgläser auf gestuftem Sandstein' },
   fr: { eyebrow: 'La collection Skardu', a1: 'Ressentez', b1: 'l’énergie', a2: 'Vivez la', b2: 'différence', lead: 'Shilajit authentique de l’Himalaya', lead2: 'Récolté à la main à 5 000 m · 100 % naturel', shop: 'Découvrir le shilajit premium', alt: 'Collection de shilajit Himalayan Drop : gélules, gommes, gouttes et deux pots de résine sur des grès étagés' },
@@ -38,7 +38,7 @@ export default function Hero() {
     <section className="hero is-skardu" ref={root}>
       <div className="hero-card hs-card">
         <picture className="hs-art">
-          <source media="(max-width: 767px)" srcSet="/images/hero/skardu-m.webp" width="1000" height="900" />
+          <source media="(max-width: 767px)" srcSet="/images/hero/skardu-m.webp" width="1000" height="865" />
           <img src="/images/hero/skardu.webp" alt={t.alt} width="1600" height="900" fetchPriority="high" />
         </picture>
 
