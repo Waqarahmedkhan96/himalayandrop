@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import ProductView from '@/components/ProductView';
 import MythDeck from '@/components/MythDeck';
-import StoneComposition from '@/components/StoneComposition';
+import ShilajitComposition from '@/components/ShilajitComposition';
 import ProductChips from '@/components/ProductChips';
 import Comparison from '@/components/Comparison';
 import CertTabs from '@/components/CertTabs';
@@ -97,7 +97,7 @@ export default async function ProductPageView({ lang, handle }) {
       <CertTabs cream />
       <PdpBenefits product={product} kind={kind} />
       {kind === 'resin' && <HarvestPhoto handle={handle} />}
-      <StoneComposition />
+      <ShilajitComposition />
       <ProductChips product={product} kind={kind} />
       <MythDeck kind={kind} />
       <Guarantee product={product} kind={kind} />
