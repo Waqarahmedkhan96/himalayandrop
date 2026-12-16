@@ -11,13 +11,15 @@ import json, os, re, shutil, sys, glob
 
 EXP, DIST, REPO, OUT = [os.path.abspath(a) for a in sys.argv[1:5]]
 KIT = os.path.dirname(os.path.abspath(__file__))
+_idx = open(os.path.join(EXP, 'index.html')).read()
+CSS_ORDER = list(dict.fromkeys(re.findall(r'_next/static/chunks/([^"]+\.css)', _idx)))
 
 HANDLE_TO_SHOPIFY = {'shilajit-silver-resin': 'shilajit-premium-resin'}
 PAGES = {
     '/shop/': '/collections/all', '/about/': '/pages/about-us', '/our-story/': '/pages/our-story',
     '/our-shilajit/': '/pages/our-shilajit', '/how-to-use/': '/pages/how-to-use',
     '/certificates/': '/pages/certifications', '/faq/': '/pages/faq', '/distributors/': '/pages/distributors',
-    '/contact/': '/pages/contact-us', '/reviews/': '/pages/reviews', '/ingredients/': '/pages/ingredients',
+    '/contact/': '/pages/contact-us', '/reviews/': '/pages/reviews', '/ingredients/': '/pages/ingredients', '/quiz/': '/pages/quiz',
     '/lab-results/': '/pages/lab-results', '/process/': '/pages/the-process', '/rewards/': '/pages/rewards',
     '/bundles/': '/pages/bundles', '/blog/': '/pages/journal', '/account/': '/account',
     '/account/login/': '/account/login', '/account/register/': '/account/register',
@@ -25,6 +27,11 @@ PAGES = {
 # Prerendered pages: (export path without language, view key, props)
 ROUTES = [('/', 'home', {})] + [(p, p.strip('/'), {}) for p in PAGES if not p.startswith('/account')]
 ROUTES = [(p, {'shop': 'shop', 'blog': 'blog'}.get(v, v), pr) for p, v, pr in ROUTES]
+
+FILE_URLS = {
+    '/images/hero/skardu.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu.webp?v=1797165720',
+    '/images/hero/skardu-m.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu-m.webp?v=1797165731',
+}
 
 def asset_name(p):
     return 'i_' + re.sub(r'^/images/', '', p).replace('/', '__')
@@ -75,7 +82,7 @@ def body_markup(html):
     b = re.sub(r'<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', '', b, flags=re.S)
     b = b.replace('https://himalayandrop.vercel.app', 'https://www.himalayandrop.com')
     # Images -> theme assets, links -> Shopify paths.
-    b = re.sub(r'/images/[^\s"\'),&]+', lambda m: '{{ hd_a }}' + asset_name(m.group(0)), b)
+    b = re.sub(r'/images/[^\s"\'),&]+', lambda m: FILE_URLS.get(m.group(0)) or ('{{ hd_a }}' + asset_name(m.group(0))), b)
     b = re.sub(r'href="(/[^"]*)"', lambda m: 'href="%s"' % to_shopify(m.group(1).replace('&amp;', '&')).replace('&', '&amp;'), b)
     # Keep any literal Liquid-looking text inert.
     b = b.replace('{%', '{{ "{%" }}')
@@ -92,13 +99,13 @@ shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(os.path.join(KIT, 'liquid'), OUT)
 
 # CSS: the site's compiled stylesheets in order; fonts and images resolve next to it in assets/.
-# The site's stylesheets, in the order the home page loads them.
-CSS_ORDER = re.findall(r'href="/_next/static/chunks/([^"]+\.css)"', open(os.path.join(EXP, 'index.html')).read())
 css = ''
 for name in CSS_ORDER:
     css += open(os.path.join(EXP, '_next/static/chunks', name)).read() + '\n'
 css = re.sub(r'url\(\.\./media/([^)]+)\)', r'url(\1)', css)
-css = re.sub(r'url\((["\']?)/images/([^)"\']+)\1\)', lambda m: 'url(%s)' % asset_name('/images/' + m.group(2)), css)
+css = re.sub(r'url\((["\']?)/images/([^)"\']+)\1\)', lambda m: 'url(%s)' % (FILE_URLS.get('/images/' + m.group(2)) or asset_name('/images/' + m.group(2))), css)
+# The myth envelope pictures are served from the store's Files (Content > Files), like on the live theme.
+css = re.sub(r'url\((i_myth__[^)]+)\)', r'url(https://cdn.shopify.com/s/files/1/0952/7715/4640/files/\1)', css)
 write('assets/hd.css', css)
 for f in glob.glob(os.path.join(EXP, '_next/static/media/*')):
     shutil.copy(f, os.path.join(OUT, 'assets', os.path.basename(f)))
