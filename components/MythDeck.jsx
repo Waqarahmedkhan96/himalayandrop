@@ -53,7 +53,7 @@ export default function MythDeck({ kind }) {
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [auto, setAuto] = useState(true);
-  const [look, setLook] = useState('classic'); // temporary: compare the classic cards with the envelope design
+  const [look, setLook] = useState('envelope'); // envelope is the default design; Classic stays as a button
   const wheel = true; // the wheel is used at every width; phones get a smaller one
   const [narrow, setNarrow] = useState(false);
   const root = useRef(null);
