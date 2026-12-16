@@ -69,6 +69,15 @@ html .md-section.md-env .md-card {
 .md-env .md-card:not(.is-front) .me-seal { transition: opacity 0.4s ease 0.6s; }
 .md-env.md-open .md-card:not(.is-front) .me-seal { opacity: 0; transition-delay: 0s; }
 
+/* No blue tap flash on phones when an envelope or arrow is tapped */
+.md-section, .md-section * { -webkit-tap-highlight-color: transparent; }
+
+/* Phones: in the envelope design the arrows and dots belong to the stage, not to the front card,
+   so they stay still while the cards are swiped. Same place as before: 62px under the card. */
+@media (max-width: 767.98px) {
+  html .md-section.md-env .md-cardnav.md-stagenav { z-index: 20; bottom: auto; top: calc(50% + var(--cw) / 2.6 + 62px); transform: translateY(-100%); }
+}
+
 /* Desktop / tablet sizes */
 @media (min-width: 1100px) {
   .me-myth h3 { font-size: 26px; }

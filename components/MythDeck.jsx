@@ -209,6 +209,15 @@ export default function MythDeck({ kind }) {
         >
           <div className="bd-glow" aria-hidden="true" />
           <div className="md-ring" aria-hidden="true"><span /></div>
+          {look === 'envelope' && (
+            <div className="md-cardnav md-stagenav" onPointerDown={(e) => e.stopPropagation()}>
+              <button type="button" onClick={() => go(active - 1)} aria-label={t.prev}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
+              <span className="md-cardnav-dots" aria-hidden="true">
+                {items.map((x, k) => <i key={x.myth} className={k === active ? 'on' : ''} />)}
+              </span>
+              <button type="button" onClick={() => go(active + 1)} aria-label={t.next}><Arrow d="M5 12h14M13 6l6 6-6 6" /></button>
+            </div>
+          )}
           {items.map((it, i) => {
             let d = i - active;
             if (d > n / 2) d -= n;
@@ -223,7 +232,7 @@ export default function MythDeck({ kind }) {
                 aria-hidden={!front}
               >
                 <div className="md-lift">
-                  {front && (
+                  {front && look !== 'envelope' && (
                     <div className="md-cardnav" onPointerDown={(e) => e.stopPropagation()}>
                       <button type="button" onClick={() => go(active - 1)} aria-label={t.prev}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
                       <span className="md-cardnav-dots" aria-hidden="true">
