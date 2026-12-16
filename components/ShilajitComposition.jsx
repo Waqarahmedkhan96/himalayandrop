@@ -5,10 +5,12 @@
 import { useState } from 'react';
 import { useLang } from './LangProvider';
 import { tr } from '@/lib/i18n';
+import { useHandle } from './OriginContext';
+import { isHimalayan, localizeOrigin } from '@/lib/origin';
 
 const HEAD = {
-  en: { title: 'The Composition of Himalayan Shilajit.', lead: 'Genuine resin is not one compound. Cut through it and you find six parts of the same mountain material, formed together over centuries. Tap a layer to see what it is.', cap: 'Illustration of one resin sample, not to scale.', core: 'Layers of the resin', foot: 'Fulvic acid measured by Analytice, an independent laboratory in Strasbourg, with HPLC-UV (report R/26/32391). Heavy metals are tested for every batch and published by LOT number.' },
-  da: { title: 'Sammensætningen af Himalaya-shilajit.', lead: 'Ægte resin er ikke ét stof. Skærer man igennem den, finder man seks dele af det samme bjergmateriale, dannet sammen over århundreder. Tryk på et lag for at se, hvad det er.', cap: 'Illustration af én resinprøve, ikke i skala.', core: 'Resinens lag', foot: 'Fulvosyre målt af Analytice, et uafhængigt laboratorium i Strasbourg, med HPLC-UV (rapport R/26/32391). Tungmetaller testes for hvert parti og offentliggøres efter LOT-nummer.' },
+  en: { title: 'The Composition of Himalayan Shilajit.', lead: 'Genuine resin is not one compound. Cut through it and you find six parts of the same mountain material, formed together over centuries. Tap a layer to see what it is.', cap: 'Illustration of one resin sample, not to scale.', core: 'Layers of the resin', foot: 'Fulvic acid measured by an independent laboratory with HPLC-UV. Heavy metals are tested for every batch and published by LOT number.' },
+  da: { title: 'Sammensætningen af Himalaya-shilajit.', lead: 'Ægte resin er ikke ét stof. Skærer man igennem den, finder man seks dele af det samme bjergmateriale, dannet sammen over århundreder. Tryk på et lag for at se, hvad det er.', cap: 'Illustration af én resinprøve, ikke i skala.', core: 'Resinens lag', foot: 'Fulvosyre målt af et uafhængigt laboratorium med HPLC-UV. Tungmetaller testes for hvert parti og offentliggøres efter LOT-nummer.' },
 };
 
 // [figure, figure label, title, one line, note]
@@ -20,8 +22,8 @@ const PARTS = [
     en: ['85+', 'nutrients & minerals', 'Nutrients & ionic minerals', 'Formed in rock, so it carries the rock’s minerals.', 'Shilajit spends centuries between layers of mountain rock and picks up a wide range of naturally occurring trace minerals along the way, next to its organic compounds. Nothing is added or fortified. Rock can also carry heavy metals, so every batch is tested for lead, cadmium and mercury against EU limits, and the results are published by LOT number.'],
     da: ['85+', 'næringsstoffer & mineraler', 'Næringsstoffer & ioniske mineraler', 'Dannet i klippe, så den bærer klippens mineraler.', 'Shilajit ligger i århundreder mellem lag af bjergsten og optager undervejs en bred vifte af naturligt forekommende sporstoffer ved siden af sine organiske stoffer. Intet er tilsat eller beriget. Klippe kan også indeholde tungmetaller, så hvert parti testes for bly, cadmium og kviksølv efter EU-grænser, og resultaterne offentliggøres efter LOT-nummer.'] },
   { k: 'fulvic',
-    en: ['81.67%', 'fulvic acid, lab measured', 'Fulvic acid', '81.67%, measured by an independent lab.', 'Fulvic acid is a group of small, water-soluble organic acids that form as plant matter breaks down over time. It is the compound shilajit is best known for, and the reason real resin dissolves in warm water. We don’t estimate it: Analytice, an independent lab in Strasbourg, measured 81.67% in our Himalayan resin with HPLC-UV (report R/26/32391).'],
-    da: ['81,67 %', 'fulvosyre, målt i laboratorium', 'Fulvosyre', '81,67 %, målt af et uafhængigt laboratorium.', 'Fulvosyre er en gruppe små, vandopløselige organiske syrer, der dannes, når plantemateriale nedbrydes over tid. Det er det stof, shilajit er mest kendt for, og grunden til at ægte resin opløses i varmt vand. Vi gætter ikke: Analytice, et uafhængigt laboratorium i Strasbourg, målte 81,67 % i vores Himalaya-resin med HPLC-UV (rapport R/26/32391).'] },
+    en: ['83.1%', 'fulvic acid, lab measured', 'Fulvic acid', '83.1%, measured by an independent lab.', 'Fulvic acid is a group of small, water-soluble organic acids that form as plant matter breaks down over time. It is the compound shilajit is best known for, and the reason real resin dissolves in warm water. We don’t estimate it: the figure is measured by an independent lab with HPLC-UV.'],
+    da: ['83,1 %', 'fulvosyre, målt i laboratorium', 'Fulvosyre', '83,1 %, målt af et uafhængigt laboratorium.', 'Fulvosyre er en gruppe små, vandopløselige organiske syrer, der dannes, når plantemateriale nedbrydes over tid. Det er det stof, shilajit er mest kendt for, og grunden til at ægte resin opløses i varmt vand. Vi gætter ikke: tallet er målt af et uafhængigt laboratorium med HPLC-UV.'] },
   { k: 'amino',
     en: ['18+', 'amino acids', 'Amino acids', 'Still there from the plants it formed from.', 'Shilajit starts out as plant matter, and part of that origin stays in the resin as a range of naturally occurring amino acids. They are present in small, natural amounts, so this isn’t a protein supplement. It is one more layer of the complex natural profile of real resin.'],
     da: ['18+', 'aminosyrer', 'Aminosyrer', 'Stadig til stede fra de planter, den er dannet af.', 'Shilajit begynder som plantemateriale, og en del af den oprindelse bliver i resinen som en række naturligt forekommende aminosyrer. De findes i små, naturlige mængder, så det er ikke et proteintilskud. Det er endnu et lag i ægte resins komplekse, naturlige profil.'] },
@@ -83,7 +85,9 @@ export default function ShilajitComposition() {
   const lang = useLang();
   const head = tr(HEAD, lang);
   const [cur, setCur] = useState(2);
-  const parts = PARTS.map((x) => ({ k: x.k, t: tr(x, lang) }));
+  const himalayan = isHimalayan(useHandle());
+  // Each resin shows its own figures: the Himalayan Gold Edition gets its 3,500 m and 71.3 % (lib/origin.js).
+  const parts = PARTS.map((x) => ({ k: x.k, t: himalayan ? localizeOrigin(tr(x, lang), lang) : tr(x, lang) }));
   const act = parts[cur];
   return (
     <section className="section cx-section" aria-labelledby="cx-title">
