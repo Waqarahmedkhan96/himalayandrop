@@ -43,6 +43,10 @@ function factIcon(i, value, kind) {
   return kind === 'capsules' ? 'capsule' : 'calendar';
 }
 
+// Product pages whose gallery pictures already carry their own arch: the gallery shows them in a plain
+// rounded frame instead of cutting them into the arch shape.
+const PLAIN_FRAME = new Set(['shilajit-gold-resin']);
+
 // Product pages that open on an alcove display (same set as the home
 // collection): each product's own arch, centred, on the travertine shelf.
 const STAGE = {
@@ -146,7 +150,7 @@ export default function ProductView({ product }) {
     : null;
 
   return (
-    <section className={`pdp${stage ? ' pdp--alcove' : ''}`} ref={root}>
+    <section className={`pdp${stage ? ' pdp--alcove' : ''}${PLAIN_FRAME.has(product.handle) ? ' pdp--plain' : ''}`} ref={root}>
       <div className="container pdp-grid">
         <div className="pdp-gallery">
           <div
