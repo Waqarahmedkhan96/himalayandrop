@@ -3,7 +3,8 @@
 // A wheel of landscape cards turning around a centre off to the side. Desktop and tablet: drag
 // up/down. Phones: a smaller wheel, swipe sideways. Also the buttons, keys or tap a card.
 // A new front card shows the myth first; after a few seconds (a gold bar shows
-// the time) or on a tap, it turns over to the fact. Text: lib/pdp.js (myths).
+// the time) or on a tap, it turns over to the fact. In the envelope design the
+// seal breaks, the flap opens and the letter with the fact slides out (app/myth-letter.css). Text: lib/pdp.js (myths).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from './LangProvider';
 import RealIcon from './RealIcon';
@@ -52,7 +53,7 @@ export default function MythDeck({ kind }) {
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [auto, setAuto] = useState(true);
-  const [look, setLook] = useState('classic'); // temporary: compare the classic cards with the envelope design
+  const [look, setLook] = useState('envelope'); // envelope is the default design; Classic stays as a button
   const wheel = true; // the wheel is used at every width; phones get a smaller one
   const [narrow, setNarrow] = useState(false);
   const root = useRef(null);
@@ -151,7 +152,7 @@ export default function MythDeck({ kind }) {
   const lookLabels = lang === 'da' ? ['Klassisk', 'Kuvert'] : ['Classic', 'Envelope'];
 
   return (
-    <section className={`bd-section md-section ${wheel ? 'is-wheel' : 'is-fan'}${look === 'envelope' ? ' md-env' : ''}`} ref={root} aria-roledescription="carousel">
+    <section className={`bd-section md-section ${wheel ? 'is-wheel' : 'is-fan'}${look === 'envelope' ? ' md-env' : ''}${look === 'envelope' && revealed ? ' md-open' : ''}`} ref={root} aria-roledescription="carousel">
       <div className="container bd-grid">
         <div className="bd-copy">
           <p className="eyebrow">{m.eyebrow}</p>
@@ -208,6 +209,15 @@ export default function MythDeck({ kind }) {
         >
           <div className="bd-glow" aria-hidden="true" />
           <div className="md-ring" aria-hidden="true"><span /></div>
+          {look === 'envelope' && (
+            <div className="md-cardnav md-stagenav" onPointerDown={(e) => e.stopPropagation()}>
+              <button type="button" onClick={() => go(active - 1)} aria-label={t.prev}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
+              <span className="md-cardnav-dots" aria-hidden="true">
+                {items.map((x, k) => <i key={x.myth} className={k === active ? 'on' : ''} />)}
+              </span>
+              <button type="button" onClick={() => go(active + 1)} aria-label={t.next}><Arrow d="M5 12h14M13 6l6 6-6 6" /></button>
+            </div>
+          )}
           {items.map((it, i) => {
             let d = i - active;
             if (d > n / 2) d -= n;
@@ -222,7 +232,7 @@ export default function MythDeck({ kind }) {
                 aria-hidden={!front}
               >
                 <div className="md-lift">
-                  {front && (
+                  {front && look !== 'envelope' && (
                     <div className="md-cardnav" onPointerDown={(e) => e.stopPropagation()}>
                       <button type="button" onClick={() => go(active - 1)} aria-label={t.prev}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
                       <span className="md-cardnav-dots" aria-hidden="true">
@@ -231,6 +241,29 @@ export default function MythDeck({ kind }) {
                       <button type="button" onClick={() => go(active + 1)} aria-label={t.next}><Arrow d="M5 12h14M13 6l6 6-6 6" /></button>
                     </div>
                   )}
+                  {look === 'envelope' ? (
+                    <div className="me">
+                      <div className="me-back" />
+                      <div className="me-letter">
+                        <span className="me-fact-tag">{m.fact}</span>
+                        <p className="me-fact">{it.fact.replace(/(\d) (m|mg|ml)\b/g, '$1\u00a0$2')}</p>
+                        <svg className="me-ridge" viewBox="0 0 120 28" aria-hidden="true"><path d="M2 26 L30 10 L42 17 L60 3 L78 16 L90 11 L118 26" /><path d="M54 8 L60 3 L66 8" /></svg>
+                      </div>
+                      <div className="me-pocket"><i /></div>
+                      <div className="me-flap">
+                        <i className="me-flap-out" />
+                        <i className="me-flap-in" />
+                        <div className="me-myth">
+                          <span className="md-tag is-myth">{m.myth}</span>
+                          <h3>“{it.myth}”</h3>
+                        </div>
+                      </div>
+                      <span className="me-seal" aria-hidden="true"><i /><i /></span>
+                      {front && !revealed && (
+                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                      )}
+                    </div>
+                  ) : (
                   <div className="md-flip">
                     <div className="bd-card-in md-face md-front">
                       <div className="bd-top">
@@ -263,6 +296,7 @@ export default function MythDeck({ kind }) {
                       <span className="md-again">{t.again}</span>
                     </div>
                   </div>
+                  )}
                 </div>
               </article>
             );
