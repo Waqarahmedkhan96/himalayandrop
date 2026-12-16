@@ -19,19 +19,19 @@ const T = {
     names: ['Himalaya-shilajit', 'Skardu-shilajit', 'Aura Vingummi', 'Élan Dråber', 'Vigor Kapsler'],
     short: ['Himalayan Gold', 'Premium Skardu', 'Vingummi', 'Dråber', 'Kapsler'],
     detail: ['Vitalitet · Driv · Udholdenhed', 'Vitalitet · Energi · Søvn', 'Energi · Glød · Balance', 'Energi · Udholdenhed · Drive', 'Energi · Styrke · Fokus'] },
-  de: { eyebrow: 'Die Kollektion', title: 'Finde dein tägliches Ritual.', sub: 'Harz, Gummies, Tropfen und Kapseln.', prev: 'Vorherige Produkte', next: 'Nächste Produkte', status: '{a} bis {b} von {n}', shop: '{x} kaufen',
+  de: { shopNow: 'Jetzt kaufen', eyebrow: 'Die Kollektion', title: 'Finde dein tägliches Ritual.', sub: 'Harz, Gummies, Tropfen und Kapseln.', prev: 'Vorherige Produkte', next: 'Nächste Produkte', status: '{a} bis {b} von {n}', shop: '{x} kaufen',
     names: ['Himalayan Gold Harz', 'Premium Skardu Harz', 'Aura Shilajit Gummies', 'Élan Shilajit Tropfen', 'Vigor Shilajit Kapseln'],
     short: ['Himalayan Gold Harz', 'Premium Skardu Harz', 'Gummies', 'Tropfen', 'Kapseln'],
     detail: ['Himalayan Gold Edition · 30 g', 'Premium Skardu · 30 g', 'Erdbeere · 60 Gummies', 'Holunder · 30 ml', 'Tägliche Formel · 60 Kapseln'] },
-  fr: { eyebrow: 'La collection', title: 'Trouvez votre rituel quotidien.', sub: 'Résine, gommes, gouttes et gélules.', prev: 'Produits précédents', next: 'Produits suivants', status: '{a} à {b} sur {n}', shop: 'Acheter {x}',
+  fr: { shopNow: 'Acheter', eyebrow: 'La collection', title: 'Trouvez votre rituel quotidien.', sub: 'Résine, gommes, gouttes et gélules.', prev: 'Produits précédents', next: 'Produits suivants', status: '{a} à {b} sur {n}', shop: 'Acheter {x}',
     names: ['Résine Himalayan Gold', 'Résine Premium Skardu', 'Aura Gommes Shilajit', 'Élan Gouttes Shilajit', 'Vigor Gélules Shilajit'],
     short: ['la Résine Himalayan Gold', 'la Résine Premium Skardu', 'les gommes', 'les gouttes', 'les gélules'],
     detail: ['Himalayan Gold Edition · 30 g', 'Premium Skardu · 30 g', 'Fraise · 60 gommes', 'Sureau · 30 ml', 'Formule quotidienne · 60 gélules'] },
-  es: { eyebrow: 'La colección', title: 'Encuentra tu ritual diario.', sub: 'Resina, gominolas, gotas y cápsulas.', prev: 'Productos anteriores', next: 'Productos siguientes', status: '{a} a {b} de {n}', shop: 'Comprar {x}',
+  es: { shopNow: 'Comprar', eyebrow: 'La colección', title: 'Encuentra tu ritual diario.', sub: 'Resina, gominolas, gotas y cápsulas.', prev: 'Productos anteriores', next: 'Productos siguientes', status: '{a} a {b} de {n}', shop: 'Comprar {x}',
     names: ['Resina Himalayan Gold', 'Resina Premium Skardu', 'Aura Gominolas Shilajit', 'Élan Gotas Shilajit', 'Vigor Cápsulas Shilajit'],
     short: ['Resina Himalayan Gold', 'Resina Premium Skardu', 'gominolas', 'gotas', 'cápsulas'],
     detail: ['Himalayan Gold Edition · 30 g', 'Premium Skardu · 30 g', 'Fresa · 60 gominolas', 'Saúco · 30 ml', 'Fórmula diaria · 60 cápsulas'] },
-  ar: { eyebrow: 'المجموعة', title: 'اكتشف طقسك اليومي.', sub: 'راتنج وعلكات وقطرات وكبسولات.', prev: 'المنتجات السابقة', next: 'المنتجات التالية', status: '{a} إلى {b} من {n}', shop: 'تسوّق {x}',
+  ar: { shopNow: 'تسوّق الآن', eyebrow: 'المجموعة', title: 'اكتشف طقسك اليومي.', sub: 'راتنج وعلكات وقطرات وكبسولات.', prev: 'المنتجات السابقة', next: 'المنتجات التالية', status: '{a} إلى {b} من {n}', shop: 'تسوّق {x}',
     names: ['راتنج الهيمالايا الذهبي', 'راتنج سكردو الفاخر', 'علكات شيلاجيت Aura', 'قطرات شيلاجيت Élan', 'كبسولات شيلاجيت Vigor'],
     short: ['راتنج الهيمالايا الذهبي', 'راتنج سكردو الفاخر', 'العلكات', 'القطرات', 'الكبسولات'],
     detail: ['إصدار الهيمالايا الذهبي · 30 غ', 'سكردو الفاخر · 30 غ', 'فراولة · 60 علكة', 'بيلسان · 30 مل', 'تركيبة يومية · 60 كبسولة'] },
@@ -182,11 +182,13 @@ export default function CollectionGallery({ products }) {
                   <h3 id={`cg-${p.handle}`}>{t.names[p.i]}</h3>
                   <p>{t.detail[p.i]}</p>
                   <b className="cg-price">{t.from ? `${t.from} ${price}` : price}</b>
+                  <div className="cg-ctas">
                   <Link href={href} className="cg-shop">
                     {t.shopNow || t.shop.replace('{x}', t.short[p.i])}
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
                   </Link>
                   <button type="button" className="cg-details" onClick={() => setDetail(p.i)} aria-haspopup="dialog">{t.detailsLabel || (lang === 'da' ? 'Detaljer' : 'Details')}</button>
+                  </div>
                 </div>
               </article>
             );
