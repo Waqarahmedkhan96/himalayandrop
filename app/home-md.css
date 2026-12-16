@@ -187,14 +187,13 @@ html .hr-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--frame, 20px); 
 .cg-details { margin-top: 8px; width: 100%; max-width: 300px; height: 46px; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(33, 22, 26, 0.28); color: var(--burgundy-ink); font: 700 13px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
 .cg-details:hover { background: rgba(255, 255, 255, 0.55); }
 .cg-details:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-/* Shop + Details: one row on phones, the same height, inside the card and lined up with each other.
-   From tablet up the wrapper steps aside and the buttons stack as before. */
+/* Shop + Details on phones: stacked as before (Shop now on top, Details below), both the same width,
+   a little narrower than the card's text column, and lined up with each other inside the card.
+   From tablet up the wrapper steps aside and the buttons keep their own sizes. */
 .cg-ctas { display: contents; }
 @media (max-width: 767px) {
-  .cg-ctas { display: flex; gap: 8px; width: calc((100% + 24px) * 72 / 86); max-width: 300px; margin-top: 14px; }
-  html .cg-ctas .cg-shop, html .cg-ctas .cg-details { margin: 0; width: auto; max-width: none; min-width: 0; height: 44px; padding: 0 10px; white-space: nowrap; }
-  html .cg-ctas .cg-shop { flex: 1.3 1 0; font-size: 15px; gap: .45em; }
-  html .cg-ctas .cg-details { flex: 1 1 0; font-size: 12px; letter-spacing: 0.06em; }
+  .cg-ctas { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: calc((100% + 24px) * 64 / 86); max-width: 280px; margin-top: 14px; }
+  html .cg-ctas .cg-shop, html .cg-ctas .cg-details { margin: 0; width: 100%; max-width: none; white-space: nowrap; }
 }
 @media (min-width: 1001px) {
   html .cg-in { height: calc(1100 * var(--u)); }
