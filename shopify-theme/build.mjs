@@ -1,5 +1,5 @@
 // Bundles the site's own React code (unchanged, read from REPO) into theme assets.
-// Usage: node build.mjs <site-dir-with-node_modules> <out-dir>  (build.sh runs this for you)
+// Usage: node build.mjs <repo-dir-with-node_modules> <out-dir>
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';

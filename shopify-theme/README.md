@@ -37,3 +37,19 @@ a known security issue, update Next.js first.
 
 After a build, `python3 testsite.py` (run inside `shopify-theme/out/`) writes a few pages that stand in for
 Shopify's output, to open with any static web server.
+
+## What lives where (so nothing gets lost)
+
+**In this repository (the complete code):**
+- The website itself (Next.js). Every push to `main` is published on Vercel automatically: https://himalayandrop.vercel.app
+- This folder, which turns the same website into the Shopify theme on himalayandrop.com. Running `bash shopify-theme/build.sh` makes `shopify-theme/out/Himalayan-Drop-theme.zip`, the same theme that is live.
+- The early-access landing page and its password screen (`liquid/layout/password.liquid`, `liquid/sections/hd-launch.liquid`, `liquid/templates/password.json`, `liquid/assets/hd-abar.css`).
+- All pictures, in `public/images/`.
+
+**In the Shopify store, outside the theme (not in a theme download or this repository's theme zip):**
+- Content > Files: copies of some pictures from `public/images/` that the theme loads from Shopify's servers (hero, ingredient photos, 3D icons, myth envelopes, letters and seals). The theme's `layout/theme.liquid` and `assets/hd.css` point at them. If a store ever lacks them, upload the same files from `public/images/` under the names the theme uses (for example `i_ingredients__real__zinc.webp`, `i_myth__env-red.webp`, `hero-skardu.webp`).
+- Online Store > Pages: the page with the handle `quiz` (template `page`), which shows the quiz.
+- Online Store > Navigation > URL redirects: `/quiz` to `/pages/quiz`.
+- Products, prices, collections, menus, markets, payments and store settings.
+
+**A theme downloaded from Shopify** (Online Store > Themes > … > Download theme file) has everything in the "theme" list above. It does not include the store items in the second list.

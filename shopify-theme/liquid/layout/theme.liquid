@@ -10,7 +10,7 @@
   endcase
 -%}
 <!doctype html>
-<html lang="{{ lang }}" dir="ltr" data-lang="{{ lang }}" data-cd="off">
+<html lang="{{ lang }}" dir="ltr" data-lang="{{ lang }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,8 +26,10 @@
     <link rel="apple-touch-icon" href="{{ 'hd-apple-touch-icon.png' | asset_url }}">
     <link rel="preload" as="image" href="{{ 'i_hero__collection.webp' | asset_url }}" fetchpriority="high">
     {{ 'hd.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'hd-abar.css' | asset_url | stylesheet_tag }}
     <link rel="modulepreload" href="{{ 'hd-app.js' | asset_url }}">
     {{ content_for_header }}
+    <script>(function(){var B='https://cdn.shopify.com/s/files/1/0952/7715/4640/files/',M={'i_hero__skardu-m.webp':B+'hero-skardu-m.webp?v=1797165731','i_hero__skardu.webp':B+'hero-skardu.webp?v=1797165720'},R=/[^\s,"'()]*\/(i_(?:hero__skardu(?:-m)?|ingredients__real__[a-z]+|icons3d__(?:face-savoring-food|microscope|running-shoe|seedling|sun|wrapped-gift)|myth__[a-z-]+)\.webp)(?:\?[^\s,"'()]*)?/g;function sw(v){return v.replace(R,function(u,n){return M[n]||B+n})}function fx(el){if(!el.getAttribute)return;['src','srcset','style','poster'].forEach(function(a){var v=el.getAttribute(a);if(!v||v.indexOf('/i_')<0)return;var n=sw(v);if(n!==v)el.setAttribute(a,n)})}function scan(r){if(r.querySelectorAll)r.querySelectorAll('img,source,[style]').forEach(fx)}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fx(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===1){fx(n);scan(n)}})})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset','style','poster']});})();</script>
   </head>
   <body>
     {%- if site_page -%}
@@ -40,6 +42,7 @@
         {%- render 'hd-app', forced_view: 'raw' -%}
       {%- endif -%}
     {%- endif -%}
+    <template id="hd-pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</template>
     <script type="module" src="{{ 'hd-app.js' | asset_url }}"></script>
   </body>
 </html>

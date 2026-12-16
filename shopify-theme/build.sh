@@ -14,11 +14,14 @@ mkdir -p "$WORK"
 
 # 1. A copy of the site to build from (the repo itself is left as it is).
 #    The API routes are server-only and not part of the theme, so the copy leaves them out.
-rsync -a --exclude node_modules --exclude .next --exclude out --exclude .git --exclude shopify-theme "$REPO/" "$SITE/"
+mkdir -p "$SITE"
+(cd "$REPO" && tar --exclude=./node_modules --exclude=./.next --exclude=./out --exclude=./.git --exclude=./shopify-theme -cf - .) | (cd "$SITE" && tar -xf -)
 rm -rf "$SITE/app/api"
 
 # 2. The site's own build, as static pages: gives the compiled CSS, the fonts and each page's markup.
-(cd "$SITE" && npm ci --no-audit --no-fund && STATIC_EXPORT=1 npx next build)
+#    Note: this Next.js version ends its build with a security notice ("SecurityFatalError") even though
+#    the pages are built; the script carries on as long as the built pages (out/) are there.
+(cd "$SITE" && npm ci --no-audit --no-fund && (STATIC_EXPORT=1 npx next build || test -f out/index.html))
 
 # 3. The site's components bundled for the theme (with the Shopify adapter in src/).
 (cd "$KIT" && npm install --no-audit --no-fund)

@@ -12,14 +12,14 @@ os.symlink(os.path.abspath(T + '/assets'), OUT + '/assets')
 PRODUCTS = []
 for h, title, price, vid in [
     ('shilajit-premium-resin', 'Shilajit Resin Premium Edition', 499, 1001),
-    ('shilajit-gold-resin', 'Shilajit Resin Gold Edition', 399, 1002),
+    ('shilajit-gold-resin', 'Authentic Himalayan Shilajit', 499, 1002),
     ('shilajit-gummies', 'Shilajit Gummies', 299, 1003),
     ('shilajit-drops', 'Shilajit Drops', 349, 1004),
     ('shilajit-capsules', 'Shilajit Capsules', 329, 1005)]:
     PRODUCTS.append({'id': 'gid://shopify/Product/%d' % vid, 'handle': h, 'title': title, 'description': 'Desc', 'availableForSale': True,
                      'featuredImage': None, 'priceRange': {'minVariantPrice': {'amount': price, 'currencyCode': 'DKK'}},
                      'variants': {'nodes': [{'id': 'gid://shopify/ProductVariant/%d' % vid}]}, 'requiresSellingPlan': False,
-                     'sellingPlanGroups': {'nodes': []}, 'subtitle': None})
+                     'sellingPlanGroups': {'nodes': []}, 'subtitle': {'value': 'Gold Edition \u00b7 30 g'} if h == 'shilajit-gold-resin' else None})
 
 def page(url, view, path, lang, pre, props=None):
     body = ''
@@ -42,5 +42,12 @@ page('/da/', 'home', '/', 'da', 'home-da')
 page('/collections/all', 'shop', '/shop/', 'en', 'shop-en')
 page('/products/shilajit-gold-resin', 'product', '/products/shilajit-gold-resin/', 'en', 'product-shilajit-gold-resin-en', {'handle': 'shilajit-gold-resin'})
 page('/products/shilajit-premium-resin', 'product', '/products/shilajit-silver-resin/', 'en', 'product-shilajit-silver-resin-en', {'handle': 'shilajit-silver-resin'})
+page('/products/shilajit-gummies', 'product', '/products/shilajit-gummies/', 'en', 'product-shilajit-gummies-en', {'handle': 'shilajit-gummies'})
+page('/products/shilajit-drops', 'product', '/products/shilajit-drops/', 'en', 'product-shilajit-drops-en', {'handle': 'shilajit-drops'})
+page('/products/shilajit-capsules', 'product', '/products/shilajit-capsules/', 'en', 'product-shilajit-capsules-en', {'handle': 'shilajit-capsules'})
+page('/da/products/shilajit-gummies', 'product', '/da/products/shilajit-gummies/', 'da', 'product-shilajit-gummies-da', {'handle': 'shilajit-gummies'})
 page('/pages/our-story', 'our-story', '/our-story/', 'en', 'our-story-en')
+page('/pages/contact-us', 'contact', '/contact/', 'en', 'contact-en')
+page('/da/pages/contact-us', 'contact', '/contact/', 'da', 'contact-da')
+page('/pages/policies', 'policy', '/policies/refund-policy/', 'en', None, {'slug': 'refund-policy'})
 print('ok')
