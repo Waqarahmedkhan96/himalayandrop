@@ -90,12 +90,23 @@ export default function MythDeck({ kind }) {
     return () => mq.removeEventListener('change', set);
   }, []);
 
+  // Only run the reading timer while the deck is on screen, so nothing opens or moves while the
+  // page is scrolled past it.
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) { setInView(true); return undefined; }
+    const io = new IntersectionObserver(([en]) => setInView(en.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Give people time to read the myth, then turn the card over.
   useEffect(() => {
-    if (revealed || !auto || prefersReducedMotion()) return undefined;
+    if (revealed || !auto || !inView || prefersReducedMotion()) return undefined;
     const id = setTimeout(() => setRevealed(true), READ_MS);
     return () => clearTimeout(id);
-  }, [active, revealed, auto]);
+  }, [active, revealed, auto, inView]);
 
   // No entrance animation on scroll: the section is simply there when you reach it.
 
@@ -119,6 +130,8 @@ export default function MythDeck({ kind }) {
     const side = sideways(d, e);
     const a = side ? e.clientX - d.x : e.clientY - d.y;
     if (Math.abs(a) > 6) d.moved = true;
+    // Phones: an up/down swipe scrolls the page and leaves the deck alone.
+    if (narrow && d.type !== 'mouse' && !side) return;
     setPull(side, Math.max(-80, Math.min(80, a)));
   };
   const onUp = (e) => {
@@ -131,7 +144,7 @@ export default function MythDeck({ kind }) {
       const dx = e.clientX - d.x;
       // Finger right moves the deck right: in LTR the next card waits on the left.
       if (Math.abs(dx) > 40) { go(active + ((rtl ? -dx : dx) > 0 ? 1 : -1)); return; }
-    } else {
+    } else if (!(narrow && d.type !== 'mouse')) {
       const dy = e.clientY - d.y;
       if (Math.abs(dy) > 40) { go(active + (dy < 0 ? 1 : -1)); return; }
     }
@@ -139,6 +152,8 @@ export default function MythDeck({ kind }) {
     const i = Number(d.card.dataset.i);
     if (i === active) { setRevealed((r) => !r); setAuto(false); } else go(i);
   };
+  // The browser took the touch over (for example to scroll the page): drop the drag, no move.
+  const onCancel = () => { drag.current = null; setPull(false, 0); };
   const onKey = (e) => {
     // Up moves the wheel up (next on desktop); Right/Left follow the arrow buttons.
     const fwd = narrow ? ['ArrowRight', 'ArrowDown'] : ['ArrowUp', 'ArrowRight'];
@@ -175,7 +190,7 @@ export default function MythDeck({ kind }) {
                 </>
               ) : (
                 <p className="md-wait">
-                  <span className="md-wait-bar"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                  <span className="md-wait-bar"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                   {t.reveal}
                 </p>
               )}
@@ -205,7 +220,7 @@ export default function MythDeck({ kind }) {
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
-          onPointerCancel={onUp}
+          onPointerCancel={onCancel}
           onKeyDown={onKey}
         >
           <div className="bd-glow" aria-hidden="true" />
@@ -261,7 +276,7 @@ export default function MythDeck({ kind }) {
                       </div>
                       <span className="me-seal" aria-hidden="true"><i /><i /></span>
                       {front && !revealed && (
-                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                       )}
                     </div>
                   ) : (
@@ -278,7 +293,7 @@ export default function MythDeck({ kind }) {
                       </div>
                       <span className="md-q" aria-hidden="true">?</span>
                       {front && !revealed && (
-                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                       )}
                       <svg className="bd-ridge" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M0 60 L0 42 L40 22 L70 36 L110 8 L150 34 L190 18 L230 40 L270 24 L300 34 L300 60 Z" />

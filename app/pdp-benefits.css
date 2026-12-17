@@ -88,14 +88,11 @@
 /* Phones: topic labels (text only) on a ring around the disc; the icon tabs stay below. */
 @media (max-width: 899px) {
   .pbx-stage { display: block; position: relative; width: 100%; max-width: 440px; margin: 6px auto 0; aspect-ratio: 1 / 1.12; }
-  .pbx-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: 70%; height: 80%; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px dashed rgba(88, 15, 27, 0.16); }
-  .pbx-disc { position: absolute; left: 50%; top: 50%; width: 40%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .pbx-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: 68%; height: 78%; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px dashed rgba(88, 15, 27, 0.16); }
+  .pbx-disc { position: absolute; left: 50%; top: 50%; width: 36%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
   .pbx-pills { display: block; list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
   .pbx-pills li { position: absolute; left: var(--mx); top: var(--my); transform: translate(-50%, -50%); }
-  .pbx-pills li[data-edge='l'] { transform: translate(0, -50%); }
-  .pbx-pills li[data-edge='r'] { transform: translate(-100%, -50%); }
-  .pbx-pills li[data-edge] .pbx-pill { max-width: min(27vw, 112px); }
-  .pbx-pill { display: block; width: max-content; max-width: min(36vw, 150px); padding: 8px 12px; border: 0; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 20px -14px rgba(64, 1, 10, 0.45); font: 600 12px/1.2 var(--sans); color: var(--burgundy-ink); text-align: center; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; transition: background 0.25s, color 0.25s; -webkit-tap-highlight-color: transparent; }
+  .pbx-pill { display: block; width: max-content; max-width: min(28vw, 116px); padding: 9px 12px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 20px -14px rgba(64, 1, 10, 0.45); font: 400 12.5px/1.25 var(--sans); color: var(--burgundy-ink); text-align: center; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; transition: background 0.25s, color 0.25s; -webkit-tap-highlight-color: transparent; }
   .pbx-pill .pbx-ic { display: none; }
 }
 @media (min-width: 900px) {

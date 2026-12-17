@@ -4,7 +4,7 @@
 // and one detail card that changes with the topic. Wording comes from lib/benefit-items.js:
 // shilajit lines are "traditionally used" or "early research", zinc and selenium lines follow the
 // EU authorised claims. Do not make these flat promises; check any change with a regulatory adviser.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from './LangProvider';
 import { pdpBenefitItems } from '@/lib/benefit-items';
 
@@ -39,15 +39,14 @@ const PACK = {
   'shilajit-capsules': { front: '/images/pdp/capsules/pack-front.webp', back: '/images/pdp/capsules/pack-back.webp' },
 };
 
-// Phones: the topics sit on a ring around the disc, clockwise from the top left (in % of the stage).
-// Eight topics take fixed places like a clock face: two above, two on each side, two below. Side
-// labels hug the screen edge (e = 'l' or 'r') so long words have room.
-const RING8 = [[27, 6], [73, 6], [99, 36, 'r'], [99, 64, 'r'], [73, 94], [27, 94], [1, 64, 'l'], [1, 36, 'l']];
+// Phones: the topics sit on a circle around the disc, clockwise from the top left (in % of the
+// stage), each label centred on the circle like a clock face.
+const ANG8 = [-124, -56, -18, 18, 56, 124, 162, 198];
 function ring(n) {
-  if (n === 8) return RING8.map(([x, y, e]) => ({ x, y, e }));
-  return Array.from({ length: n }, (_, i) => {
-    const a = ((-90 - 180 / n + (360 / n) * i) * Math.PI) / 180;
-    return { x: 50 + 37 * Math.cos(a), y: 50 + 44 * Math.sin(a) };
+  const angs = n === 8 ? ANG8 : Array.from({ length: n }, (_, i) => -90 - 180 / n + (360 / n) * i);
+  return angs.map((d) => {
+    const a = (d * Math.PI) / 180;
+    return { x: 50 + 34 * Math.cos(a), y: 50 + 39 * Math.sin(a) };
   });
 }
 
@@ -73,6 +72,17 @@ export default function PdpBenefits({ product, kind }) {
   const pack = PACK[product.handle] || { front: product.image };
   const [on, setOn] = useState(0);
   const cur = items[on] || items[0];
+  // When a topic is chosen, slide the tab row so that tab sits in front of the reader.
+  const tabs = useRef(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const row = tabs.current;
+    const tab = row?.children[on];
+    if (!row || !tab) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2;
+    row.scrollTo({ left: Math.max(0, left), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [on]);
 
   return (
     <section className="pbx" aria-labelledby="pbx-title">
@@ -101,7 +111,7 @@ export default function PdpBenefits({ product, kind }) {
           </div>
           <ul className="pbx-pills">
             {items.map((it, i) => (
-              <li key={it.title} style={{ '--dx': `${pts[i].x / 10}%`, '--dy': `${(pts[i].y / 500) * 100}%`, '--mx': `${rpts[i].x}%`, '--my': `${rpts[i].y}%` }} data-side={pts[i].dir < 0 ? 'l' : 'r'} data-edge={rpts[i].e}>
+              <li key={it.title} style={{ '--dx': `${pts[i].x / 10}%`, '--dy': `${(pts[i].y / 500) * 100}%`, '--mx': `${rpts[i].x}%`, '--my': `${rpts[i].y}%` }} data-side={pts[i].dir < 0 ? 'l' : 'r'}>
                 <button type="button" className="pbx-pill" aria-pressed={i === on} aria-controls="pbx-detail" onClick={() => setOn(i)}>
                   <span className="pbx-ic"><img src={it.img} alt="" width="28" height="28" loading="lazy" /></span>
                   <span className="pbx-pt">{it.title}</span>
@@ -111,7 +121,7 @@ export default function PdpBenefits({ product, kind }) {
           </ul>
         </div>
 
-        <div className="pbx-tabs" role="tablist" aria-label={t.tabs}>
+        <div className="pbx-tabs" role="tablist" aria-label={t.tabs} ref={tabs}>
           {items.map((it, i) => (
             <button key={it.title} type="button" role="tab" id={`pbx-t${i}`} className="pbx-tab" aria-selected={i === on} aria-controls="pbx-detail" onClick={() => setOn(i)}>
               <span className="pbx-ic"><img src={it.img} alt="" width="26" height="26" loading="lazy" /></span>
