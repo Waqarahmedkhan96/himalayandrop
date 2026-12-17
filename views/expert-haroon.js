@@ -220,7 +220,7 @@ export default async function HaroonView({ lang }) {
           <div className="exh-r-in">
             <p className="exh-num"><span>{String(i + 1).padStart(2, '0')}</span>{r.tag}</p>
             <h2>{r.h}</h2>
-            <figure className="exh-fig"><img src={IMG[r.img]} alt={r.alt} loading="lazy" decoding="async" /></figure>
+            <figure className={`exh-fig exh-fig--${r.img}`}><img src={IMG[r.img]} alt={r.alt} loading="lazy" decoding="async" /></figure>
             <p className="exh-body">{r.p}</p>
             <hr />
             <h3>{r.h2}</h3>
