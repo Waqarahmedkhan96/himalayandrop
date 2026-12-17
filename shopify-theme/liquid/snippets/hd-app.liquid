@@ -49,12 +49,16 @@
           assign view = 'blog'
         when 'faqs'
           assign view = 'faq'
+        when 'haroon-ur-rashid'
+          assign view = 'haroon-ur-rashid'
         when 'our-story', 'our-shilajit', 'how-to-use', 'faq', 'distributors', 'reviews', 'ingredients', 'lab-results', 'rewards', 'bundles', 'policies', 'quiz'
           assign view = page.handle
         else
           assign view = 'raw'
       endcase
-      if view != 'raw'
+      if view == 'haroon-ur-rashid'
+        assign path = '/about/haroon-ur-rashid/'
+      elsif view != 'raw'
         assign path = '/' | append: view | append: '/'
       endif
   endcase

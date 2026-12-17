@@ -16,7 +16,7 @@ CSS_ORDER = list(dict.fromkeys(re.findall(r'_next/static/chunks/([^"]+\.css)', _
 
 HANDLE_TO_SHOPIFY = {'shilajit-silver-resin': 'shilajit-premium-resin'}
 PAGES = {
-    '/shop/': '/collections/all', '/about/': '/pages/about-us', '/our-story/': '/pages/our-story',
+    '/shop/': '/collections/all', '/about/': '/pages/about-us', '/about/haroon-ur-rashid/': '/pages/haroon-ur-rashid', '/our-story/': '/pages/our-story',
     '/our-shilajit/': '/pages/our-shilajit', '/how-to-use/': '/pages/how-to-use',
     '/certificates/': '/pages/certifications', '/faq/': '/pages/faq', '/distributors/': '/pages/distributors',
     '/contact/': '/pages/contact-us', '/reviews/': '/pages/reviews', '/ingredients/': '/pages/ingredients', '/quiz/': '/pages/quiz',
@@ -26,7 +26,7 @@ PAGES = {
 }
 # Prerendered pages: (export path without language, view key, props)
 ROUTES = [('/', 'home', {})] + [(p, p.strip('/'), {}) for p in PAGES if not p.startswith('/account')]
-ROUTES = [(p, {'shop': 'shop', 'blog': 'blog'}.get(v, v), pr) for p, v, pr in ROUTES]
+ROUTES = [(p, {'shop': 'shop', 'blog': 'blog', 'about/haroon-ur-rashid': 'haroon-ur-rashid'}.get(v, v), pr) for p, v, pr in ROUTES]
 
 FILE_URLS = {
     '/images/hero/skardu.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu.webp?v=1797165720',

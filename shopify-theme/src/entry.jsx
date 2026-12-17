@@ -12,6 +12,7 @@ const VIEWS = {
   product: () => import('@/views/product'),
   bundles: () => import('@/views/bundles'),
   about: () => import('@/views/about'),
+  'haroon-ur-rashid': () => import('@/views/expert-haroon'),
   'our-story': () => import('@/views/our-story'),
   'our-shilajit': () => import('@/views/our-shilajit'),
   'how-to-use': () => import('@/views/how-to-use'),

@@ -11,6 +11,7 @@ export const HANDLE_FROM_SHOPIFY = Object.fromEntries(Object.entries(HANDLE_TO_S
 const PAGES = {
   '/shop/': '/collections/all',
   '/about/': '/pages/about-us',
+  '/about/haroon-ur-rashid/': '/pages/haroon-ur-rashid',
   '/our-story/': '/pages/our-story',
   '/our-shilajit/': '/pages/our-shilajit',
   '/how-to-use/': '/pages/how-to-use',
