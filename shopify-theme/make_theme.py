@@ -36,7 +36,7 @@ FILE_URLS = {
         '/images/pdp/drops/pack-front.webp', '/images/pdp/drops/pack-back.webp',
         '/images/pdp/capsules/pack-front.webp', '/images/pdp/capsules/pack-back.webp',
         '/images/experts/haroon/clinic.webp', '/images/experts/haroon/consultation.webp', '/images/experts/haroon/coat.webp',
-        '/images/about/haroon.webp', '/images/about/haroon-2.webp']},
+        '/images/about/haroon-desk.webp', '/images/about/haroon-studio.webp']},
     '/images/hero/skardu.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu.webp?v=1797165720',
     '/images/hero/skardu-m.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu-m.webp?v=1797165731',
 }
