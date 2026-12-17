@@ -2,12 +2,13 @@
 // "Meet the brilliant minds": cards with a drop-shaped + button. Clicking opens a dialog with the
 // full bio. NAMES, TITLES AND BIOS ARE DUMMY TEXT until the real team details are supplied.
 import { useEffect, useRef, useState } from 'react';
+import LLink from './LLink';
 
 export const TEAM = [
   { id: 'founder', name: 'Waqar Ahmed', role: 'Founder and software engineer', photo: '/images/about/waqar.webp', photo2: '/images/about/waqar-mountain.webp',
     short: 'Founder of Himalayan Drop and software engineer from VIA University College, Denmark.',
     bio: ['Waqar is the founder of Himalayan Drop and a software engineer from VIA University College in Denmark.', 'He started the brand because he wanted shilajit he could check: where it comes from, how it is handled and what an independent lab found in it.', 'He leads the brand, the website and the relationship with every partner, from the mountain to the jar.', 'His focus on openness is what lets every customer see where their shilajit comes from and trust what is in the jar.'] },
-  { id: 'greek1', name: 'Haroon Ur Rashid', role: 'Traditional Unani Medicine Practitioner', photo: '/images/about/haroon.webp', photo2: '/images/about/haroon-2.webp', tall: true,
+  { id: 'greek1', name: 'Haroon Ur Rashid', role: 'Traditional Unani Medicine Practitioner', photo: '/images/about/haroon.webp', photo2: '/images/about/haroon-2.webp', tall: true, page: '/about/haroon-ur-rashid/',
     short: 'Unani medicine practitioner in our research and formulation team.',
     bio: ['Haroon Ur Rashid is a Unani medicine practitioner registered with Pakistan\u2019s National Council for Tibb. His work is rooted in Unani, the Greco-Arabic tradition of medicine.',
       'He brings more than 30 years of experience supporting men and women with fertility concerns. His areas of focus also include sexual health, men\u2019s hormonal health and digestive health.',
@@ -50,7 +51,9 @@ export default function AboutTeam() {
     document.addEventListener('keydown', k);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = prev; back.current?.focus(); };
+    // Smooth scrolling would otherwise take the mouse wheel and the bio could not be scrolled.
+    window.__lenis?.stop();
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = prev; window.__lenis?.start(); back.current?.focus(); };
   }, [open]);
 
   return (
@@ -72,7 +75,7 @@ export default function AboutTeam() {
 
       {p && (
         <div className="ab-modal" onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}>
-          <div className="ab-dlg" role="dialog" aria-modal="true" aria-label={p.name}>
+          <div className="ab-dlg" role="dialog" aria-modal="true" aria-label={p.name} data-lenis-prevent="">
             <button type="button" className="ab-x" aria-label="Close" onClick={() => setOpen(null)} autoFocus>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5 5 19" /></svg>
             </button>
@@ -81,6 +84,7 @@ export default function AboutTeam() {
               <h3>{p.name}</h3>
               <strong>{p.role}</strong>
               <div className="ab-dscroll">{p.bio.map((t, i) => <p key={i}>{t}</p>)}</div>
+              {p.page && <LLink href={p.page} className="ab-learn" onClick={() => setOpen(null)}>Learn more</LLink>}
             </div>
           </div>
         </div>

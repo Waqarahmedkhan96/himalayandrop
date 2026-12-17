@@ -164,3 +164,20 @@
 .fcard-ico { background: #fffaf2; }
 .fcard-ico img { filter: drop-shadow(0 2px 3px rgba(64, 1, 10, 0.2)); }
 @media (max-width: 520px) { .fcard-head { flex-wrap: wrap; } .fcard-serving { order: 3; margin-inline-start: 58px; } }
+
+/* Video and written review rows: sideways swipes stay in the row, but an up/down scroll that starts
+   on a card still moves the page (the Lenis attribute on these rows would otherwise trap it). */
+html.lenis .pvc-row, html.lenis .rsp-row, .pvc-row, .rsp-row { overscroll-behavior-y: auto; }
+
+/* Product-page video clips: the same drop-shaped play button as the home page reels. */
+html .pvc-play { width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background: linear-gradient(145deg, #fffaf0, #eed9a6); color: var(--burgundy); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55), inset 0 0 0 1.5px rgba(184, 143, 77, 0.6); }
+html .pvc-play svg { margin: 0; transform: rotate(-45deg) translateX(1px); }
+html[dir='rtl'] .pvc-play svg { transform: rotate(-45deg) scaleX(-1) translateX(1px); }
+html .pvc-play:hover { background: linear-gradient(145deg, #fffdf6, #f3e1b4); transform: rotate(45deg) scale(1.06); }
+
+/* Reviews heading on phones and tablets: centred, smaller, evenly wrapped (no forced break). */
+@media (max-width: 1023.98px) {
+  .rsp-head { justify-items: center; text-align: center; }
+  .rsp-head h2 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.12; text-wrap: balance; max-width: 22ch; margin-inline: auto; }
+  .rsp-head h2 br { display: none; }
+}

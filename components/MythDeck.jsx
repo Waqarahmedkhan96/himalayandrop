@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from './LangProvider';
 import RealIcon from './RealIcon';
-import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
+import { prefersReducedMotion } from '@/lib/gsap';
 import { usePdp } from './OriginContext';
 import { pdpText } from '@/lib/pdp';
 
@@ -90,61 +90,77 @@ export default function MythDeck({ kind }) {
     return () => mq.removeEventListener('change', set);
   }, []);
 
+  // Only run the reading timer while the deck is on screen, so nothing opens or moves while the
+  // page is scrolled past it.
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) { setInView(true); return undefined; }
+    const io = new IntersectionObserver(([en]) => setInView(en.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Give people time to read the myth, then turn the card over.
   useEffect(() => {
-    if (revealed || !auto || prefersReducedMotion()) return undefined;
+    if (revealed || !auto || !inView || prefersReducedMotion()) return undefined;
     const id = setTimeout(() => setRevealed(true), READ_MS);
     return () => clearTimeout(id);
-  }, [active, revealed, auto]);
+  }, [active, revealed, auto, inView]);
 
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      const st = { trigger: root.current, start: 'top 70%', once: true };
-      gsap.timeline({ scrollTrigger: st })
-        .from('.bd-copy > *', { y: 28, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out' })
-        .from('.md-lift', { y: 260, opacity: 0, stagger: 0.08, duration: 1.4, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.1)
-        .from('.md-ring', { scale: 0.7, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0.1);
-    },
-    { scope: root }
-  );
+  // No entrance animation on scroll: the section is simply there when you reach it.
 
   const rtl = lang === 'ar';
-  // Wheel: drag up/down with mouse or touch. Fan (phones): drag up/down with a mouse, swipe sideways with touch.
-  const amountOf = (d, e) => {
-    const dy = e.clientY - d.y;
-    const dx = e.clientX - d.x;
-    if ((wheel && !narrow) || d.type === 'mouse' || Math.abs(dy) > Math.abs(dx)) return dy;
-    return rtl ? -dx : dx;
-  };
+  // Every move goes the way it is asked for. Phones: the deck turns sideways and follows the finger,
+  // and the arrow buttons move it the way they point (next waits on the side the next arrow points
+  // away from). Desktop: the wheel turns up and down, following the mouse and the Up/Down keys.
+  const sideways = (d, e) => narrow && d.type !== 'mouse' && Math.abs(e.clientX - d.x) > Math.abs(e.clientY - d.y);
   const onDown = (e) => {
     drag.current = { x: e.clientX, y: e.clientY, type: e.pointerType, moved: false, card: e.target.closest?.('[data-i]') };
     stage.current?.setPointerCapture?.(e.pointerId);
   };
+  const setPull = (side, c) => {
+    stage.current?.style.setProperty('--swipe', side ? `${c * 0.06}deg` : '0deg');
+    stage.current?.style.setProperty('--pull', side ? '0px' : `${c * 0.5}px`);
+    stage.current?.style.setProperty('--pull-deg', side ? '0deg' : `${(rtl ? 1 : -1) * c * 0.08}deg`);
+  };
   const onMove = (e) => {
     const d = drag.current;
     if (!d) return;
-    const a = amountOf(d, e);
+    const side = sideways(d, e);
+    const a = side ? e.clientX - d.x : e.clientY - d.y;
     if (Math.abs(a) > 6) d.moved = true;
-    const c = Math.max(-80, Math.min(80, a));
-    stage.current?.style.setProperty('--pull', `${c * 0.5}px`);
-    stage.current?.style.setProperty('--pull-deg', `${(rtl ? 1 : -1) * c * 0.08}deg`);
+    // Phones: an up/down swipe scrolls the page and leaves the deck alone.
+    if (narrow && d.type !== 'mouse' && !side) return;
+    setPull(side, Math.max(-80, Math.min(80, a)));
   };
   const onUp = (e) => {
     const d = drag.current;
     drag.current = null;
-    stage.current?.style.setProperty('--pull', '0px');
-    stage.current?.style.setProperty('--pull-deg', '0deg');
+    setPull(false, 0);
     if (!d) return;
-    const a = amountOf(d, e);
-    if (Math.abs(a) > 40) { go(active + (a < 0 ? 1 : -1)); return; }
+    const side = sideways(d, e);
+    if (side) {
+      const dx = e.clientX - d.x;
+      // Finger right moves the deck right: in LTR the next card waits on the left.
+      if (Math.abs(dx) > 40) { go(active + ((rtl ? -dx : dx) > 0 ? 1 : -1)); return; }
+    } else if (!(narrow && d.type !== 'mouse')) {
+      const dy = e.clientY - d.y;
+      if (Math.abs(dy) > 40) { go(active + (dy < 0 ? 1 : -1)); return; }
+    }
     if (d.moved || !d.card) return;
     const i = Number(d.card.dataset.i);
     if (i === active) { setRevealed((r) => !r); setAuto(false); } else go(i);
   };
+  // The browser took the touch over (for example to scroll the page): drop the drag, no move.
+  const onCancel = () => { drag.current = null; setPull(false, 0); };
   const onKey = (e) => {
-    if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(active + 1); }
-    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); go(active - 1); }
+    // Up moves the wheel up (next on desktop); Right/Left follow the arrow buttons.
+    const fwd = narrow ? ['ArrowRight', 'ArrowDown'] : ['ArrowUp', 'ArrowRight'];
+    const back = narrow ? ['ArrowLeft', 'ArrowUp'] : ['ArrowDown', 'ArrowLeft'];
+    if (rtl && narrow) { fwd[0] = 'ArrowLeft'; back[0] = 'ArrowRight'; }
+    if (fwd.includes(e.key)) { e.preventDefault(); go(active + 1); }
+    if (back.includes(e.key)) { e.preventDefault(); go(active - 1); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRevealed((r) => !r); setAuto(false); }
   };
 
@@ -174,7 +190,7 @@ export default function MythDeck({ kind }) {
                 </>
               ) : (
                 <p className="md-wait">
-                  <span className="md-wait-bar"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                  <span className="md-wait-bar"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                   {t.reveal}
                 </p>
               )}
@@ -204,7 +220,7 @@ export default function MythDeck({ kind }) {
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
-          onPointerCancel={onUp}
+          onPointerCancel={onCancel}
           onKeyDown={onKey}
         >
           <div className="bd-glow" aria-hidden="true" />
@@ -260,7 +276,7 @@ export default function MythDeck({ kind }) {
                       </div>
                       <span className="me-seal" aria-hidden="true"><i /><i /></span>
                       {front && !revealed && (
-                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                       )}
                     </div>
                   ) : (
@@ -277,7 +293,7 @@ export default function MythDeck({ kind }) {
                       </div>
                       <span className="md-q" aria-hidden="true">?</span>
                       {front && !revealed && (
-                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}`} className={auto ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
+                        <span className="md-timer" aria-hidden="true"><i key={`${active}-${auto}-${inView}`} className={auto && inView ? 'run' : ''} style={{ animationDuration: `${READ_MS}ms` }} /></span>
                       )}
                       <svg className="bd-ridge" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M0 60 L0 42 L40 22 L70 36 L110 8 L150 34 L190 18 L230 40 L270 24 L300 34 L300 60 Z" />
