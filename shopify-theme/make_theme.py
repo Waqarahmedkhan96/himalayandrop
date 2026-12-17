@@ -29,6 +29,14 @@ ROUTES = [('/', 'home', {})] + [(p, p.strip('/'), {}) for p in PAGES if not p.st
 ROUTES = [(p, {'shop': 'shop', 'blog': 'blog', 'about/haroon-ur-rashid': 'haroon-ur-rashid'}.get(v, v), pr) for p, v, pr in ROUTES]
 
 FILE_URLS = {
+    # Images kept in Shopify Files (Content > Files) under their theme asset names, not as theme assets.
+    **{p: 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/' + ('i_' + p[len('/images/'):].replace('/', '__')) for p in [
+        '/images/pdp/gold-resin/pack-front.webp', '/images/pdp/silver-resin/pack-front.webp',
+        '/images/pdp/gummies/pack-front.webp', '/images/pdp/gummies/pack-back.webp',
+        '/images/pdp/drops/pack-front.webp', '/images/pdp/drops/pack-back.webp',
+        '/images/pdp/capsules/pack-front.webp', '/images/pdp/capsules/pack-back.webp',
+        '/images/experts/haroon/clinic.webp', '/images/experts/haroon/consultation.webp', '/images/experts/haroon/coat.webp',
+        '/images/about/haroon.webp', '/images/about/haroon-2.webp']},
     '/images/hero/skardu.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu.webp?v=1797165720',
     '/images/hero/skardu-m.webp': 'https://cdn.shopify.com/s/files/1/0952/7715/4640/files/hero-skardu-m.webp?v=1797165731',
 }
