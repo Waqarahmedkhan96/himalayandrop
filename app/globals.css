@@ -2197,7 +2197,8 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
 .is-wheel .md-fact { font-size: 13.5px; margin-top: 10px; line-height: 1.5; }
 .is-wheel .md-again { position: absolute; bottom: 12px; inset-inline-end: 18px; font-size: 10.5px; }
 .is-wheel .md-q { font-size: 150px; bottom: auto; top: 8px; inset-inline-end: 96px; }
-.is-wheel .bd-nav > button svg, [dir='rtl'] .is-wheel .bd-nav > button svg { transform: rotate(90deg); }
+/* Desktop wheel turns up and down: next (up) points up, previous (down) points down. */
+.is-wheel .bd-nav > button svg, [dir='rtl'] .is-wheel .bd-nav > button svg { transform: rotate(-90deg); }
 .is-wheel .bd-hint svg { animation-name: bdHintY; transform: rotate(90deg); }
 @keyframes bdHintY { 0%, 100% { transform: rotate(90deg); } 50% { transform: rotate(90deg) translateX(3px); } }
 
@@ -2212,10 +2213,10 @@ html[data-lang='ar'] h1, html[data-lang='ar'] h1 .line { line-height: 1.45 !impo
   .is-wheel .md-ring { top: 50%; inset-inline-start: calc(50% - var(--R)); border-width: 1.5px; }
   .is-wheel .md-ring span { display: none; }
   .is-wheel .md-ring::before { top: -5px; inset-inline-start: calc(50% - 5px); margin-top: 0; }
-  .is-wheel .md-card, [dir='rtl'] .is-wheel .md-card { margin-inline-start: 0; aspect-ratio: 270 / 372; transform-origin: 50% calc(50% + var(--R)); transform: rotate(calc(var(--d) * var(--step) + var(--pull-deg, 0deg) * -1)); opacity: calc(1 - var(--ad) * 0.58); filter: blur(calc(var(--ad) * 1.2px)) brightness(calc(1 - var(--ad) * 0.06)); transition-property: transform, filter, opacity; }
-  [dir='rtl'] .is-wheel .md-card { transform: rotate(calc(var(--d) * var(--step) * -1 + var(--pull-deg, 0deg))); }
-  .is-wheel .md-card.is-front, [dir='rtl'] .is-wheel .md-card.is-front { transform: rotate(calc(var(--pull-deg, 0deg) * -1)); opacity: 1; filter: none; }
-  [dir='rtl'] .is-wheel .md-card.is-front { transform: rotate(var(--pull-deg, 0deg)); }
+  .is-wheel .md-card, [dir='rtl'] .is-wheel .md-card { margin-inline-start: 0; aspect-ratio: 270 / 372; transform-origin: 50% calc(50% + var(--R)); transform: rotate(calc(var(--d) * var(--step) * -1 + var(--swipe, 0deg))); opacity: calc(1 - var(--ad) * 0.58); filter: blur(calc(var(--ad) * 1.2px)) brightness(calc(1 - var(--ad) * 0.06)); transition-property: transform, filter, opacity; }
+  /* The next card waits on the side the next arrow points away from, so the deck moves the way the arrow points. */
+  [dir='rtl'] .is-wheel .md-card { transform: rotate(calc(var(--d) * var(--step) + var(--swipe, 0deg))); }
+  .is-wheel .md-card.is-front, [dir='rtl'] .is-wheel .md-card.is-front { transform: rotate(var(--swipe, 0deg)); opacity: 1; filter: none; }
   .is-wheel .md-card .bd-card-in { display: flex; flex-direction: column; align-items: stretch; padding: 18px; border-radius: 22px; }
   .is-wheel .md-card .bd-top { width: 100%; }
   .is-wheel .md-card .md-art { align-self: flex-start; }

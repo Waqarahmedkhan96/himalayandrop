@@ -1,5 +1,6 @@
 'use client';
-// Product page: the product in a cream disc with its benefit topics around it (tabs on phones),
+// Product page: the product in a cream disc with its benefit topics around it (text labels on a ring
+// on phones, with the icon tabs below),
 // and one detail card that changes with the topic. Wording comes from lib/benefit-items.js:
 // shilajit lines are "traditionally used" or "early research", zinc and selenium lines follow the
 // EU authorised claims. Do not make these flat promises; check any change with a regulatory adviser.
@@ -28,6 +29,28 @@ const PN = {
   'shilajit-capsules': { en: 'Daily Capsules', da: 'Daglige kapsler' },
 };
 
+// Product shown in the disc: the labelled jar, tin or bottle, front first. Where a back label exists,
+// desktop hover turns the product round to show it.
+const PACK = {
+  'shilajit-gold-resin': { front: '/images/pdp/gold-resin/pack-front.webp' },
+  'shilajit-silver-resin': { front: '/images/pdp/silver-resin/pack-front.webp' },
+  'shilajit-gummies': { front: '/images/pdp/gummies/pack-front.webp', back: '/images/pdp/gummies/pack-back.webp' },
+  'shilajit-drops': { front: '/images/pdp/drops/pack-front.webp', back: '/images/pdp/drops/pack-back.webp' },
+  'shilajit-capsules': { front: '/images/pdp/capsules/pack-front.webp', back: '/images/pdp/capsules/pack-back.webp' },
+};
+
+// Phones: the topics sit on a ring around the disc, clockwise from the top left (in % of the stage).
+// Eight topics take fixed places like a clock face: two above, two on each side, two below. Side
+// labels hug the screen edge (e = 'l' or 'r') so long words have room.
+const RING8 = [[27, 6], [73, 6], [99, 36, 'r'], [99, 64, 'r'], [73, 94], [27, 94], [1, 64, 'l'], [1, 36, 'l']];
+function ring(n) {
+  if (n === 8) return RING8.map(([x, y, e]) => ({ x, y, e }));
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((-90 - 180 / n + (360 / n) * i) * Math.PI) / 180;
+    return { x: 50 + 37 * Math.cos(a), y: 50 + 44 * Math.sin(a) };
+  });
+}
+
 // Stage geometry (viewBox 1000 x 500): disc in the middle, topics on an ellipse around it.
 const CX = 500, CY = 250, DISC = 142, RX = 262, RY = 190, SPAN = 54;
 
@@ -46,6 +69,8 @@ export default function PdpBenefits({ product, kind }) {
   const t = T[lang] || T.en;
   const items = useMemo(() => pdpBenefitItems(kind, lang), [kind, lang]);
   const pts = useMemo(() => place(items.length), [items.length]);
+  const rpts = useMemo(() => ring(items.length), [items.length]);
+  const pack = PACK[product.handle] || { front: product.image };
   const [on, setOn] = useState(0);
   const cur = items[on] || items[0];
 
@@ -68,15 +93,18 @@ export default function PdpBenefits({ product, kind }) {
               return <path key={i} className={i === on ? 'is-on' : ''} d={`M ${sx} ${sy} L ${p.x} ${p.y}`} stroke="rgba(88,15,27,0.32)" strokeWidth="2" strokeDasharray="1 7" strokeLinecap="round" fill="none" />;
             })}
           </svg>
-          <div className="pbx-disc">
-            <img src={product.image} alt="" width="300" height="300" loading="lazy" decoding="async" />
+          <div className={`pbx-disc${pack.back ? ' has-back' : ''}`}>
+            <div className="pbx-turn">
+              <img className="pbx-front" src={pack.front} alt="" loading="lazy" decoding="async" />
+              {pack.back && <img className="pbx-back" src={pack.back} alt="" loading="lazy" decoding="async" />}
+            </div>
           </div>
           <ul className="pbx-pills">
             {items.map((it, i) => (
-              <li key={it.title} style={{ left: `${pts[i].x / 10}%`, top: `${(pts[i].y / 500) * 100}%` }} data-side={pts[i].dir < 0 ? 'l' : 'r'}>
+              <li key={it.title} style={{ '--dx': `${pts[i].x / 10}%`, '--dy': `${(pts[i].y / 500) * 100}%`, '--mx': `${rpts[i].x}%`, '--my': `${rpts[i].y}%` }} data-side={pts[i].dir < 0 ? 'l' : 'r'} data-edge={rpts[i].e}>
                 <button type="button" className="pbx-pill" aria-pressed={i === on} aria-controls="pbx-detail" onClick={() => setOn(i)}>
                   <span className="pbx-ic"><img src={it.img} alt="" width="28" height="28" loading="lazy" /></span>
-                  <span>{it.title}</span>
+                  <span className="pbx-pt">{it.title}</span>
                 </button>
               </li>
             ))}

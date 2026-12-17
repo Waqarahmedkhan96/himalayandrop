@@ -40,7 +40,7 @@ const T = {
     own: [['energy'], ['allinone'], ['immunity', 'skin']],
     prefix: 'Sample review. ',
     vPill: 'Video reviews', vH: 'Real rituals,', vH2: 'filmed at home.', vP: 'Short clips of how Himalayan Drop fits into a morning, a workday or a gift. Sample videos until our first customer clips arrive.', sampleVideo: 'Sample video', mute: 'Sound on or off', play: 'Play video', pause: 'Pause video',
-    sEyebrow: 'Customer reviews', sH: 'Every batch is lab-tested.', sH2: 'Here’s what that actually', sHem: 'feels like.',
+    sEyebrow: 'Customer reviews', sH: 'Every batch is lab‑tested.', sH2: 'Here’s what that actually', sHem: 'feels like.',
     sP: ['Real words from real rituals.', ' Filter by what you care about: each topic shows what customers noticed most.'],
     trust: [['box', 'Reviews from real orders', 'Only customers who bought from us can leave a review.'], ['coin', 'Never paid for a review', 'We never pay for reviews or change what customers write.'], ['shield', 'Shown as written', 'Every approved review is published in full, good or bad.']],
     learn: 'Learn more', readMore: 'Read full review', readLess: 'Show less',
@@ -206,9 +206,8 @@ export default function ReviewSpotlight({ product, kind }) {
         <div className="rsp-head">
           <div>
             <span className="rsp-eyebrow">{t.sEyebrow}</span>
-            <h2 id="rsp-title">{t.sH}<br />{t.sH2} <em>{t.sHem}</em></h2>
+            <h2 id="rsp-title">{t.sH}{' '}<br />{t.sH2} <em>{t.sHem}</em></h2>
           </div>
-          <p className="rsp-lead"><strong>{t.sP[0]}</strong>{t.sP[1]} <span className="rsp-sample">{t.sample}</span></p>
         </div>
 
         <div className="rsp-trust">

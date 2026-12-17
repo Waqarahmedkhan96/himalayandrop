@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from './LangProvider';
 import RealIcon from './RealIcon';
-import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
+import { prefersReducedMotion } from '@/lib/gsap';
 import { usePdp } from './OriginContext';
 import { pdpText } from '@/lib/pdp';
 
@@ -97,54 +97,55 @@ export default function MythDeck({ kind }) {
     return () => clearTimeout(id);
   }, [active, revealed, auto]);
 
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      const st = { trigger: root.current, start: 'top 70%', once: true };
-      gsap.timeline({ scrollTrigger: st })
-        .from('.bd-copy > *', { y: 28, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out' })
-        .from('.md-lift', { y: 260, opacity: 0, stagger: 0.08, duration: 1.4, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.1)
-        .from('.md-ring', { scale: 0.7, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0.1);
-    },
-    { scope: root }
-  );
+  // No entrance animation on scroll: the section is simply there when you reach it.
 
   const rtl = lang === 'ar';
-  // Wheel: drag up/down with mouse or touch. Fan (phones): drag up/down with a mouse, swipe sideways with touch.
-  const amountOf = (d, e) => {
-    const dy = e.clientY - d.y;
-    const dx = e.clientX - d.x;
-    if ((wheel && !narrow) || d.type === 'mouse' || Math.abs(dy) > Math.abs(dx)) return dy;
-    return rtl ? -dx : dx;
-  };
+  // Every move goes the way it is asked for. Phones: the deck turns sideways and follows the finger,
+  // and the arrow buttons move it the way they point (next waits on the side the next arrow points
+  // away from). Desktop: the wheel turns up and down, following the mouse and the Up/Down keys.
+  const sideways = (d, e) => narrow && d.type !== 'mouse' && Math.abs(e.clientX - d.x) > Math.abs(e.clientY - d.y);
   const onDown = (e) => {
     drag.current = { x: e.clientX, y: e.clientY, type: e.pointerType, moved: false, card: e.target.closest?.('[data-i]') };
     stage.current?.setPointerCapture?.(e.pointerId);
   };
+  const setPull = (side, c) => {
+    stage.current?.style.setProperty('--swipe', side ? `${c * 0.06}deg` : '0deg');
+    stage.current?.style.setProperty('--pull', side ? '0px' : `${c * 0.5}px`);
+    stage.current?.style.setProperty('--pull-deg', side ? '0deg' : `${(rtl ? 1 : -1) * c * 0.08}deg`);
+  };
   const onMove = (e) => {
     const d = drag.current;
     if (!d) return;
-    const a = amountOf(d, e);
+    const side = sideways(d, e);
+    const a = side ? e.clientX - d.x : e.clientY - d.y;
     if (Math.abs(a) > 6) d.moved = true;
-    const c = Math.max(-80, Math.min(80, a));
-    stage.current?.style.setProperty('--pull', `${c * 0.5}px`);
-    stage.current?.style.setProperty('--pull-deg', `${(rtl ? 1 : -1) * c * 0.08}deg`);
+    setPull(side, Math.max(-80, Math.min(80, a)));
   };
   const onUp = (e) => {
     const d = drag.current;
     drag.current = null;
-    stage.current?.style.setProperty('--pull', '0px');
-    stage.current?.style.setProperty('--pull-deg', '0deg');
+    setPull(false, 0);
     if (!d) return;
-    const a = amountOf(d, e);
-    if (Math.abs(a) > 40) { go(active + (a < 0 ? 1 : -1)); return; }
+    const side = sideways(d, e);
+    if (side) {
+      const dx = e.clientX - d.x;
+      // Finger right moves the deck right: in LTR the next card waits on the left.
+      if (Math.abs(dx) > 40) { go(active + ((rtl ? -dx : dx) > 0 ? 1 : -1)); return; }
+    } else {
+      const dy = e.clientY - d.y;
+      if (Math.abs(dy) > 40) { go(active + (dy < 0 ? 1 : -1)); return; }
+    }
     if (d.moved || !d.card) return;
     const i = Number(d.card.dataset.i);
     if (i === active) { setRevealed((r) => !r); setAuto(false); } else go(i);
   };
   const onKey = (e) => {
-    if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(active + 1); }
-    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); go(active - 1); }
+    // Up moves the wheel up (next on desktop); Right/Left follow the arrow buttons.
+    const fwd = narrow ? ['ArrowRight', 'ArrowDown'] : ['ArrowUp', 'ArrowRight'];
+    const back = narrow ? ['ArrowLeft', 'ArrowUp'] : ['ArrowDown', 'ArrowLeft'];
+    if (rtl && narrow) { fwd[0] = 'ArrowLeft'; back[0] = 'ArrowRight'; }
+    if (fwd.includes(e.key)) { e.preventDefault(); go(active + 1); }
+    if (back.includes(e.key)) { e.preventDefault(); go(active - 1); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRevealed((r) => !r); setAuto(false); }
   };
 
