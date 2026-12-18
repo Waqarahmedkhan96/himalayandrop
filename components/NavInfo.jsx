@@ -21,7 +21,10 @@ const T = {
     '/reviews/': ['Reviews', 'Wall of Wellness', 'Real rituals, in their own words.'],
     '/distributors/': ['Distributors', 'Find us in 11 countries', 'Or bring us to your store.'],
     '/contact/': ['Contact', 'Write to us', 'We read every message.'],
-    faq: ['How long does a jar last?', 'Is it lab tested?'],
+    how: ['Scoop', 'Dissolve', 'Daily'],
+    faqs: ['Product', 'Quality', 'Delivery'],
+    sample: 'Sample',
+    talk: [['Sofie L.', 'Five quiet minutes a day.'], ['Amir K.', 'Love the batch number.']],
   },
   da: {
     '/our-shilajit/': ['Vores shilajit', 'Én oprindelse', 'Skardu, over 5.000 m.'],
@@ -36,9 +39,33 @@ const T = {
     '/reviews/': ['Anmeldelser', 'Wall of Wellness', 'Ægte ritualer, med deres egne ord.'],
     '/distributors/': ['Forhandlere', 'Find os i 11 lande', 'Eller tag os ind i din butik.'],
     '/contact/': ['Kontakt', 'Skriv til os', 'Vi læser hver besked.'],
-    faq: ['Hvor længe varer et glas?', 'Er det labtestet?'],
+    how: ['Tag', 'Opløs', 'Dagligt'],
+    faqs: ['Produkt', 'Kvalitet', 'Levering'],
+    sample: 'Eksempel',
+    talk: [['Sofie L.', 'Fem rolige minutter.'], ['Amir K.', 'Godt med batchnummer.']],
   },
 };
+
+const Ring = ({ children, label }) => (
+  <span className="nfi-ic">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22.5" fill="url(#nfiFill)" stroke="url(#nfiGold)" strokeWidth="1.3" />
+      {children}
+    </svg>
+    <b>{label}</b>
+  </span>
+);
+
+// Shared gold gradient for the menu icons, drawn once.
+const GoldDefs = () => (
+  <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+    <defs>
+      <linearGradient id="nfiGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f3dca4" /><stop offset=".55" stopColor="#cca25e" /><stop offset="1" stopColor="#9c7434" /></linearGradient>
+      <radialGradient id="nfiFill" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#6e1020" /><stop offset="1" stopColor="#2c0007" /></radialGradient>
+      <radialGradient id="nfiResin" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#5a3420" /><stop offset="1" stopColor="#1a0a05" /></radialGradient>
+    </defs>
+  </svg>
+);
 
 function Visual({ k, t }) {
   switch (k) {
@@ -71,12 +98,49 @@ function Visual({ k, t }) {
         </span>
       );
     case '/how-to-use/':
-      return <span className="nfi-v nfi-photo"><img src="/images/authentic/dissolve.webp" alt="" /></span>;
+      return (
+        <span className="nfi-v nfi-icons">
+          <GoldDefs />
+          <Ring label={t.how[0]}>
+            <path d="M12 30 C12 25 17 22 22 23 C26 24 27 28 25 31 C22 35 14 35 12 30Z" fill="none" stroke="url(#nfiGold)" strokeWidth="1.4" />
+            <path d="M25 27 L37 17" stroke="url(#nfiGold)" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M14 28 C15 25 19 24 22 25.5 C21 28 17 29.5 14 28Z" fill="url(#nfiResin)" />
+          </Ring>
+          <Ring label={t.how[1]}>
+            <path d="M16 19 L18 35 C18.3 36.6 19.4 37.5 21 37.5 L27 37.5 C28.6 37.5 29.7 36.6 30 35 L32 19Z" fill="none" stroke="url(#nfiGold)" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M17.6 27 L30.4 27 L29.4 35 C29.2 36 28.4 36.6 27.4 36.6 L20.6 36.6 C19.6 36.6 18.8 36 18.6 35Z" fill="#b5762f" opacity=".85" />
+            <path d="M27 31 L33 11" stroke="url(#nfiGold)" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M13 23 C18 20.5 30 20.5 35 23" fill="none" stroke="url(#nfiGold)" strokeWidth=".9" strokeDasharray="2 2" />
+          </Ring>
+          <Ring label={t.how[2]}>
+            <rect x="13" y="15" width="22" height="20" rx="3" fill="none" stroke="url(#nfiGold)" strokeWidth="1.4" />
+            <path d="M13 20.5 H35 M18 12.5 V17 M30 12.5 V17" stroke="url(#nfiGold)" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M19 27.5 L22.5 31 L29.5 24" fill="none" stroke="url(#nfiGold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </Ring>
+        </span>
+      );
     case '/faq/':
       return (
-        <span className="nfi-v nfi-faq">
-          <svg viewBox="0 0 60 76" width="44" height="56" aria-hidden="true"><path d="M30 2C20 20 6 34 6 50a24 24 0 0 0 48 0C54 34 40 20 30 2Z" fill="#cca25e" /><text x="30" y="60" textAnchor="middle" fontSize="30" fontFamily="Georgia, serif" fill="#40010a">?</text></svg>
-          <span className="nfi-chips">{t.faq.map((q) => <b key={q}>{q}</b>)}</span>
+        <span className="nfi-v nfi-icons nfi-faqset">
+          <GoldDefs />
+          <svg className="nfi-bubbles" viewBox="0 0 56 30" aria-hidden="true">
+            <path d="M4 4 H30 a3 3 0 0 1 3 3 V17 a3 3 0 0 1 -3 3 H14 L8 25 V20 H4 a3 3 0 0 1 -3 -3 V7 a3 3 0 0 1 3 -3Z" fill="none" stroke="url(#nfiGold)" strokeWidth="1.3" />
+            <text x="17" y="16.5" textAnchor="middle" fontSize="12" fontFamily="Georgia, serif" fill="#e2c487">?</text>
+            <path d="M38 10 H52 a3 3 0 0 1 3 3 V20 a3 3 0 0 1 -3 3 H50 V27 L45 23 H38 a3 3 0 0 1 -3 -3" fill="none" stroke="url(#nfiGold)" strokeWidth="1.3" />
+            <circle cx="42" cy="16.5" r="1.1" fill="#e2c487" /><circle cx="46" cy="16.5" r="1.1" fill="#e2c487" /><circle cx="50" cy="16.5" r="1.1" fill="#e2c487" />
+          </svg>
+          <span className="nfi-row">
+            <Ring label={t.faqs[0]}>
+              <path d="M24 17 C20 14.5 15.5 14.5 12 15.5 V33 C15.5 32 20 32 24 34.5 C28 32 32.5 32 36 33 V15.5 C32.5 14.5 28 14.5 24 17Z M24 17 V34.5" fill="none" stroke="url(#nfiGold)" strokeWidth="1.4" strokeLinejoin="round" />
+            </Ring>
+            <Ring label={t.faqs[1]}>
+              <path d="M24 12 L34 16 V23.5 C34 29.5 29.8 34 24 36 C18.2 34 14 29.5 14 23.5 V16Z" fill="none" stroke="url(#nfiGold)" strokeWidth="1.4" strokeLinejoin="round" />
+              <path d="M19.5 24 L22.8 27.3 L28.8 21" fill="none" stroke="url(#nfiGold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </Ring>
+            <Ring label={t.faqs[2]}>
+              <path d="M24 13 L35 18.5 V30.5 L24 36 L13 30.5 V18.5Z M13 18.5 L24 24 L35 18.5 M24 24 V36 M18.5 15.7 L29.5 21.2" fill="none" stroke="url(#nfiGold)" strokeWidth="1.3" strokeLinejoin="round" />
+            </Ring>
+          </span>
         </span>
       );
     case '/about/':
@@ -93,28 +157,23 @@ function Visual({ k, t }) {
         </span>
       );
     case '/blog/':
-      return <span className="nfi-v nfi-photo"><img src="/images/blog-gummies.webp" alt="" /></span>;
+      return <span className="nfi-v nfi-photo nfi-journal"><img src="/images/nav/journal-peaks.webp" alt="" /></span>;
     case '/reviews/':
       return (
-        <span className="nfi-v nfi-wall">
-          {['/images/products/gold-resin/02.webp', '/images/products/gummies/02.webp', '/images/products/drops/02.webp'].map((s, i) => (
-            <span key={s} className={`nfi-card c${i}`}><img src={s} alt="" /><i aria-hidden="true" /></span>
+        <span className="nfi-v nfi-talk">
+          {t.talk.map(([n, line], i) => (
+            <span key={n} className={`nfi-msg m${i}`}>
+              <i className="nfi-av" aria-hidden="true">{n[0]}</i>
+              <span className="nfi-bub"><b>{n}</b><span>{line}</span></span>
+            </span>
           ))}
+          <em className="nfi-sample">{t.sample}</em>
         </span>
       );
     case '/distributors/':
       return <span className="nfi-v nfi-map"><img src="/images/world-dots.svg" alt="" /></span>;
     case '/contact/':
-      return (
-        <span className="nfi-v nfi-env">
-          <svg viewBox="0 0 140 92" width="140" height="92" aria-hidden="true">
-            <rect x="2" y="2" width="136" height="88" rx="8" fill="#f7f1e8" />
-            <path d="M4 6 L70 54 L136 6" fill="none" stroke="#cca25e" strokeWidth="1.4" />
-            <circle cx="70" cy="52" r="15" fill="#7a1424" />
-          </svg>
-          <img src="/images/logo-mark.png" alt="" className="nfi-seal-logo" />
-        </span>
-      );
+      return <span className="nfi-v nfi-photo nfi-letter"><img src="/images/nav/contact-envelope.webp" alt="" /></span>;
     default:
       return null;
   }
