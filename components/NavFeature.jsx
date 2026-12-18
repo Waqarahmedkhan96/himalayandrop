@@ -11,7 +11,7 @@ const PREVIEW = {
   '/products/shilajit-gummies/': { img: '/images/pdp/gummies/pack-front.webp' },
   '/products/shilajit-drops/': { img: '/images/pdp/drops/pack-front.webp' },
   '/products/shilajit-capsules/': { img: '/images/pdp/capsules/pack-front.webp' },
-  '/bundles/': { img: '/images/bundles/summit-set.webp', wide: true },
+  '/bundles/': { img: '/images/bundles/viking-box.webp', photo: true },
 };
 
 // [small gold line, name, one short line]
@@ -42,7 +42,7 @@ function Preview({ t, hover }) {
   const p = PREVIEW[key];
   return (
     <Link href={key} className="nav-feature nfx nfx-a">
-      <span className={`nfx-stage ${p.wide ? 'wide' : ''} ${p.jar ? 'jar' : ''}`} key={key}>
+      <span className={`nfx-stage ${p.wide ? 'wide' : ''} ${p.jar ? 'jar' : ''} ${p.photo ? 'photo' : ''}`} key={key}>
         <img src={p.img} alt="" />
       </span>
       <span className="nfx-in" key={key + 't'}>
