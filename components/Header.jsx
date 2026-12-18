@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
 import { useLang, useT } from './LangProvider';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
-import NavFeature, { usePanelVariant, PanelSwitch } from './NavFeature';
+import NavFeature from './NavFeature';
 
 const T = {
   en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
@@ -52,7 +52,6 @@ export default function Header() {
   const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
   const [hov, setHov] = useState(null);
-  const panel = usePanelVariant();
   const pathname = usePathname();
 
   // Any navigation closes the phone menu, also back/forward and #anchors.
@@ -182,7 +181,6 @@ export default function Header() {
         })()}
       </nav>
 
-      <PanelSwitch variant={panel} />
       <header className={`header ${hidden && !menuOpen ? 'hidden' : ''}`}>
         <div className="header-inner">
           <button className={`icon-btn menu-btn ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen((m) => !m)} aria-label={t.menu} aria-expanded={menuOpen}>
@@ -220,7 +218,7 @@ export default function Header() {
                           );
                         })}
                       </ul>
-                      {g.feature && g.items.some((x) => x.img) && <NavFeature variant={panel} hover={hov} />}
+                      {g.feature && g.items.some((x) => x.img) && <NavFeature hover={hov} />}
                       {g.feature && !g.items.some((x) => x.img) && (
                         <Link href={g.feature.href} className="nav-feature">
                           <span className="nav-feature-img"><img src={g.feature.img} alt="" loading="lazy" /></span>
