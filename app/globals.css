@@ -3780,11 +3780,12 @@ html.qz-open, html.qz-open body { overflow: hidden; }
 .nfi-ways .w-light svg { stroke: #7a1424; fill: none; }
 
 /* ===== Benefits motion previews (branch benefits-motion) ===== */
-.bm-switch-wrap { display: flex; justify-content: center; padding: 18px 16px 0; }
-.bm-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: #2c0007; box-shadow: 0 12px 28px -14px rgba(44, 0, 7, 0.6); }
-.bm-switch > span { padding: 0 10px 0 12px; font-size: 11px; font-weight: 700; color: var(--gold-soft); }
-.bm-switch button { border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; color: rgba(247, 241, 232, 0.75); background: transparent; cursor: pointer; }
-.bm-switch button.on { background: var(--cream); color: #40010a; }
+
+.bm-switch-wrap { display: flex; justify-content: center; margin: -10px 0 18px; }
+.bm-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fffaf3; box-shadow: 0 0 0 1px rgba(184, 143, 77, 0.35); }
+.bm-switch button { border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: rgba(64, 1, 10, 0.65); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.3s, color 0.3s; }
+.bm-switch button.on { background: #580f1b; color: #f7f1e8; }
+.bm-switch button:focus-visible { outline: 2px solid #b88f4d; outline-offset: 2px; }
 .bm-section .kind-tabs { margin-bottom: 26px; }
 
 /* Shared stage: warm cream, hairline gold, engraved feel */

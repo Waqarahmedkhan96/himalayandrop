@@ -3,26 +3,24 @@
 // 1. Orbit: benefits circle the product on a flat dial that turns to the chosen one.
 // 2. Constellation: benefits are stars around the product; a gold thread draws
 //    from the product to the chosen star while dust drifts in the background.
-// A small switcher on top compares them with the current design.
+// A small switch on top lets visitors pick the view they like.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from './LLink';
 import { useLang } from './LangProvider';
 import { ScrollTrigger, prefersReducedMotion } from '@/lib/gsap';
 import { getKinds, getBenefits } from '@/lib/benefits';
 import KindTabs from './KindTabs';
-import BenefitsExplorer from './BenefitsExplorer';
 import { Arrow } from './Arrow';
 
 const T = {
-  en: { eyebrow: 'Benefits of shilajit', h: 'One mountain,', hg: 'every ritual.', p: 'Choose a format to see the benefits of shilajit and what makes ours different.', choose: 'Choose a product', discover: 'Discover', preview: 'Preview' },
-  da: { eyebrow: 'Fordele ved shilajit', h: 'Ét bjerg,', hg: 'alle ritualer.', p: 'Vælg en form og se fordelene ved shilajit, og hvad der gør vores anderledes.', choose: 'Vælg et produkt', discover: 'Se', preview: 'Forhåndsvisning' },
+  en: { eyebrow: 'Benefits of shilajit', h: 'One mountain,', hg: 'every ritual.', p: 'Choose a format to see the benefits of shilajit and what makes ours different.', choose: 'Choose a product', discover: 'Discover', view: 'View', b: 'Orbit', e: 'Constellation' },
+  da: { eyebrow: 'Fordele ved shilajit', h: 'Ét bjerg,', hg: 'alle ritualer.', p: 'Vælg en form og se fordelene ved shilajit, og hvad der gør vores anderledes.', choose: 'Vælg et produkt', discover: 'Se', view: 'Visning', b: 'Kredsløb', e: 'Stjernebillede' },
 };
 const tr = (lang) => T[lang] || T.en;
 
 const VARIANTS = [
-  ['now', 'Current'],
-  ['b', '1 · Orbit'],
-  ['e', '2 · Constellation'],
+  ['b', 'Orbit'],
+  ['e', 'Constellation'],
 ];
 const DWELL = 3800;
 
@@ -280,18 +278,7 @@ export default function BenefitsMotion() {
 
   return (
     <>
-      <div className="bm-switch-wrap">
-        <div className="bm-switch" role="tablist" aria-label={t.preview}>
-          <span>{t.preview}</span>
-          {VARIANTS.map(([k, label]) => (
-            <button key={k} type="button" role="tab" aria-selected={v === k} className={v === k ? 'on' : ''} onClick={() => pick(k)}>{label}</button>
-          ))}
-        </div>
-      </div>
-      {v === 'now' ? (
-        <BenefitsExplorer />
-      ) : (
-        <section id="benefits" className={`section bm-section bm-v-${v}`}>
+      <section id="benefits" className={`section bm-section bm-v-${v}`}>
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">{t.eyebrow}</span>
@@ -299,14 +286,20 @@ export default function BenefitsMotion() {
               <p>{t.p}</p>
             </div>
             <KindTabs active={active} onChange={setActive} label={t.choose} />
+            <div className="bm-switch-wrap">
+              <div className="bm-switch" role="tablist" aria-label={t.view}>
+                {VARIANTS.map(([k]) => (
+                  <button key={k} type="button" role="tab" aria-selected={v === k} className={v === k ? 'on' : ''} onClick={() => pick(k)}>{t[k]}</button>
+                ))}
+              </div>
+            </div>
             {v === 'b' && <Orbit key={`b-${active}`} kind={kind} b={b} />}
             {v === 'e' && <Constellation key={`e-${active}`} kind={kind} b={b} />}
             <div className="bx-cta">
               <Link href={kind.href} className="btn">{t.discover} {b.title} <Arrow /></Link>
             </div>
           </div>
-        </section>
-      )}
+      </section>
     </>
   );
 }
