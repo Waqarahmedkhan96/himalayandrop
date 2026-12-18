@@ -51,7 +51,6 @@ export default function Header() {
   useEffect(() => { try { if (localStorage.getItem('menu-theme') === 'dark') setMenuTheme('dark'); } catch (e) {} }, []);
   const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
-  const [hov, setHov] = useState(null);
   const pathname = usePathname();
 
   // Any navigation closes the phone menu, also back/forward and #anchors.
@@ -197,12 +196,12 @@ export default function Header() {
                   <div className="nav-panel">
                     <div className="nav-panel-card">
                       <ul className={`nav-links ${g.items.some((it) => it.img) ? 'with-img' : ''}`}>
-                        {g.items.map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => {
+                        {(g.items.some((x) => x.img) ? [...g.items.filter((x) => x.href !== '/shop/' && x.href !== '/bundles/'), ...g.items.filter((x) => x.href === '/shop/')] : g.items).map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => {
                           // Bundles is the offer card, as in the phone menu: burgundy, its saving on a gold strip.
                           const offer = it.href === '/bundles/' && it.img;
                           return (
                           <li key={it.href + it.label}>
-                            <Link href={it.href} className={offer ? 'has-img nav-offer' : it.img ? 'has-img' : undefined} onMouseEnter={() => setHov(it.href)} onFocus={() => setHov(it.href)}>
+                            <Link href={it.href} className={offer ? 'has-img nav-offer' : it.href === '/shop/' && it.img ? 'has-img nav-allp' : it.img ? 'has-img' : undefined}>
                               {it.img && <span className={`nav-thumb ${it.href === '/shop/' ? 'all' : ''}`}><img src={it.href === '/shop/' ? '/images/collection-lineup.webp' : it.img} alt="" loading="lazy" /></span>}
                               <span className="nav-txt">
                                 <strong>{it.label}</strong>
@@ -213,12 +212,13 @@ export default function Header() {
                                   : it.text}</span>}
                               </span>
                               {offer && <span className="nav-save"><Icon name="tag" size={14} />{it.text}</span>}
+                              {it.href === '/shop/' && it.img && <span className="nav-allp-go"><Arrow size={14} /></span>}
                             </Link>
                           </li>
                           );
                         })}
                       </ul>
-                      {g.feature && g.items.some((x) => x.img) && <NavFeature hover={hov} />}
+                      {g.feature && g.items.some((x) => x.img) && <NavFeature />}
                       {g.feature && !g.items.some((x) => x.img) && (
                         <Link href={g.feature.href} className="nav-feature">
                           <span className="nav-feature-img"><img src={g.feature.img} alt="" loading="lazy" /></span>
