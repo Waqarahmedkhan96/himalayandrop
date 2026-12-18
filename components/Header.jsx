@@ -11,10 +11,12 @@ import { site } from '@/lib/site';
 import { useLang, useT } from './LangProvider';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
+import NavFeature from './NavFeature';
+import NavInfo from './NavInfo';
 
 const T = {
-  en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
-  da: { themeLabel: 'Menufarve', cream: 'Creme', dark: 'Mørk', mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
+  en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', bundSub: 'Curated sets', allSub: 'The full collection', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
+  da: { themeLabel: 'Menufarve', cream: 'Creme', dark: 'Mørk', mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', bundSub: 'Udvalgte sæt', allSub: 'Hele kollektionen', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
   de: { mobile: 'Mobil', main: 'Hauptmenü', login: 'Anmelden', create: 'Konto erstellen', discover: 'Entdecken', account: 'Konto', cart: (n) => `Warenkorb öffnen, ${n} Artikel`, menu: 'Menü', viewAll: 'Alle Produkte ansehen', trust: ['Jede Charge laborgeprüft', '60 Tage Geld-zurück-Garantie'] },
   fr: { mobile: 'Mobile', main: 'Menu principal', login: 'Connexion', create: 'Créer un compte', discover: 'Découvrir', account: 'Compte', cart: (n) => `Ouvrir le panier, ${n} articles`, menu: 'Menu', viewAll: 'Voir tous les produits', trust: ['Chaque lot testé en laboratoire', 'Garantie satisfait ou remboursé 60 jours'] },
   es: { mobile: 'Móvil', main: 'Menú principal', login: 'Iniciar sesión', create: 'Crear cuenta', discover: 'Descubrir', account: 'Cuenta', cart: (n) => `Abrir carrito, ${n} artículos`, menu: 'Menú', viewAll: 'Ver todos los productos', trust: ['Cada lote analizado en laboratorio', 'Garantía de devolución de 60 días'] },
@@ -50,6 +52,19 @@ export default function Header() {
   useEffect(() => { try { if (localStorage.getItem('menu-theme') === 'dark') setMenuTheme('dark'); } catch (e) {} }, []);
   const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
+  // Each dropdown starts under the left edge of its word. If it would run past the
+  // header's right edge, it slides left just enough to stay inside.
+  const placePanel = (grp) => {
+    const card = grp.querySelector('.nav-panel-card');
+    const inner = grp.closest('.header-inner');
+    const top = grp.querySelector('.nav-top');
+    if (!card || !inner || !top) return;
+    const g = grp.getBoundingClientRect();
+    const limit = inner.getBoundingClientRect().right - 12;
+    const shift = Math.min(0, limit - (g.left + card.offsetWidth));
+    grp.style.setProperty('--nav-shift', `${Math.round(shift)}px`);
+  };
+  const [hov, setHov] = useState(null);
   const pathname = usePathname();
 
   // Any navigation closes the phone menu, also back/forward and #anchors.
@@ -188,19 +203,20 @@ export default function Header() {
           <nav className={`nav ${hold ? 'nav-hold' : ''}`} aria-label={t.main} onClickCapture={navClick} onMouseLeave={() => setHold(false)}>
             {menu.map((g) =>
               g.items ? (
-                <div className="nav-group" key={g.label}>
+                <div className="nav-group" key={g.label} onMouseEnter={(e) => placePanel(e.currentTarget)} onFocus={(e) => placePanel(e.currentTarget)}>
                   <Link href={g.href} className="nav-top" aria-haspopup="true">
                     {g.label} <Chevron />
                   </Link>
                   <div className="nav-panel">
                     <div className="nav-panel-card">
+                      <div className="nav-left">
                       <ul className={`nav-links ${g.items.some((it) => it.img) ? 'with-img' : ''}`}>
-                        {g.items.map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => {
+                        {(g.items.some((x) => x.img) ? g.items.filter((x) => x.href !== '/shop/' && x.href !== '/bundles/') : g.items).map((raw) => ({ ...raw, img: raw.img || (raw.href === '/shop/' && g.items.some((x) => x.img) ? '/images/thumbs/pack-gold.webp' : undefined) })).map((it) => {
                           // Bundles is the offer card, as in the phone menu: burgundy, its saving on a gold strip.
                           const offer = it.href === '/bundles/' && it.img;
                           return (
                           <li key={it.href + it.label}>
-                            <Link href={it.href} className={offer ? 'has-img nav-offer' : it.img ? 'has-img' : undefined}>
+                            <Link href={it.href} className={offer ? 'has-img nav-offer' : it.img ? 'has-img' : undefined} onMouseEnter={() => setHov(it.href)} onFocus={() => setHov(it.href)}>
                               {it.img && <span className={`nav-thumb ${it.href === '/shop/' ? 'all' : ''}`}><img src={it.href === '/shop/' ? '/images/collection-lineup.webp' : it.img} alt="" loading="lazy" /></span>}
                               <span className="nav-txt">
                                 <strong>{it.label}</strong>
@@ -216,14 +232,35 @@ export default function Header() {
                           );
                         })}
                       </ul>
-                      {g.feature && (
-                        <Link href={g.feature.href} className="nav-feature">
-                          <span className="nav-feature-img"><img src={g.feature.img} alt="" loading="lazy" /></span>
-                          <strong>{g.feature.title}</strong>
-                          <span>{g.feature.text}</span>
-                          <em>{t.discover} <Arrow size={12} /></em>
-                        </Link>
-                      )}
+                      {g.items.some((x) => x.img) && (() => {
+                        const bund = g.items.find((x) => x.href === '/bundles/');
+                        const all = g.items.find((x) => x.href === '/shop/');
+                        return (
+                          <>
+                            <div className="nav-divider" aria-hidden="true"><i /><svg width="34" height="18" viewBox="0 0 34 18" fill="none"><path d="M16 16C9 15 4 10 3 2c7 1 12 6 13 14Z" fill="#cca25e" /><path d="M18 16c7-1 12-6 13-14-7 1-12 6-13 14Z" fill="#b88f4d" /><path d="M16 16C12 11 8 7 4 3M18 16c4-5 8-9 12-13" stroke="#f7f1e8" strokeWidth="0.9" strokeLinecap="round" /></svg><i /></div>
+                            <div className="nav-cta-row">
+                              {bund && (
+                                <Link href={bund.href} className="nav-cta nav-cta-bund" onMouseEnter={() => setHov(bund.href)} onFocus={() => setHov(bund.href)}>
+                                  <span className="nav-thumb"><img src={bund.img} alt="" loading="lazy" /></span>
+                                  <span className="nav-cta-txt"><strong>{bund.label}</strong><span>{t.bundSub}</span></span>
+                                  <em className="nav-cta-save">{bund.text}</em>
+                                  <svg className="nav-cta-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                                </Link>
+                              )}
+                              {all && (
+                                <Link href={all.href} className="nav-cta nav-cta-all" onMouseEnter={() => setHov(all.href)} onFocus={() => setHov(all.href)}>
+                                  <span className="nav-thumb all"><img src="/images/nav/all-jars.webp" alt="" loading="lazy" /></span>
+                                  <span className="nav-cta-txt"><strong>{all.label}</strong><span>{t.allSub}</span></span>
+                                  <svg className="nav-cta-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                                </Link>
+                              )}
+                            </div>
+                          </>
+                        );
+                      })()}
+                      </div>
+                      {g.feature && g.items.some((x) => x.img) && <NavFeature hover={hov} />}
+                      {g.feature && !g.items.some((x) => x.img) && <NavInfo group={g} hover={hov} />}
                     </div>
                   </div>
                 </div>

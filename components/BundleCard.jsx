@@ -28,7 +28,7 @@ export default function BundleCard({ bundle: b }) {
 
   return (
     <article className={`bundle-card ${b.featured ? 'featured' : ''}`} id={b.handle}>
-      <div className="bundle-stage">
+      <div className={`bundle-stage ${b.photo ? 'photo' : ''}`}>
         <span className="stage-glow" />
         <img src={b.image} alt={`${b.name}: ${items.map((p) => p.title).join(', ')}`} loading="lazy" />
         <span className="bundle-save">{t.save(b.savePct)}</span>
