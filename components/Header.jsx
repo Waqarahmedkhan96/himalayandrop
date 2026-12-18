@@ -236,7 +236,7 @@ export default function Header() {
                               )}
                               {all && (
                                 <Link href={all.href} className="nav-cta nav-cta-all" onMouseEnter={() => setHov(all.href)} onFocus={() => setHov(all.href)}>
-                                  <span className="nav-thumb all"><img src="/images/collection-lineup.webp" alt="" loading="lazy" /></span>
+                                  <span className="nav-thumb all"><img src="/images/nav/all-jars.webp" alt="" loading="lazy" /></span>
                                   <span className="nav-cta-txt"><strong>{all.label}</strong><span>{t.allSub}</span></span>
                                   <svg className="nav-cta-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                                 </Link>
