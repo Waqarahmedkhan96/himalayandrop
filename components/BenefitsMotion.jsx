@@ -26,6 +26,14 @@ const VARIANTS = [
 ];
 const DWELL = 3800;
 
+// Container-only jar photos for the centre of the dial.
+const JAR = {
+  resin: '/images/pdp/gold-resin/pack-front.webp',
+  gummies: '/images/pdp/gummies/pack-front.webp',
+  drops: '/images/pdp/drops/pack-front.webp',
+  capsules: '/images/pdp/capsules/pack-front.webp',
+};
+
 const Ico = ({ it }) => <img src={it.img} alt="" loading="lazy" draggable="false" />;
 const e_isTouch = () => typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
@@ -167,7 +175,7 @@ function Orbit({ kind, b }) {
         <RingText id={`bm-rt-${kind.key}`} />
         <div className="bm-core">
           <span className="bm-halo" />
-          <img key={kind.key} src={kind.image} alt={b.title} loading="lazy" draggable="false" />
+          <img key={kind.key} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
           <span key={`s-${i}`} className="bm-sheen" />
         </div>
         <Glint tick={tick} />
@@ -231,7 +239,7 @@ function Constellation({ kind, b }) {
           ))}
         </svg>
         <div className="bm-con-core">
-          <img key={kind.key} src={kind.image} alt={b.title} loading="lazy" draggable="false" />
+          <img key={kind.key} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
           <span key={`s-${i}`} className="bm-sheen" />
         </div>
         <Glint tick={tick} />
