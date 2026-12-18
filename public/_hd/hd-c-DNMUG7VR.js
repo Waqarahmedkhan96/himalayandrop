@@ -1,0 +1,1 @@
+import{b as e,i as t}from"./hd-c-WZOUJL7A.js";var r=e(t());function n({size:o=16}){return(0,r.jsx)("svg",{className:"arrow",width:o,height:o,viewBox:"0 0 20 20",fill:"none",stroke:"currentColor",strokeWidth:"1.9",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,r.jsx)("path",{d:"M3 10h13M11 5l5 5-5 5"})})}export{n as a};

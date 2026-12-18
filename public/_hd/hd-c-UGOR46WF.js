@@ -1,0 +1,1 @@
+import{b as n,i as t}from"./hd-c-WZOUJL7A.js";var e=n(t());function o({data:l}){return(0,e.jsx)("script",{type:"application/ld+json",dangerouslySetInnerHTML:{__html:JSON.stringify(l).replace(/</g,"\\u003c")}})}export{o as a};
