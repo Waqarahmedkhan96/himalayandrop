@@ -1,9 +1,7 @@
 'use client';
 // Preview of motion concepts for the "One mountain, every ritual" section.
 // 1. Orbit: benefits circle the product on a flat dial that turns to the chosen one.
-// 2. Orbit 3D: the same idea on a tilted ring with depth; icons pass behind the
-//    product, the chosen one swings to the front, the stage leans with the cursor.
-// 3. Constellation: benefits are stars around the product; a gold thread draws
+// 2. Constellation: benefits are stars around the product; a gold thread draws
 //    from the product to the chosen star while dust drifts in the background.
 // A small switcher on top compares them with the current design.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -24,12 +22,35 @@ const tr = (lang) => T[lang] || T.en;
 const VARIANTS = [
   ['now', 'Current'],
   ['b', '1 · Orbit'],
-  ['d', '2 · Orbit 3D'],
-  ['e', '3 · Constellation'],
+  ['e', '2 · Constellation'],
 ];
 const DWELL = 3800;
 
 const Ico = ({ it }) => <img src={it.img} alt="" loading="lazy" />;
+
+// Slowly turning engraved text around the product.
+function RingText({ id }) {
+  const words = 'HIMALAYAN DROP · SKARDU · PAKISTAN · ONE MOUNTAIN · EVERY RITUAL · ';
+  return (
+    <svg className="bm-ringtext" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id={id} d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
+      <text><textPath href={`#${id}`} textLength="535">{words}</textPath></text>
+    </svg>
+  );
+}
+
+// Product follows the cursor a little.
+function useParallax() {
+  const ref = useRef(null);
+  const onMove = (e) => {
+    if (prefersReducedMotion() || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    ref.current.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  };
+  const onOut = () => { ref.current?.style.setProperty('--mx', 0); ref.current?.style.setProperty('--my', 0); };
+  return [ref, onMove, onOut];
+}
 
 // Shared timer: moves to the next benefit every few seconds unless paused.
 function useCycle(n, hold) {
@@ -48,6 +69,7 @@ function Readout({ kind, b, i, setI, hold }) {
   const it = b.items[i];
   return (
     <div className="bm-read" aria-live="polite">
+      <span key={`g-${kind.key}-${i}`} className="bm-ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
       <span className="bm-count">{String(i + 1).padStart(2, '0')} <i>/ {String(n).padStart(2, '0')}</i></span>
       <div key={`${kind.key}-${i}`} className="bm-copy">
         <strong>{it.title}</strong>
@@ -80,14 +102,17 @@ function Orbit({ kind, b }) {
     });
   }, [i, step]);
 
+  const [ref, onMove, onOut] = useParallax();
   return (
-    <div className="bm-orbit" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+    <div className="bm-orbit" ref={ref} onMouseMove={onMove} onMouseEnter={() => setHold(true)} onMouseLeave={() => { setHold(false); onOut(); }}>
       <div className="bm-dial">
         <span className="bm-ring r1" />
         <span className="bm-ring r2" />
+        <RingText id={`bm-rt-${kind.key}`} />
         <div className="bm-core">
           <span className="bm-halo" />
           <img key={kind.key} src={kind.image} alt={b.title} loading="lazy" />
+          <span key={`s-${i}`} className="bm-sheen" />
         </div>
         <div className="bm-wheel" style={{ transform: `rotate(${turn}deg)` }}>
           {b.items.map((x, k) => (
@@ -104,85 +129,7 @@ function Orbit({ kind, b }) {
   );
 }
 
-/* ---------------- 2 · Orbit 3D (tilted ring with depth) ---------------- */
-function Orbit3D({ kind, b }) {
-  const n = b.items.length;
-  const [hold, setHold] = useState(false);
-  const [i, setI] = useCycle(n, hold);
-  const step = (Math.PI * 2) / n;
-  const stage = useRef(null);
-  const angle = useRef(0);
-  const [, force] = useState(0);
-
-  // Ease the ring round so the chosen benefit lands at the front (bottom centre).
-  useEffect(() => {
-    let d = (-i * step - angle.current) % (Math.PI * 2);
-    if (d > Math.PI) d -= Math.PI * 2;
-    if (d < -Math.PI) d += Math.PI * 2;
-    const from = angle.current;
-    const target = from + d;
-    if (prefersReducedMotion()) { angle.current = target; force((x) => x + 1); return undefined; }
-    const t0 = performance.now();
-    let raf;
-    const tick = (now) => {
-      const p = Math.min(1, (now - t0) / 1100);
-      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      angle.current = from + (target - from) * e;
-      force((x) => x + 1);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [i, step]);
-
-  // Lean the stage toward the cursor.
-  const onMove = (e) => {
-    if (prefersReducedMotion()) return;
-    const r = stage.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    stage.current.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
-    stage.current.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
-  };
-  const onLeave = () => {
-    setHold(false);
-    stage.current.style.setProperty('--rx', '0deg');
-    stage.current.style.setProperty('--ry', '0deg');
-  };
-
-  return (
-    <div className="bm-orbit bm-o3" onMouseEnter={() => setHold(true)} onMouseLeave={onLeave} onMouseMove={onMove}>
-      <div className="bm-stage3" ref={stage}>
-        <span className="bm-ellipse" />
-        <span className="bm-ellipse e2" />
-        <div className="bm-prod3">
-          <span className="bm-beam" />
-          <img key={kind.key} src={kind.image} alt={b.title} loading="lazy" />
-        </div>
-        {b.items.map((x, k) => {
-          const a = angle.current + k * step;
-          const depth = (Math.cos(a) + 1) / 2; // 1 = front, 0 = back
-          const style = {
-            left: `${50 + Math.sin(a) * 42}%`,
-            top: `${56 + Math.cos(a) * 22}%`,
-            transform: `translate(-50%, -50%) scale(${(0.6 + depth * 0.65).toFixed(3)})`,
-            opacity: (0.35 + depth * 0.65).toFixed(3),
-            zIndex: depth > 0.5 ? 3 : 1,
-            filter: `blur(${((1 - depth) * 1.6).toFixed(2)}px)`,
-          };
-          return (
-            <button key={x.title} type="button" className={`bm-node3 ${k === i ? 'on' : ''}`} style={style} onClick={() => setI(k)} aria-label={x.title}>
-              <span><Ico it={x} /></span>
-            </button>
-          );
-        })}
-      </div>
-      <Readout kind={kind} b={b} i={i} setI={setI} hold={hold} />
-    </div>
-  );
-}
-
-/* ---------------- 3 · Constellation ---------------- */
+/* ---------------- 2 · Constellation ---------------- */
 // Star positions around the product (percent of the stage), for up to 6 benefits.
 const STARS = [[16, 20], [82, 16], [90, 58], [68, 88], [22, 84], [8, 52]];
 
@@ -195,8 +142,14 @@ function Constellation({ kind, b }) {
     x: (k * 37 + 11) % 100, y: (k * 53 + 7) % 100, d: 6 + (k % 7) * 1.7, s: 1 + (k % 3),
   })), []);
 
+  const [ref, onMove, onOut] = useParallax();
   return (
-    <div className="bm-orbit bm-con" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+    <div className="bm-orbit bm-con" ref={ref} onMouseMove={onMove} onMouseEnter={() => setHold(true)} onMouseLeave={() => { setHold(false); onOut(); }}>
+      <svg className="bm-topo" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, k) => (
+          <path key={k} d={`M-50 ${120 + k * 52} C 120 ${60 + k * 50}, 260 ${200 + k * 44}, 420 ${130 + k * 50} S 700 ${60 + k * 56}, 860 ${150 + k * 46}`} />
+        ))}
+      </svg>
       <div className="bm-sky">
         {dust.map((p, k) => (
           <i key={k} style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.s, height: p.s, animationDuration: `${p.d}s`, animationDelay: `${-k * 0.7}s` }} />
@@ -209,6 +162,7 @@ function Constellation({ kind, b }) {
         </svg>
         <div className="bm-con-core">
           <img key={kind.key} src={kind.image} alt={b.title} loading="lazy" />
+          <span key={`s-${i}`} className="bm-sheen" />
         </div>
         {b.items.map((x, k) => (
           <button key={x.title} type="button" className={`bm-star ${k === i ? 'on' : ''}`}
@@ -267,7 +221,6 @@ export default function BenefitsMotion() {
             </div>
             <KindTabs active={active} onChange={setActive} label={t.choose} />
             {v === 'b' && <Orbit key={`b-${active}`} kind={kind} b={b} />}
-            {v === 'd' && <Orbit3D key={`d-${active}`} kind={kind} b={b} />}
             {v === 'e' && <Constellation key={`e-${active}`} kind={kind} b={b} />}
             <div className="bx-cta">
               <Link href={kind.href} className="btn">{t.discover} {b.title} <Arrow /></Link>
