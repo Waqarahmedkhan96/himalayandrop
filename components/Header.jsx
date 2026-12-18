@@ -51,6 +51,21 @@ export default function Header() {
   useEffect(() => { try { if (localStorage.getItem('menu-theme') === 'dark') setMenuTheme('dark'); } catch (e) {} }, []);
   const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
+  // Each dropdown starts under the left edge of its word. If it would run past the
+  // header's right edge, it slides left just enough to stay inside; the gold notch
+  // keeps pointing at the word.
+  const placePanel = (grp) => {
+    const card = grp.querySelector('.nav-panel-card');
+    const inner = grp.closest('.header-inner');
+    const top = grp.querySelector('.nav-top');
+    if (!card || !inner || !top) return;
+    const g = grp.getBoundingClientRect();
+    const limit = inner.getBoundingClientRect().right - 12;
+    const shift = Math.min(0, limit - (g.left + card.offsetWidth));
+    const notch = Math.max(20, Math.min(card.offsetWidth - 20, top.offsetWidth / 2 - shift));
+    grp.style.setProperty('--nav-shift', `${Math.round(shift)}px`);
+    grp.style.setProperty('--nav-notch', `${Math.round(notch)}px`);
+  };
   const [hov, setHov] = useState(null);
   const pathname = usePathname();
 
@@ -190,7 +205,7 @@ export default function Header() {
           <nav className={`nav ${hold ? 'nav-hold' : ''}`} aria-label={t.main} onClickCapture={navClick} onMouseLeave={() => setHold(false)}>
             {menu.map((g) =>
               g.items ? (
-                <div className="nav-group" key={g.label}>
+                <div className="nav-group" key={g.label} onMouseEnter={(e) => placePanel(e.currentTarget)} onFocus={(e) => placePanel(e.currentTarget)}>
                   <Link href={g.href} className="nav-top" aria-haspopup="true">
                     {g.label} <Chevron />
                   </Link>
