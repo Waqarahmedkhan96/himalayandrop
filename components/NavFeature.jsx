@@ -35,7 +35,7 @@ const T = {
       '/products/shilajit-gummies/': ['Gold Edition · Jordbær', 'Aura Vingummi', 'Gold Edition-shilajit i en vingummi med jordbær.', 'Se mere'],
       '/products/shilajit-drops/': ['Hyldebær · 30 ml', 'Élan Dråber', 'Et par dråber i varmt vand hver morgen.', 'Se mere'],
       '/products/shilajit-capsules/': ['Daglig formel · 60', 'Vigor Kapsler', 'Vores daglige formel i en nem kapsel.', 'Se mere'],
-      '/bundles/': ['Sæt', 'Byg et ritual, betal mindre', 'Kombinér resin med vingummi, dråber eller kapsler.', 'Se alle sæt'],
+      '/bundles/': ['Sæt', 'Byg dit ritual', 'Kombinér resin med vingummi, dråber eller kapsler.', 'Se alle sæt'],
     },
   },
 };

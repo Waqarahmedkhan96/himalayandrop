@@ -14,8 +14,8 @@ import { Icon } from './Icons';
 import NavFeature from './NavFeature';
 
 const T = {
-  en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', bundSub: 'Curated sets', allSub: 'Explore the full collection', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
-  da: { themeLabel: 'Menufarve', cream: 'Creme', dark: 'Mørk', mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', bundSub: 'Udvalgte sæt', allSub: 'Udforsk hele kollektionen', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
+  en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', bundSub: 'Curated sets', allSub: 'The full collection', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
+  da: { themeLabel: 'Menufarve', cream: 'Creme', dark: 'Mørk', mobile: 'Mobil', main: 'Hovedmenu', login: 'Log ind', create: 'Opret konto', discover: 'Se mere', account: 'Konto', cart: (n) => `Åbn kurv, ${n} varer`, menu: 'Menu', viewAll: 'Se alle produkter', bundSub: 'Udvalgte sæt', allSub: 'Hele kollektionen', trust: ['Hver batch laboratorietestet', '60 dages penge-tilbage-garanti'] },
   de: { mobile: 'Mobil', main: 'Hauptmenü', login: 'Anmelden', create: 'Konto erstellen', discover: 'Entdecken', account: 'Konto', cart: (n) => `Warenkorb öffnen, ${n} Artikel`, menu: 'Menü', viewAll: 'Alle Produkte ansehen', trust: ['Jede Charge laborgeprüft', '60 Tage Geld-zurück-Garantie'] },
   fr: { mobile: 'Mobile', main: 'Menu principal', login: 'Connexion', create: 'Créer un compte', discover: 'Découvrir', account: 'Compte', cart: (n) => `Ouvrir le panier, ${n} articles`, menu: 'Menu', viewAll: 'Voir tous les produits', trust: ['Chaque lot testé en laboratoire', 'Garantie satisfait ou remboursé 60 jours'] },
   es: { mobile: 'Móvil', main: 'Menú principal', login: 'Iniciar sesión', create: 'Crear cuenta', discover: 'Descubrir', account: 'Cuenta', cart: (n) => `Abrir carrito, ${n} artículos`, menu: 'Menú', viewAll: 'Ver todos los productos', trust: ['Cada lote analizado en laboratorio', 'Garantía de devolución de 60 días'] },
@@ -224,11 +224,11 @@ export default function Header() {
                         const all = g.items.find((x) => x.href === '/shop/');
                         return (
                           <>
-                            <div className="nav-divider" aria-hidden="true"><i /><img src="/images/logo-mark.png" alt="" /><i /></div>
+                            <div className="nav-divider" aria-hidden="true"><i /><svg width="34" height="18" viewBox="0 0 34 18" fill="none"><path d="M16 16C9 15 4 10 3 2c7 1 12 6 13 14Z" fill="#cca25e" /><path d="M18 16c7-1 12-6 13-14-7 1-12 6-13 14Z" fill="#b88f4d" /><path d="M16 16C12 11 8 7 4 3M18 16c4-5 8-9 12-13" stroke="#f7f1e8" strokeWidth="0.9" strokeLinecap="round" /></svg><i /></div>
                             <div className="nav-cta-row">
                               {bund && (
                                 <Link href={bund.href} className="nav-cta nav-cta-bund" onMouseEnter={() => setHov(bund.href)} onFocus={() => setHov(bund.href)}>
-                                  <Icon name="gift" size={26} />
+                                  <span className="nav-thumb"><img src={bund.img} alt="" loading="lazy" /></span>
                                   <span className="nav-cta-txt"><strong>{bund.label}</strong><span>{t.bundSub}</span></span>
                                   <em className="nav-cta-save">{bund.text}</em>
                                   <svg className="nav-cta-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
@@ -236,7 +236,7 @@ export default function Header() {
                               )}
                               {all && (
                                 <Link href={all.href} className="nav-cta nav-cta-all" onMouseEnter={() => setHov(all.href)} onFocus={() => setHov(all.href)}>
-                                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" /></svg>
+                                  <span className="nav-thumb all"><img src="/images/collection-lineup.webp" alt="" loading="lazy" /></span>
                                   <span className="nav-cta-txt"><strong>{all.label}</strong><span>{t.allSub}</span></span>
                                   <svg className="nav-cta-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                                 </Link>
