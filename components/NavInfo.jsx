@@ -173,7 +173,22 @@ function Visual({ k, t }) {
     case '/distributors/':
       return <span className="nfi-v nfi-map"><img src="/images/world-dots.svg" alt="" /></span>;
     case '/contact/':
-      return <span className="nfi-v nfi-photo nfi-letter"><img src="/images/nav/contact-envelope.webp" alt="" /></span>;
+      return (
+        <span className="nfi-v nfi-photo nfi-letter">
+          <img src="/images/nav/contact-envelope.webp" alt="" />
+          <span className="nfi-ways" aria-hidden="true">
+            <i className="w-dark">
+              <svg viewBox="0 0 24 24"><path d="M7.2 3.5 9.6 3c.5-.1 1 .2 1.2.7l1.1 2.9c.2.5 0 1-.4 1.3L10 9c.9 2 2.6 3.7 4.6 4.6l1.1-1.5c.3-.4.8-.6 1.3-.4l2.9 1.1c.5.2.8.7.7 1.2l-.5 2.4c-.1.6-.6 1-1.2 1C11.6 17.4 6.6 12.4 6.2 4.7c0-.6.4-1.1 1-1.2Z" /></svg>
+            </i>
+            <i className="w-light">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" strokeWidth="1.6" /><path d="M4 7l8 6 8-6" fill="none" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+            </i>
+            <i className="w-dark">
+              <svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.6 20.4l4.2-1.1A8.5 8.5 0 1 0 12 3.5Z" fill="none" strokeWidth="1.6" strokeLinejoin="round" /><path d="M9.3 8.2c.3-.1.6 0 .7.3l.6 1.4c.1.3 0 .5-.2.7l-.4.5c.6 1.1 1.5 2 2.6 2.6l.5-.4c.2-.2.5-.2.7-.1l1.4.6c.3.1.4.4.3.7l-.2.8c-.1.4-.5.6-.9.6-3 0-5.8-2.8-5.8-5.8 0-.4.3-.8.7-.9Z" /></svg>
+            </i>
+          </span>
+        </span>
+      );
     default:
       return null;
   }

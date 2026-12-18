@@ -3769,3 +3769,12 @@ html.qz-open, html.qz-open body { overflow: hidden; }
 .nav .nav-panel .nfi-talk .m1 .nfi-bub > span { color: #f7f1e8; }
 .nfi-stage { grid-template-columns: minmax(0, 1fr); }
 .nav .nav-panel .nfi-talk { width: 100%; min-width: 0; box-sizing: border-box; }
+.nfi-letter { position: relative; }
+.nfi-ways { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.nfi-ways i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 6px 10px -4px rgba(64, 1, 10, 0.55); }
+.nfi-ways svg { width: 15px; height: 15px; }
+.nfi-ways .w-dark { background: linear-gradient(145deg, #8a1c2e, #5a0a16); border: 1px solid rgba(226, 196, 135, 0.7); }
+.nfi-ways .w-dark svg { fill: #f7f1e8; stroke: #f7f1e8; }
+.nfi-ways .w-dark svg path[fill="none"] { fill: none; }
+.nfi-ways .w-light { background: #f7f1e8; border: 1.5px solid #7a1424; }
+.nfi-ways .w-light svg { stroke: #7a1424; fill: none; }
