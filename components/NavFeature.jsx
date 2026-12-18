@@ -3,50 +3,46 @@
 // points at on the left (the Gold Edition when nothing is pointed at).
 import Link from './LLink';
 import { useLang } from './LangProvider';
-import { Arrow } from './Arrow';
 
 const PREVIEW = {
-  '/shop/': { img: '/images/collection-lineup.webp', wide: true },
-  '/products/shilajit-gold-resin/': { img: '/images/pack-gold.webp', wide: true },
-  '/products/shilajit-silver-resin/': { img: '/images/pdp/silver-resin/pack-front.webp' },
+  '/shop/': { img: '/images/nav/all-jars.webp', wide: true },
+  '/products/shilajit-gold-resin/': { img: '/images/pdp/gold-resin/pack-front.webp', jar: true },
+  '/products/shilajit-silver-resin/': { img: '/images/pdp/silver-resin/pack-front.webp', jar: true },
   '/products/shilajit-gummies/': { img: '/images/pdp/gummies/pack-front.webp' },
   '/products/shilajit-drops/': { img: '/images/pdp/drops/pack-front.webp' },
   '/products/shilajit-capsules/': { img: '/images/pdp/capsules/pack-front.webp' },
   '/bundles/': { img: '/images/bundles/summit-set.webp', wide: true },
 };
 
+// [small gold line, name, one short line]
 const T = {
   en: {
-    preview: {
-      '/shop/': ['The collection', 'The full collection', 'Resin, gummies, drops and capsules from Skardu.', 'Shop all products'],
-      '/products/shilajit-gold-resin/': ['Gold Edition · 30 g', 'Shilajit Resin Himalayan Gold Edition', 'One ingredient, one origin: Skardu, above 5,000 m.', 'Discover'],
-      '/products/shilajit-silver-resin/': ['Premium Skardu · 30 g', 'Shilajit Resin Premium Skardu', 'The Skardu Collection, from the same high valleys.', 'Discover'],
-      '/products/shilajit-gummies/': ['Gold Edition · Strawberry', 'Aura Gummies', 'Gold Edition shilajit in a strawberry gummy.', 'Discover'],
-      '/products/shilajit-drops/': ['Elderberry · 30 ml', 'Élan Drops', 'A few drops in warm water, every morning.', 'Discover'],
-      '/products/shilajit-capsules/': ['Daily formula · 60', 'Vigor Capsules', 'Our daily formula in an easy capsule.', 'Discover'],
-      '/bundles/': ['Bundles', 'Build a ritual, pay less', 'Pair a resin with gummies, drops or capsules.', 'See all bundles'],
-    },
+    '/shop/': ['The Collection', 'Himalayan Drop', 'Five rituals. One origin: Skardu.'],
+    '/products/shilajit-gold-resin/': ['Gold Edition · 30 g', 'Himalayan Shilajit', 'Nature’s rare mineral resin, refined into a daily ritual.'],
+    '/products/shilajit-silver-resin/': ['Premium Edition · 30 g', 'Skardu Shilajit', 'From the heights of Skardu, in its purest form.'],
+    '/products/shilajit-gummies/': ['7-in-1 Formula · 60 Gummies', 'Aura Gummies', 'Seven ingredients. One strawberry gummy.'],
+    '/products/shilajit-drops/': ['7-in-1 Formula · 30 ml', 'Élan Drops', 'A refined liquid ritual, with elderberry.'],
+    '/products/shilajit-capsules/': ['7-in-1 Formula · 60 Capsules', 'Vigor Capsules', 'Seven ingredients. One purposeful capsule.'],
+    '/bundles/': ['Curated Collections', 'Himalayan Drop Bundles', 'Your essentials, thoughtfully paired.'],
   },
   da: {
-    preview: {
-      '/shop/': ['Kollektionen', 'Hele kollektionen', 'Resin, vingummi, dråber og kapsler fra Skardu.', 'Se alle produkter'],
-      '/products/shilajit-gold-resin/': ['Gold Edition · 30 g', 'Shilajit Resin Himalayan Gold Edition', 'Én ingrediens, én oprindelse: Skardu, over 5.000 m.', 'Se mere'],
-      '/products/shilajit-silver-resin/': ['Premium Skardu · 30 g', 'Shilajit Resin Premium Skardu', 'Skardu-kollektionen, fra de samme høje dale.', 'Se mere'],
-      '/products/shilajit-gummies/': ['Gold Edition · Jordbær', 'Aura Vingummi', 'Gold Edition-shilajit i en vingummi med jordbær.', 'Se mere'],
-      '/products/shilajit-drops/': ['Hyldebær · 30 ml', 'Élan Dråber', 'Et par dråber i varmt vand hver morgen.', 'Se mere'],
-      '/products/shilajit-capsules/': ['Daglig formel · 60', 'Vigor Kapsler', 'Vores daglige formel i en nem kapsel.', 'Se mere'],
-      '/bundles/': ['Sæt', 'Byg dit ritual', 'Kombinér resin med vingummi, dråber eller kapsler.', 'Se alle sæt'],
-    },
+    '/shop/': ['Kollektionen', 'Himalayan Drop', 'Fem ritualer. Én oprindelse: Skardu.'],
+    '/products/shilajit-gold-resin/': ['Gold Edition · 30 g', 'Himalaya-shilajit', 'Naturens sjældne mineralresin, forfinet til et dagligt ritual.'],
+    '/products/shilajit-silver-resin/': ['Premium Edition · 30 g', 'Skardu-shilajit', 'Fra Skardus højder, i sin reneste form.'],
+    '/products/shilajit-gummies/': ['7-i-1-formel · 60 vingummier', 'Aura Vingummi', 'Syv ingredienser. Én vingummi med jordbær.'],
+    '/products/shilajit-drops/': ['7-i-1-formel · 30 ml', 'Élan Dråber', 'Et forfinet flydende ritual med hyldebær.'],
+    '/products/shilajit-capsules/': ['7-i-1-formel · 60 kapsler', 'Vigor Kapsler', 'Syv ingredienser. Én målrettet kapsel.'],
+    '/bundles/': ['Kuraterede kollektioner', 'Himalayan Drop-sæt', 'Dine favoritter, omhyggeligt samlet.'],
   },
 };
 
 function Preview({ t, hover }) {
   const key = PREVIEW[hover] ? hover : '/products/shilajit-gold-resin/';
-  const [k, h, s, cta] = t.preview[key];
+  const [k, h, s] = t[key];
   const p = PREVIEW[key];
   return (
     <Link href={key} className="nav-feature nfx nfx-a">
-      <span className={`nfx-stage ${p.wide ? 'wide' : ''}`} key={key}>
+      <span className={`nfx-stage ${p.wide ? 'wide' : ''} ${p.jar ? 'jar' : ''}`} key={key}>
         <img src={p.img} alt="" />
       </span>
       <span className="nfx-in" key={key + 't'}>
@@ -54,7 +50,6 @@ function Preview({ t, hover }) {
         <strong>{h}</strong>
         <span>{s}</span>
       </span>
-      <em>{cta} <Arrow size={12} /></em>
     </Link>
   );
 }

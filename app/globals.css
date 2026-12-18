@@ -3688,3 +3688,12 @@ html.qz-open, html.qz-open body { overflow: hidden; }
 .nav .nav-panel a.nav-cta { padding: 9px 10px 9px 9px; }
 .nav-panel-card:has(.nfx) { height: 320px; box-sizing: border-box; }
 .nav-panel-card:has(.nfx) .nav-left { justify-content: space-between; }
+/* Shop menu preview card: centred, three short lines, no link text */
+.nav .nav-panel a.nfx-a { align-items: center; text-align: center; justify-content: center; }
+.nfx-a .nfx-stage { width: 100%; }
+.nfx-a .nfx-stage.jar img { max-width: 168px; max-height: 120px; }
+.nfx-a .nfx-in { align-items: center; gap: 6px; }
+.nav .nav-panel .nfx-a .nfx-in small { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: var(--gold-soft); white-space: nowrap; }
+.nav-feature.nfx-a .nfx-in strong { font-size: 21px; }
+.nav .nav-panel .nfx-a .nfx-in > span { font-size: 13px; line-height: 1.5; color: rgba(247, 241, 232, 0.72); max-width: 200px; text-wrap: balance; }
+.nfx-a .nfx-in strong::after { content: ''; display: block; width: 28px; height: 1px; margin: 10px auto 2px; background: rgba(226, 196, 135, 0.6); }

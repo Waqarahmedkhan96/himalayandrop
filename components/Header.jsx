@@ -252,7 +252,6 @@ export default function Header() {
                           <span className="nav-feature-img"><img src={g.feature.img} alt="" loading="lazy" /></span>
                           <strong>{g.feature.title}</strong>
                           <span>{g.feature.text}</span>
-                          <em>{t.discover} <Arrow size={12} /></em>
                         </Link>
                       )}
                     </div>
