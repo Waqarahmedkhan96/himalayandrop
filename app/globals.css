@@ -3922,3 +3922,6 @@ html.qz-open, html.qz-open body { overflow: hidden; }
 @keyframes bmFade { from { opacity: 0; } }
 .bm-core img { width: 70%; height: 70%; }
 .bm-con-core img { width: 68%; height: 68%; }
+/* Fit every jar inside the disc, whatever its shape */
+.bm-core img, .bm-con-core img { position: absolute; inset: 0; margin: auto; width: 66%; height: 66%; object-fit: contain; }
+.bm-core img.tall, .bm-con-core img.tall { width: 56%; height: 72%; }

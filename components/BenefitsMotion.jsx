@@ -175,7 +175,7 @@ function Orbit({ kind, b }) {
         <RingText id={`bm-rt-${kind.key}`} />
         <div className="bm-core">
           <span className="bm-halo" />
-          <img key={kind.key} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
+          <img key={kind.key} className={kind.key === 'resin' ? '' : 'tall'} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
           <span key={`s-${i}`} className="bm-sheen" />
         </div>
         <Glint tick={tick} />
@@ -239,7 +239,7 @@ function Constellation({ kind, b }) {
           ))}
         </svg>
         <div className="bm-con-core">
-          <img key={kind.key} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
+          <img key={kind.key} className={kind.key === 'resin' ? '' : 'tall'} src={JAR[kind.key] || kind.image} alt={b.title} loading="lazy" draggable="false" />
           <span key={`s-${i}`} className="bm-sheen" />
         </div>
         <Glint tick={tick} />
