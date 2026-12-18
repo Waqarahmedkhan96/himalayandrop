@@ -12,6 +12,7 @@ import { useLang, useT } from './LangProvider';
 import { Arrow } from './Arrow';
 import { Icon } from './Icons';
 import NavFeature from './NavFeature';
+import NavInfo from './NavInfo';
 
 const T = {
   en: { themeLabel: 'Menu colour', cream: 'Cream', dark: 'Dark', mobile: 'Mobile', main: 'Main', login: 'Login', create: 'Create account', discover: 'Discover', account: 'Account', cart: (n) => `Open cart, ${n} items`, menu: 'Menu', viewAll: 'View all products', bundSub: 'Curated sets', allSub: 'The full collection', trust: ['Lab-tested every batch', '60-day money-back guarantee'] },
@@ -52,8 +53,7 @@ export default function Header() {
   const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
   // Each dropdown starts under the left edge of its word. If it would run past the
-  // header's right edge, it slides left just enough to stay inside; the gold notch
-  // keeps pointing at the word.
+  // header's right edge, it slides left just enough to stay inside.
   const placePanel = (grp) => {
     const card = grp.querySelector('.nav-panel-card');
     const inner = grp.closest('.header-inner');
@@ -62,9 +62,7 @@ export default function Header() {
     const g = grp.getBoundingClientRect();
     const limit = inner.getBoundingClientRect().right - 12;
     const shift = Math.min(0, limit - (g.left + card.offsetWidth));
-    const notch = Math.max(20, Math.min(card.offsetWidth - 20, top.offsetWidth / 2 - shift));
     grp.style.setProperty('--nav-shift', `${Math.round(shift)}px`);
-    grp.style.setProperty('--nav-notch', `${Math.round(notch)}px`);
   };
   const [hov, setHov] = useState(null);
   const pathname = usePathname();
@@ -262,13 +260,7 @@ export default function Header() {
                       })()}
                       </div>
                       {g.feature && g.items.some((x) => x.img) && <NavFeature hover={hov} />}
-                      {g.feature && !g.items.some((x) => x.img) && (
-                        <Link href={g.feature.href} className="nav-feature">
-                          <span className="nav-feature-img"><img src={g.feature.img} alt="" loading="lazy" /></span>
-                          <strong>{g.feature.title}</strong>
-                          <span>{g.feature.text}</span>
-                        </Link>
-                      )}
+                      {g.feature && !g.items.some((x) => x.img) && <NavInfo group={g} hover={hov} />}
                     </div>
                   </div>
                 </div>
