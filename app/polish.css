@@ -457,3 +457,6 @@ html .ob-sbar .bx-sbar-list button:disabled { opacity: 0.55; cursor: not-allowed
   html .ob-sbar .ob-sbar-pickwrap { flex-basis: 320px; }
   html .ob-sbar .bx-sbar-add { flex-basis: 280px; }
 }
+/* Video play drop sits in the centre of every reel card */
+html .vr-play { inset: 50% auto auto 50%; margin: -24px 0 0 -21px; width: 48px; height: 48px; }
+html .vr-card .vr-cap { bottom: 16px; }

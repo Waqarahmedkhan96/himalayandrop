@@ -48,9 +48,6 @@ export default function Header() {
   const { menu } = site[lang];
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [menuTheme, setMenuTheme] = useState('cream');
-  useEffect(() => { try { if (localStorage.getItem('menu-theme') === 'dark') setMenuTheme('dark'); } catch (e) {} }, []);
-  const pickTheme = (v) => { setMenuTheme(v); try { localStorage.setItem('menu-theme', v); } catch (e) {} };
   const [hold, setHold] = useState(false);
   // Each dropdown starts under the left edge of its word. If it would run past the
   // header's right edge, it slides left just enough to stay inside.
@@ -107,7 +104,7 @@ export default function Header() {
 
   return (
     <>
-      <nav className={`mobile-nav ${menuOpen ? 'open' : ''} ${menuTheme === 'cream' ? 'is-cream' : ''}`} aria-label={t.mobile} aria-hidden={!menuOpen} inert={!menuOpen} data-lenis-prevent>
+      <nav className={`mobile-nav ${menuOpen ? 'open' : ''} is-cream`} aria-label={t.mobile} aria-hidden={!menuOpen} inert={!menuOpen} data-lenis-prevent>
         {(() => {
           const tab = menuOpen ? 0 : -1;
           const shop = menu[0];
@@ -180,10 +177,6 @@ export default function Header() {
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4" /><path d="M2.5 21c1.4-4 4.2-6 7.5-6 1.4 0 2.6.3 3.7.9M19 14v6M16 17h6" /></svg>
                   </Link>
                 </div>
-              </div>
-              <div className="mn-theme" role="group" aria-label={t.themeLabel}>
-                <button type="button" tabIndex={tab} aria-pressed={menuTheme === 'cream'} onClick={() => pickTheme('cream')}>{t.cream}</button>
-                <button type="button" tabIndex={tab} aria-pressed={menuTheme === 'dark'} onClick={() => pickTheme('dark')}>{t.dark}</button>
               </div>
               <svg className="mn-ridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <path d="M0 120 L54 70 L80 86 L140 28 L184 74 L212 58 L272 104 L310 82 L400 116" fill="none" stroke="#cca25e" strokeWidth="1.2" />

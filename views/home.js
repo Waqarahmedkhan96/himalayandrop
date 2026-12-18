@@ -10,7 +10,7 @@ import HomeReviews from '@/components/HomeReviews';
 import CertTabs from '@/components/CertTabs';
 import Newsletter from '@/components/Newsletter';
 import InsideJar from '@/components/InsideJar';
-import BenefitsExplorer from '@/components/BenefitsExplorer';
+import BenefitsMotion from '@/components/BenefitsMotion';
 import HomeBundlesMD from '@/components/HomeBundlesMD';
 import WhyMedals from '@/components/WhyMedals';
 import { getDemoBundles } from '@/lib/bundles';
@@ -52,7 +52,7 @@ export default async function HomeView({ lang }) {
       <HomeProductsSwitch products={products} />
       <HomeBundlesMD bundles={top3} />
       <HomeReviews />
-      <BenefitsExplorer />
+      <BenefitsMotion />
       <InsideJar />
       <CertTabs cream />
       <BrandCompare />
