@@ -3926,3 +3926,17 @@ html.qz-open, html.qz-open body { overflow: hidden; }
 /* Fit every jar inside the disc, whatever its shape */
 .bm-core img, .bm-con-core img { position: absolute; inset: 0; margin: auto; width: 66%; height: 66%; object-fit: contain; }
 .bm-core img.tall, .bm-con-core img.tall { width: 56%; height: 72%; }
+
+/* ═══════════ Wide screens and zoomed-out views: the hero keeps its layout ═══════════
+   The burgundy card still runs edge to edge, but the copy, the product shelf and the
+   stone tablets stay inside a centred 1440px column instead of stretching. */
+:root { --hero-max: 1440px; }
+@media (min-width: 1100px) {
+  :root { --pth: calc((min(100vw - 2 * var(--frame), var(--hero-max)) - 80px) / 8.52); }
+  .hero-card {
+    padding-inline-start: max(clamp(56px, 6vw, 110px), calc((100% - var(--hero-max)) / 2 + 56px));
+    padding-inline-end: max(0px, calc((100% - var(--hero-max)) / 2));
+  }
+  .pt > * { max-width: var(--hero-max); margin-inline: auto; }
+  .hero-copy { max-width: 720px; }
+}
