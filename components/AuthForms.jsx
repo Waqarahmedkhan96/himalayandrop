@@ -1,74 +1,86 @@
 'use client';
-// Login and register forms. With Shopify connected they use the Storefront API
-// customer endpoints (enable customer accounts in Shopify and give the
-// storefront token the customer read/write permissions).
-import SimpleForm from './SimpleForm';
-import { isShopifyConnected, storefront } from '@/lib/shopify';
-import { useT } from './LangProvider';
+// Login and sign-up. Both hand off to Shopify's customer accounts (account.himalayandrop.com):
+// the customer enters their email there, gets a 6-digit code and is signed in. No passwords.
+// On the Shopify storefront the theme passes Shopify's own login link (routes.account_login_url)
+// in window.HD.loginUrl, so customers come back to the store signed in.
+import { useEffect, useState } from 'react';
+import { useT, useLang } from './LangProvider';
+
+const ACCOUNT = 'https://account.himalayandrop.com/';
 
 const T = {
-  en: { login: 'Log in', back: 'Welcome back.', loggedIn: 'You are now logged in.', email: 'Email', password: 'Password', create: 'Create account', welcome: 'Welcome to Base Camp.', ready: 'Your account is ready, and your first 100 Summit Rewards points are on their way.', first: 'First name', last: 'Last name', newPass: 'Password (min. 8 characters)', consent: 'Yes, send me launch news and offers by email. Unsubscribe anytime.' },
-  da: { login: 'Log ind', back: 'Velkommen tilbage.', loggedIn: 'Du er nu logget ind.', email: 'E-mail', password: 'Adgangskode', create: 'Opret konto', welcome: 'Velkommen til Base Camp.', ready: 'Din konto er klar, og dine første 100 Summit Rewards-point er på vej.', first: 'Fornavn', last: 'Efternavn', newPass: 'Adgangskode (mindst 8 tegn)', consent: 'Ja tak, send mig nyheder og tilbud på e-mail. Du kan altid afmelde dig.' },
-  de: { login: 'Anmelden', back: 'Willkommen zurück.', loggedIn: 'Du bist jetzt angemeldet.', email: 'E-Mail', password: 'Passwort', create: 'Konto erstellen', welcome: 'Willkommen im Base Camp.', ready: 'Dein Konto ist bereit, und deine ersten 100 Summit Rewards Punkte sind unterwegs.', first: 'Vorname', last: 'Nachname', newPass: 'Passwort (mind. 8 Zeichen)', consent: 'Ja, schickt mir Neuigkeiten und Angebote per E-Mail. Abmeldung jederzeit möglich.' },
-  fr: { login: 'Connexion', back: 'Bon retour.', loggedIn: 'Vous êtes connecté.', email: 'E-mail', password: 'Mot de passe', create: 'Créer un compte', welcome: 'Bienvenue au Camp de base.', ready: 'Votre compte est prêt et vos 100 premiers points Summit Rewards arrivent.', first: 'Prénom', last: 'Nom', newPass: 'Mot de passe (8 caractères min.)', consent: 'Oui, envoyez-moi les nouveautés et offres par e-mail. Désabonnement à tout moment.' },
-  es: { login: 'Iniciar sesión', back: 'Bienvenido de nuevo.', loggedIn: 'Has iniciado sesión.', email: 'Correo electrónico', password: 'Contraseña', create: 'Crear cuenta', welcome: 'Bienvenido al Campo Base.', ready: 'Tu cuenta está lista y tus primeros 100 puntos Summit Rewards están en camino.', first: 'Nombre', last: 'Apellidos', newPass: 'Contraseña (mín. 8 caracteres)', consent: 'Sí, enviadme novedades y ofertas por correo. Puedo darme de baja cuando quiera.' },
-  ar: { login: 'تسجيل الدخول', back: 'مرحباً بعودتك.', loggedIn: 'تم تسجيل دخولك.', email: 'البريد الإلكتروني', password: 'كلمة المرور', create: 'إنشاء حساب', welcome: 'مرحباً بك في المخيم الأساسي.', ready: 'حسابك جاهز، وأول 100 نقطة من مكافآت Summit في طريقها إليك.', first: 'الاسم الأول', last: 'اسم العائلة', newPass: 'كلمة المرور (8 أحرف على الأقل)', consent: 'نعم، أرسلوا لي أخبار الإطلاق والعروض عبر البريد. يمكنني إلغاء الاشتراك في أي وقت.' },
+  en: {
+    login: 'Continue with email',
+    create: 'Create account with email',
+    steps: ['Enter your email', 'Type the 6-digit code we send you', 'You are signed in'],
+    stepsLabel: 'How it works',
+    noPass: 'No password to remember. Each sign-in uses a new code sent to your inbox.',
+    newAcc: 'New here? The same step creates your account.',
+    secure: 'Secure sign-in by Shopify',
+  },
+  da: {
+    login: 'Fortsæt med e-mail',
+    create: 'Opret konto med e-mail',
+    steps: ['Skriv din e-mail', 'Indtast den 6-cifrede kode, vi sender dig', 'Du er logget ind'],
+    stepsLabel: 'Sådan virker det',
+    noPass: 'Ingen adgangskode at huske. Hver gang du logger ind, får du en ny kode i din indbakke.',
+    newAcc: 'Ny her? Samme trin opretter din konto.',
+    secure: 'Sikker login via Shopify',
+  },
 };
 
-async function login({ email, password }) {
-  if (!isShopifyConnected) return new Promise((r) => setTimeout(r, 600));
-  const d = await storefront(
-    `mutation($input: CustomerAccessTokenCreateInput!) { customerAccessTokenCreate(input: $input) { customerAccessToken { accessToken expiresAt } customerUserErrors { message } } }`,
-    { input: { email, password } }
-  );
-  const res = d.customerAccessTokenCreate;
-  if (res.customerUserErrors.length) throw new Error(res.customerUserErrors[0].message);
-  try { localStorage.setItem('hd_customer', JSON.stringify(res.customerAccessToken)); } catch {}
+function useLoginHref() {
+  const lang = useLang();
+  const fallback = ACCOUNT + (lang === 'da' ? '?locale=da' : '');
+  const [href, setHref] = useState(fallback);
+  useEffect(() => {
+    const url = typeof window !== 'undefined' && window.HD && window.HD.loginUrl;
+    if (url) setHref(url);
+  }, []);
+  return href;
 }
 
-async function register({ firstName, lastName, email, password, consent }) {
-  if (!isShopifyConnected) return new Promise((r) => setTimeout(r, 600));
-  const d = await storefront(
-    `mutation($input: CustomerCreateInput!) { customerCreate(input: $input) { customer { id } customerUserErrors { message } } }`,
-    { input: { firstName, lastName, email, password, acceptsMarketing: Boolean(consent) } }
+function Lock() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
+    </svg>
   );
-  const res = d.customerCreate;
-  if (res.customerUserErrors.length) throw new Error(res.customerUserErrors[0].message);
-  await login({ email, password });
+}
+
+function Mail() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5" />
+    </svg>
+  );
+}
+
+function ShopifySignIn({ label, note }) {
+  const t = useT(T);
+  const href = useLoginHref();
+  return (
+    <div className="auth-sso">
+      <a className="btn gold block auth-cta" href={href}>
+        <Mail /> {label} <span className="arrow" aria-hidden="true">→</span>
+      </a>
+      <p className="auth-note">{note}</p>
+      <ol className="auth-steps" aria-label={t.stepsLabel}>
+        {t.steps.map((s, i) => (
+          <li key={i}><span>{i + 1}</span>{s}</li>
+        ))}
+      </ol>
+      <p className="auth-secure"><Lock /> {t.secure}</p>
+    </div>
+  );
 }
 
 export function LoginForm() {
   const t = useT(T);
-  return (
-    <SimpleForm
-      id="login"
-      submit={t.login}
-      thanks={t.back}
-      thanksText={t.loggedIn}
-      onSend={login}
-      fields={[
-        { name: 'email', label: t.email, type: 'email', required: true, autoComplete: 'email' },
-        { name: 'password', label: t.password, type: 'password', required: true, autoComplete: 'current-password' },
-      ]}
-    />
-  );
+  return <ShopifySignIn label={t.login} note={t.noPass} />;
 }
 
 export function RegisterForm() {
   const t = useT(T);
-  return (
-    <SimpleForm
-      id="register"
-      submit={t.create}
-      thanks={t.welcome}
-      thanksText={t.ready}
-      onSend={register}
-      fields={[
-        [{ name: 'firstName', label: t.first, required: true, autoComplete: 'given-name' }, { name: 'lastName', label: t.last, autoComplete: 'family-name' }],
-        { name: 'email', label: t.email, type: 'email', required: true, autoComplete: 'email' },
-        { name: 'password', label: t.newPass, type: 'password', required: true, minLength: 8, autoComplete: 'new-password' },
-      ]}
-      consent={{ required: false, text: t.consent }}
-    />
-  );
+  return <ShopifySignIn label={t.create} note={t.newAcc} />;
 }
