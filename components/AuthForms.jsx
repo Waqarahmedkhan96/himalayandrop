@@ -9,24 +9,8 @@ import { useT, useLang } from './LangProvider';
 const ACCOUNT = 'https://account.himalayandrop.com/';
 
 const T = {
-  en: {
-    login: 'Continue with email',
-    create: 'Create account with email',
-    steps: ['Enter your email', 'Type the 6-digit code we send you', 'You are signed in'],
-    stepsLabel: 'How it works',
-    noPass: 'No password to remember. Each sign-in uses a new code sent to your inbox.',
-    newAcc: 'New here? The same step creates your account.',
-    secure: 'Secure sign-in by Shopify',
-  },
-  da: {
-    login: 'Fortsæt med e-mail',
-    create: 'Opret konto med e-mail',
-    steps: ['Skriv din e-mail', 'Indtast den 6-cifrede kode, vi sender dig', 'Du er logget ind'],
-    stepsLabel: 'Sådan virker det',
-    noPass: 'Ingen adgangskode at huske. Hver gang du logger ind, får du en ny kode i din indbakke.',
-    newAcc: 'Ny her? Samme trin opretter din konto.',
-    secure: 'Sikker login via Shopify',
-  },
+  en: { login: 'Continue with email', create: 'Create account', note: 'We will email you a one-time code.' },
+  da: { login: 'Fortsæt med e-mail', create: 'Opret konto', note: 'Vi sender dig en engangskode på e-mail.' },
 };
 
 function useLoginHref() {
@@ -40,14 +24,6 @@ function useLoginHref() {
   return href;
 }
 
-function Lock() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
-    </svg>
-  );
-}
-
 function Mail() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -56,31 +32,25 @@ function Mail() {
   );
 }
 
-function ShopifySignIn({ label, note }) {
+function ShopifySignIn({ label }) {
   const t = useT(T);
   const href = useLoginHref();
   return (
     <div className="auth-sso">
       <a className="btn gold block auth-cta" href={href}>
-        <Mail /> {label} <span className="arrow" aria-hidden="true">→</span>
+        <Mail /> {label}
       </a>
-      <p className="auth-note">{note}</p>
-      <ol className="auth-steps" aria-label={t.stepsLabel}>
-        {t.steps.map((s, i) => (
-          <li key={i}><span>{i + 1}</span>{s}</li>
-        ))}
-      </ol>
-      <p className="auth-secure"><Lock /> {t.secure}</p>
+      <p className="auth-note">{t.note}</p>
     </div>
   );
 }
 
 export function LoginForm() {
   const t = useT(T);
-  return <ShopifySignIn label={t.login} note={t.noPass} />;
+  return <ShopifySignIn label={t.login} />;
 }
 
 export function RegisterForm() {
   const t = useT(T);
-  return <ShopifySignIn label={t.create} note={t.newAcc} />;
+  return <ShopifySignIn label={t.create} />;
 }
